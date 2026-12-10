@@ -42,3 +42,5 @@ they need no network.
 | `src/integrations`, `src/feedback` | Provider hook adapters, installer, bounded feedback controller |
 | `src/dashboard`, `src/mcp` | Local read-only UI and MCP server |
 | `tests/unit`, `tests/contract`, `tests/integration` | Vitest suites |
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues go through [SECURITY.md](SECURITY.md), not public issues.

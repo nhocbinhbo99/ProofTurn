@@ -1,0 +1,8 @@
+# Default owner for everything. Security-sensitive paths are listed explicitly so they stay visible in reviews.
+*                       @nhocbinhbo99
+/src/policy/            @nhocbinhbo99
+/src/integrations/      @nhocbinhbo99
+/src/mcp/               @nhocbinhbo99
+/.github/               @nhocbinhbo99
+/action.yml             @nhocbinhbo99
+/.proofturn/            @nhocbinhbo99

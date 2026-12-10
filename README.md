@@ -1,5 +1,7 @@
 # ProofTurn
 
+[![CI](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml/badge.svg)](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/nhocbinhbo99/ProofTurn?include_prereleases)](https://github.com/nhocbinhbo99/ProofTurn/releases) ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933)
+
 **Evidence, not vibes: verify what an AI coding agent actually changed before you accept it.**
 
 ProofTurn is a local CLI that checks an AI agent's work against a task contract you approved: which files changed,
@@ -11,7 +13,7 @@ It runs entirely on your machine. **No API key, no LLM calls, no telemetry, no e
 the agent you already pay for, through that agent's documented hook interface.
 
 > Status: `0.4.0-beta.0`, pre-release. Licensed under [Apache-2.0](LICENSE). Not published to npm yet.
-> Not on npm. See [implementation status](docs/implementation-status.md) for what is tested and what is not.
+> See [implementation status](docs/implementation-status.md) for what is tested and what is not.
 
 ![ProofTurn report for an agent that overclaimed](docs/assets/report-overclaiming-agent.png)
 
