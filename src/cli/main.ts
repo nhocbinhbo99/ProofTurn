@@ -72,6 +72,7 @@ const OPTIONS = {
   'allow-run': { type: 'boolean' },
   run: { type: 'string' },
   ci: { type: 'boolean' },
+  experimental: { type: 'boolean' },
 } as const;
 
 export async function main(argv: string[]): Promise<number> {
@@ -124,6 +125,19 @@ export async function main(argv: string[]): Promise<number> {
         break;
       case 'gc':
         return C.cmdGc(out, flags);
+      case 'claims': {
+        const m = await import('./claimsCmd.js');
+        if (sub === 'import') return m.cmdClaimsImport(out, flags);
+        break;
+      }
+      case 'integrate': {
+        const m = await import('../integrations/install.js');
+        return m.cmdIntegrate(out, sub, flags);
+      }
+      case 'hook': {
+        const m = await import('../integrations/hook.js');
+        return await m.runHook(sub, rest[0]);
+      }
       default:
         break;
     }

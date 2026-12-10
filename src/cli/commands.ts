@@ -402,6 +402,8 @@ export function loadRun(store: RepoStore, runId: string): RunReport {
   assertSafeId(runId, 'run id');
   const r = store.read<RunReport>('runs', runId, 'report.json');
   if (!r) throw new AgentLensError('E_NOT_FOUND', `Run ${runId} not found.`);
+  const claims = store.read<{ claims: RunReport['claims'] }>('runs', runId, 'claims.json');
+  if (claims?.claims) r.claims = claims.claims;
   return r;
 }
 
