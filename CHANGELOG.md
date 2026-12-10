@@ -5,6 +5,7 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 ## [Unreleased] — 0.4.0-beta.0
 
 ### Added
+- CodeQL code scanning workflow (JavaScript/TypeScript; weekly and on pull requests).
 - Community files: CODEOWNERS, issue forms, pull request template, Code of Conduct, Dependabot (npm and GitHub Actions).
 - Local read-only dashboard (`proofturn dashboard`) with token cookie bootstrap, Host/Origin checks and strict CSP.
 - MCP server over stdio (`proofturn mcp`) with read-only tools; `run_verification` behind `--allow-run`.
