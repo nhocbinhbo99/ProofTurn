@@ -1,0 +1,56 @@
+{
+  "name": "@agentlens-dev/cli",
+  "version": "0.4.0-beta.0",
+  "private": true,
+  "description": "Local-first verification, evidence and bounded feedback gateway for AI coding agents (working name: AgentLens).",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "agentlens": "dist/cli/main.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "schemas/",
+    "policies/",
+    "integrations/",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs dist && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "demo": "node scripts/demo.mjs",
+    "bench": "node benchmarks/run-benchmark.mjs",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "verification",
+    "evidence",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "hooks",
+    "mcp"
+  ],
+  "dependencies": {
+    "fast-xml-parser": "5.12.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

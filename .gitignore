@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-check/
+coverage/
+*.tgz
+.agentlens-tmp/
+benchmarks/results/tmp/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
