@@ -27,8 +27,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run build && npm run test",
+    "check": "npm run typecheck && npm run build && node scripts/gen-schemas.mjs --check && npm run test",
     "demo": "node scripts/demo.mjs",
+    "schemas": "node scripts/gen-schemas.mjs",
     "bench": "node benchmarks/run-benchmark.mjs",
     "pack:dry": "npm pack --dry-run"
   },
