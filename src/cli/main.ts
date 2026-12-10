@@ -138,6 +138,14 @@ export async function main(argv: string[]): Promise<number> {
         const m = await import('../integrations/hook.js');
         return await m.runHook(sub, rest[0]);
       }
+      case 'dashboard': {
+        const m = await import('../dashboard/server.js');
+        return await m.cmdDashboard(out, flags);
+      }
+      case 'mcp': {
+        const m = await import('../mcp/server.js');
+        return await m.cmdMcp(flags);
+      }
       default:
         break;
     }

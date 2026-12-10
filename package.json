@@ -15,7 +15,7 @@
     "dist/**/*.d.ts",
     "schemas/",
     "policies/",
-    "integrations/",
+    "assets/",
     "README.md",
     "THIRD_PARTY_NOTICES.md"
   ],
