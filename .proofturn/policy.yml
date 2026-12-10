@@ -1,8 +1,8 @@
-# AgentLens dogfood policy for this repository (used by the CI `dogfood` job).
+# ProofTurn dogfood policy for this repository (used by the CI `dogfood` job).
 # It only defines what to verify. No provider hook is installed in this repo (see CLAUDE.md).
 schemaVersion: 1
 project:
-  id: agentlens
+  id: proofturn
 scope:
   allow:
     - src/**

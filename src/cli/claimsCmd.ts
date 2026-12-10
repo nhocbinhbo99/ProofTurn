@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { openWorkspace } from '../core/orchestrator.js';
 import { extractClaims, compareClaims } from '../claims/claims.js';
 import { workingTreeState } from '../git/snapshot.js';
@@ -9,9 +9,9 @@ import type { Out } from './io.js';
 
 export function cmdClaimsImport(out: Out, flags: Flags): number {
   const file = typeof flags.file === 'string' ? flags.file : undefined;
-  if (!file) throw new AgentLensError('E_USAGE', 'claims import requires --file <completion-report.txt|.md|.json>.');
+  if (!file) throw new ProofTurnError('E_USAGE', 'claims import requires --file <completion-report.txt|.md|.json>.');
   const abs = resolve(process.cwd(), file);
-  if (statSync(abs).size > 256 * 1024) throw new AgentLensError('E_USAGE', 'Claim file larger than 256 KiB.');
+  if (statSync(abs).size > 256 * 1024) throw new ProofTurnError('E_USAGE', 'Claim file larger than 256 KiB.');
   let text = readFileSync(abs, 'utf8');
   try {
     const j = JSON.parse(text) as { text?: string; message?: string };
@@ -22,7 +22,7 @@ export function cmdClaimsImport(out: Out, flags: Flags): number {
   }
   const ws = openWorkspace(process.cwd());
   const runId = typeof flags.run === 'string' ? flags.run : ws.store.listRuns()[0]?.runId;
-  if (!runId) throw new AgentLensError('E_NOT_FOUND', 'No run to compare against. Run `agentlens verify` first.');
+  if (!runId) throw new ProofTurnError('E_NOT_FOUND', 'No run to compare against. Run `proofturn verify` first.');
   const run = loadRun(ws.store, runId);
   const claims = extractClaims(text);
   const comparisons = compareClaims(claims, run, workingTreeState(ws.root).fingerprint);

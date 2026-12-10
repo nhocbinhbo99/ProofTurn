@@ -16,19 +16,19 @@ export type ErrorCode =
   | 'E_INTEGRATION'
   | 'E_INTERNAL';
 
-export class AgentLensError extends Error {
+export class ProofTurnError extends Error {
   readonly code: ErrorCode;
   readonly hint: string | undefined;
   constructor(code: ErrorCode, message: string, hint?: string) {
     super(message);
-    this.name = 'AgentLensError';
+    this.name = 'ProofTurnError';
     this.code = code;
     this.hint = hint;
   }
 }
 
-export function isAgentLensError(e: unknown): e is AgentLensError {
-  return e instanceof AgentLensError;
+export function isProofTurnError(e: unknown): e is ProofTurnError {
+  return e instanceof ProofTurnError;
 }
 
 export function errorMessage(e: unknown): string {

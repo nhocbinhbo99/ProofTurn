@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Synthetic demo project for AgentLens. Contains no real or company code.",
+  "description": "Synthetic demo project for ProofTurn. Contains no real or company code.",
   "scripts": {
     "test": "node --test"
   }

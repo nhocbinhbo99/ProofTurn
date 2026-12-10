@@ -56,7 +56,7 @@ export function effectiveCommands(policy: Policy, repoRoot: string): EffectiveCo
 export function approvalFingerprint(policy: Policy, repoRoot: string): { fingerprint: string; commands: EffectiveCommand[] } {
   const commands = effectiveCommands(policy, repoRoot);
   const fp = fingerprint({
-    kind: 'agentlens-policy-approval',
+    kind: 'proofturn-policy-approval',
     engineVersion: ENGINE_VERSION,
     policy,
     executables: commands.map((c) => ({ id: c.checkId, path: c.resolvedPath, launch: c.launch })),
@@ -69,7 +69,7 @@ export function approvalFingerprint(policy: Policy, repoRoot: string): { fingerp
  * policy in a CI workflow file, where executables resolve differently than on the developer machine.
  */
 export function portablePolicyHash(policy: Policy): string {
-  return fingerprint({ kind: 'agentlens-policy-pin', engineVersion: ENGINE_VERSION, policy });
+  return fingerprint({ kind: 'proofturn-policy-pin', engineVersion: ENGINE_VERSION, policy });
 }
 
 export type ApprovalState = { state: 'approved'; record: ApprovalRecord } | { state: 'unapproved' } | { state: 'changed'; record: ApprovalRecord };

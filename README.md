@@ -1,8 +1,8 @@
-# AgentLens
+# ProofTurn
 
 **Evidence, not vibes: verify what an AI coding agent actually changed before you accept it.**
 
-AgentLens is a local CLI that checks an AI agent's work against a task contract you approved: which files changed,
+ProofTurn is a local CLI that checks an AI agent's work against a task contract you approved: which files changed,
 whether the tests really ran and passed, whether tests were weakened, and whether the agent's own summary matches
 what happened. It produces a verdict (`VERIFIED`, `FAILED`, `INCOMPLETE`) backed by stored evidence, and it can
 feed concrete findings back to Claude Code or Codex through their hook systems.
@@ -10,10 +10,10 @@ feed concrete findings back to Claude Code or Codex through their hook systems.
 It runs entirely on your machine. **No API key, no LLM calls, no telemetry, no extra subscription.** It works with
 the agent you already pay for, through that agent's documented hook interface.
 
-> Status: `0.4.0-beta.0`, pre-release. Working name; the published package name and license are not final.
+> Status: `0.4.0-beta.0`, pre-release. Licensed under [Apache-2.0](LICENSE). Not published to npm yet.
 > Not on npm. See [implementation status](docs/implementation-status.md) for what is tested and what is not.
 
-![AgentLens report for an agent that overclaimed](docs/assets/report-overclaiming-agent.png)
+![ProofTurn report for an agent that overclaimed](docs/assets/report-overclaiming-agent.png)
 
 ## Why
 
@@ -21,9 +21,9 @@ Coding agents finish with confident summaries: "All tests passed, I only touched
 Sometimes a test was deleted, a script was edited to always exit 0, or a file outside the task changed. Reading every
 diff by hand does not scale, and asking another model to review is still not evidence.
 
-AgentLens answers narrower, checkable questions, and says `UNVERIFIED` when it cannot answer one.
+ProofTurn answers narrower, checkable questions, and says `UNVERIFIED` when it cannot answer one.
 
-| Question | How AgentLens checks it |
+| Question | How ProofTurn checks it |
 |---|---|
 | Did only allowed files change? | Git snapshot vs. task base, allow/deny globs, protected paths, symlink/junction escape detection |
 | Did the tests run and pass? | Runs the **approved** command, parses JUnit XML, requires a minimum test count, rejects skipped/zero tests |
@@ -37,7 +37,7 @@ AgentLens answers narrower, checkable questions, and says `UNVERIFIED` when it c
 Requires Node.js ≥ 20.19 and Git.
 
 ```bash
-git clone <this repository> agentlens && cd agentlens
+git clone https://github.com/nhocbinhbo99/ProofTurn.git && cd ProofTurn
 npm ci
 npm run build
 npm run demo
@@ -69,19 +69,19 @@ Your repository is never modified by the demo.
 
 ## Use it on your project
 
-Use the built CLI directly (`node dist/cli/main.js`). Do **not** run `npx agentlens`: that npm name belongs to an unrelated package.
+Use the built CLI directly (`node dist/cli/main.js`). The package is not on npm yet, so `npx proofturn` will not work.
 
 ```bash
-alias agentlens="node /path/to/agentlens/dist/cli/main.js"   # PowerShell: function agentlens { node C:\path\to\agentlens\dist\cli\main.js @args }
+alias proofturn="node /path/to/proofturn/dist/cli/main.js"   # PowerShell: function proofturn { node C:\path\to\proofturn\dist\cli\main.js @args }
 
 cd your-repo
-agentlens init --template node        # writes .agentlens/policy.yml (generic | node | laravel)
-agentlens policy approve              # shows the exact commands that will run; you type the fingerprint prefix
-agentlens task start --file task.yml  # acceptance criteria, pinned to the current commit
+proofturn init --template node        # writes .proofturn/policy.yml (generic | node | laravel)
+proofturn policy approve              # shows the exact commands that will run; you type the fingerprint prefix
+proofturn task start --file task.yml  # acceptance criteria, pinned to the current commit
 # ... let your agent work ...
-agentlens verify                      # exit 0 VERIFIED · 1 FAILED · 2 INCOMPLETE · 3 error
-agentlens report --format html --out report.html
-agentlens dashboard                   # local read-only evidence explorer on 127.0.0.1
+proofturn verify                      # exit 0 VERIFIED · 1 FAILED · 2 INCOMPLETE · 3 error
+proofturn report --format html --out report.html
+proofturn dashboard                   # local read-only evidence explorer on 127.0.0.1
 ```
 
 A task contract is small YAML ([example](policies/task.example.yml), [schema](schemas/task.schema.json)):
@@ -97,7 +97,7 @@ task:
     - { id: AC-03, description: Reviewer confirms the business rule., required: false, kind: manual }
 ```
 
-Manual criteria stay `UNVERIFIED` until a person decides. `agentlens task finish` records a human decision and never
+Manual criteria stay `UNVERIFIED` until a person decides. `proofturn task finish` records a human decision and never
 turns a failed run into a pass.
 
 ## Agent integrations
@@ -107,19 +107,19 @@ turns a failed run into a pass.
 | Claude Code | `Stop` hook in `.claude/settings.json` | Contract-tested against documented schema; live session **not tested** |
 | Codex CLI | `Stop` hook in `.codex/hooks.json` | Contract-tested against documented schema; live session **not tested** |
 | Antigravity | `.agents/hooks.json` | Experimental, behind `--experimental`; schema unverified |
-| Any agent / CI | `agentlens verify`, GitHub Action, MCP server | Works without hooks |
+| Any agent / CI | `proofturn verify`, GitHub Action, MCP server | Works without hooks |
 
 ```bash
-agentlens integrate claude --dry-run   # preview the exact JSON change
-agentlens integrate claude --apply     # backs up the file, adds one marked hook entry
-agentlens integrate claude --remove
+proofturn integrate claude --dry-run   # preview the exact JSON change
+proofturn integrate claude --apply     # backs up the file, adds one marked hook entry
+proofturn integrate claude --remove
 ```
 
 The feedback loop is bounded: `manual` (report only), `balanced` or `strict`, a hard cap on automatic repair rounds,
-deduplication, and stops on repeated findings or no progress. It never loops forever and fails open if AgentLens itself
+deduplication, and stops on repeated findings or no progress. It never loops forever and fails open if ProofTurn itself
 breaks. Details: [docs/integrations.md](docs/integrations.md).
 
-**MCP:** `agentlens mcp` exposes read-only tools (task status, runs, reports, findings, evidence) over stdio. A
+**MCP:** `proofturn mcp` exposes read-only tools (task status, runs, reports, findings, evidence) over stdio. A
 `run_verification` tool exists only with `--allow-run` and can only run the already-approved policy.
 
 **CI:** a composite GitHub Action runs verification only if the policy matches a hash pinned in your workflow, so a
@@ -137,19 +137,19 @@ no tool here can observe). Windows 11, Node 24, 3 iterations each. Full method, 
 |---|---|---|---|
 | the agent says it worked | 1 / 14 | 1 / 8 | 3 / 3 |
 | `node --test` exits 0 | 7 / 14 | 0 / 8 | 3 / 3 |
-| **AgentLens returns VERIFIED** | **14 / 14** | **0 / 8** | 3 / 3 |
+| **ProofTurn returns VERIFIED** | **14 / 14** | **0 / 8** | 3 / 3 |
 
-Median `verify` time 827 ms, of which 558 ms is AgentLens overhead; peak memory 66 MB; about 11 KB of evidence per run.
+Median `verify` time 827 ms, of which 558 ms is ProofTurn overhead; peak memory 66 MB; about 11 KB of evidence per run.
 These are synthetic cases written by the author: they show which mistakes each gate can see, not how often agents
 make them.
 
 ## Security model in one paragraph
 
-The policy file lives in the repository, so the agent can edit it. AgentLens therefore treats it as untrusted until a
+The policy file lives in the repository, so the agent can edit it. ProofTurn therefore treats it as untrusted until a
 human approves a fingerprint of the policy, engine version and resolved executables; the approval is stored outside
 the repository. Commands run with `shell: false`, a minimal environment, PATH entries that are absolute only, and refuse
 executables inside the repository. Output is size-limited and secrets are redacted. The dashboard binds to
-`127.0.0.1`, checks Host and Origin, needs a per-process token, and only serves GET. **AgentLens is not a sandbox**:
+`127.0.0.1`, checks Host and Origin, needs a per-process token, and only serves GET. **ProofTurn is not a sandbox**:
 approved commands run your project code with your privileges, and a same-user process can tamper with local evidence.
 Use trusted CI for adversarial settings. See [SECURITY.md](SECURITY.md) and [known limitations](docs/known-limitations.md).
 
@@ -182,7 +182,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Bắt đầu nhanh (tiếng Việt)
 
-AgentLens kiểm tra công việc của AI coding agent (Claude Code, Codex…) bằng bằng chứng thật: file nào đã đổi, test có
+ProofTurn kiểm tra công việc của AI coding agent (Claude Code, Codex…) bằng bằng chứng thật: file nào đã đổi, test có
 thực sự chạy và pass không, test có bị làm yếu đi không, và lời agent tự báo cáo có khớp với kết quả không. Chạy hoàn
 toàn trên máy bạn, không cần API key, không gọi LLM, không gửi dữ liệu ra ngoài.
 
@@ -195,4 +195,8 @@ node dist/cli/main.js task start --file task.yml
 node dist/cli/main.js verify                   # 0 = VERIFIED, 1 = FAILED, 2 = INCOMPLETE
 ```
 
-Lưu ý: không dùng `npx agentlens` vì tên đó thuộc về một package khác trên npm.
+Lưu ý: ProofTurn chưa được publish lên npm, nên hãy chạy từ bản build (`node dist/cli/main.js`).
+
+## License
+
+[Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).

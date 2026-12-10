@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// AgentLens end-to-end demo on a synthetic project (examples/tiny-node).
-// Everything happens in a fresh temporary directory with its own AGENTLENS_HOME; this repository is never modified.
+// ProofTurn end-to-end demo on a synthetic project (examples/tiny-node).
+// Everything happens in a fresh temporary directory with its own PROOFTURN_HOME; this repository is never modified.
 // Usage: npm run build && node scripts/demo.mjs [--out <dir>]
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, writeFileSync, readFileSync, mkdirSync, realpathSync } from 'node:fs';
@@ -12,7 +12,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cliPath = join(root, 'dist', 'cli', 'main.js');
 const args = process.argv.slice(2);
 const outArg = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
-const work = realpathSync(mkdtempSync(join(tmpdir(), 'agentlens-demo-')));
+const work = realpathSync(mkdtempSync(join(tmpdir(), 'proofturn-demo-')));
 const outDir = resolve(outArg ?? join(work, 'reports'));
 mkdirSync(outDir, { recursive: true });
 const home = join(work, 'home');
@@ -23,7 +23,7 @@ const bold = (s) => paint('1', s);
 const dim = (s) => paint('2', s);
 
 function run(cwd, cmd, argv, { allowFail = false } = {}) {
-  const r = spawnSync(cmd, argv, { cwd, encoding: 'utf8', windowsHide: true, env: { ...process.env, AGENTLENS_HOME: home, NO_COLOR: '1' } });
+  const r = spawnSync(cmd, argv, { cwd, encoding: 'utf8', windowsHide: true, env: { ...process.env, PROOFTURN_HOME: home, NO_COLOR: '1' } });
   if (r.error) throw r.error;
   if (!allowFail && r.status !== 0) throw new Error(`${cmd} ${argv.join(' ')} exited ${r.status}\n${r.stdout}\n${r.stderr}`);
   return r;
@@ -46,7 +46,7 @@ function makeRepo(name) {
 
 function setup(dir) {
   const fp = JSON.parse(al(dir, 'policy', 'show', '--json').stdout).fingerprint;
-  // In real use a human reviews `agentlens policy approve` interactively. The demo approves the reviewed hash.
+  // In real use a human reviews `proofturn policy approve` interactively. The demo approves the reviewed hash.
   const a = al(dir, 'policy', 'approve', '--hash', fp);
   if (a.status !== 0) throw new Error(a.stdout + a.stderr);
   const t = al(dir, 'task', 'start', '--file', 'task.yml');
@@ -94,7 +94,7 @@ const scenarios = [
   },
 ];
 
-console.log(bold('AgentLens demo') + dim(`  (synthetic project, temp dir ${work})`));
+console.log(bold('ProofTurn demo') + dim(`  (synthetic project, temp dir ${work})`));
 const rows = [];
 for (const s of scenarios) {
   const dir = makeRepo(s.name);

@@ -2,15 +2,14 @@
 
 ## Reporting a vulnerability
 
-AgentLens is pre-release and not yet published. Until a public repository exists, report issues privately to the
-maintainer rather than in a public issue. Once published, use GitHub's private vulnerability reporting for the
-repository. Please include a minimal reproduction (a temp repo, policy and command sequence) and the AgentLens version.
+ProofTurn is pre-release. Please report vulnerabilities privately through GitHub's private vulnerability reporting
+on https://github.com/nhocbinhbo99/ProofTurn (Security tab), not in a public issue. Please include a minimal reproduction (a temp repo, policy and command sequence) and the ProofTurn version.
 
-## What AgentLens protects against
+## What ProofTurn protects against
 
 - An agent **editing the policy** to run other commands or widen scope: approval is a fingerprint of policy + engine
   version + resolved executables, stored outside the repository; any change makes checks `NOT_RUN` and the verdict
-  `INCOMPLETE` until a human re-approves. Changes to `.agentlens/**` and `.git/**` are reported as critical findings.
+  `INCOMPLETE` until a human re-approves. Changes to `.proofturn/**` and `.git/**` are reported as critical findings.
 - An agent **planting an executable** in the repo or on a relative PATH entry: repo-local executables are refused and
   relative PATH entries are ignored.
 - **Shell injection** through policy arguments: commands are spawned with `shell: false`; Windows `.cmd`/`.bat` files
@@ -23,7 +22,7 @@ repository. Please include a minimal reproduction (a temp repo, policy and comma
 - **Local web attacks on the dashboard**: loopback bind, Host check (DNS rebinding), Origin check, per-process token in
   an HttpOnly SameSite=Strict cookie, GET only, strict CSP, all untrusted text rendered with `textContent`.
 - **Runaway feedback loops**: bounded repair rounds persisted before each block decision, deduplication, stop on
-  repeated findings or no progress, and fail-open if AgentLens itself errors.
+  repeated findings or no progress, and fail-open if ProofTurn itself errors.
 - **Prompt injection via reports**: report text sent back to agents or over MCP is labelled as data; MCP tools cannot
   approve policies, run arbitrary commands, or read arbitrary paths.
 

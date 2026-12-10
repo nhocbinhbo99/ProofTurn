@@ -13,11 +13,11 @@ they need no network.
 
 ## Ground rules
 
-- **No network, no LLM calls, no telemetry in core.** AgentLens must work offline with no credentials.
+- **No network, no LLM calls, no telemetry in core.** ProofTurn must work offline with no credentials.
 - **Never weaken a test or a safety check to make it pass.** If a test fails, fix the code or explain in the PR why the
   expectation was wrong.
 - **Evidence over claims.** Anything not executed is marked `NOT TESTED` or `UNVERIFIED` in docs and reports.
-- **Do not install AgentLens hooks into this repository's own agent settings** (self-trigger risk). Use temp fixtures.
+- **Do not install ProofTurn hooks into this repository's own agent settings** (self-trigger risk). Use temp fixtures.
 - Untrusted input (policy, task files, agent text, JUnit, ZIPs, hook payloads) is validated with size limits and strict
   schemas. New input paths need a negative test.
 - Use synthetic fixtures only. No company code, logs or real secrets in tests, examples or screenshots.

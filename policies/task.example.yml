@@ -1,5 +1,5 @@
-# AgentLens task contract (schemaVersion 1).
-# Criteria reference check ids from .agentlens/policy.yml. Manual criteria are never auto-verified.
+# ProofTurn task contract (schemaVersion 1).
+# Criteria reference check ids from .proofturn/policy.yml. Manual criteria are never auto-verified.
 schemaVersion: 1
 task:
   id: task-001

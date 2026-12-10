@@ -1,4 +1,4 @@
-// Runs the built AgentLens CLI in this process and records its own peak RSS (child test processes excluded).
+// Runs the built ProofTurn CLI in this process and records its own peak RSS (child test processes excluded).
 // Usage: node benchmarks/measure.mjs <out.json> <cli args...>
 import { writeFileSync } from 'node:fs';
 import { resourceUsage } from 'node:process';

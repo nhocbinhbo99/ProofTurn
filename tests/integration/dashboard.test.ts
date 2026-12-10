@@ -58,7 +58,7 @@ describe('dashboard (read-only, loopback)', () => {
     expect((await get(port, '/api/v1/health', { Cookie: cookie, Host: `evil.example:${port}` })).status).toBe(421);
     expect((await get(port, '/api/v1/health', { Cookie: cookie, Origin: 'http://evil.example' })).status).toBe(403);
     expect((await get(port, '/api/v1/health')).status).toBe(401);
-    expect((await get(port, '/api/v1/health', { Cookie: 'agentlens_session=' + 'a'.repeat(64) })).status).toBe(401);
+    expect((await get(port, '/api/v1/health', { Cookie: 'proofturn_session=' + 'a'.repeat(64) })).status).toBe(401);
     expect((await get(port, `/?token=${'0'.repeat(64)}`)).status).toBe(401);
     expect((await get(port, '/api/v1/health', { Cookie: cookie }, 'POST')).status).toBe(405);
     expect((await get(port, '/api/v1/health', { Cookie: cookie, Origin: `http://127.0.0.1:${port}` })).status).toBe(200);

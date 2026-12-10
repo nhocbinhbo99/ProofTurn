@@ -31,7 +31,7 @@ export function label(s: CheckStatus | Verdict): string {
 
 export function renderTerminal(r: RunReport, opts: { reportPath?: string } = {}): string {
   const L: string[] = [];
-  L.push(c('bold', `AgentLens ${r.runId}`) + `  profile=${r.profile}  ${r.durationMs} ms`);
+  L.push(c('bold', `ProofTurn ${r.runId}`) + `  profile=${r.profile}  ${r.durationMs} ms`);
   L.push(`Task:    ${r.taskId ? `${r.taskId} — ${r.taskTitle}` : c('yellow', '(no active task)')}`);
   L.push(`Subject: base ${short(r.subject.baseSha)}  head ${short(r.subject.headSha)}${r.subject.branch ? ` (${r.subject.branch})` : ' (detached)'}  tree ${r.subject.workingTreeHash.slice(0, 12)}${r.subject.dirty ? ' dirty' : ''}`);
   L.push(`Policy:  ${r.policyApproval}  ${r.policyHash ? r.policyHash.slice(0, 16) : ''}`);
@@ -63,7 +63,7 @@ export function renderTerminal(r: RunReport, opts: { reportPath?: string } = {})
   L.push(`Verdict: ${label(r.verdict)}  ${r.verdictReason}`);
   if (!r.profileCoversAllRequired) L.push(c('yellow', `Note: profile '${r.profile}' omits required checks; this is not a full task verification.`));
   if (opts.reportPath) L.push(c('gray', `Report:  ${opts.reportPath}`));
-  L.push(c('gray', `Next:    agentlens report ${r.runId} --format html`));
+  L.push(c('gray', `Next:    proofturn report ${r.runId} --format html`));
   return L.join('\n');
 }
 

@@ -36,7 +36,7 @@ function sameToken(a: string, b: string): boolean {
 
 function cookieToken(req: IncomingMessage): string | null {
   const c = req.headers.cookie ?? '';
-  const m = /(?:^|;\s*)agentlens_session=([a-f0-9]{64})/.exec(c);
+  const m = /(?:^|;\s*)proofturn_session=([a-f0-9]{64})/.exec(c);
   return m ? m[1]! : null;
 }
 
@@ -99,11 +99,11 @@ export function createDashboard(ws: Workspace, opts: { port?: number; host?: str
       // Bootstrap: one-time token in the URL -> HttpOnly cookie -> clean URL (token not kept in history/referrer).
       if (url.pathname === '/' && url.searchParams.has('token')) {
         if (!sameToken(url.searchParams.get('token') ?? '', token)) return apiError(res, 401, 'E_TOKEN', 'Invalid token.');
-        res.writeHead(303, { ...SECURITY_HEADERS, Location: '/', 'Set-Cookie': `agentlens_session=${token}; HttpOnly; SameSite=Strict; Path=/` });
+        res.writeHead(303, { ...SECURITY_HEADERS, Location: '/', 'Set-Cookie': `proofturn_session=${token}; HttpOnly; SameSite=Strict; Path=/` });
         return void res.end();
       }
       const ck = cookieToken(req);
-      if (!ck || !sameToken(ck, token)) return apiError(res, 401, 'E_TOKEN', 'Missing or invalid session. Open the URL printed by `agentlens dashboard`.');
+      if (!ck || !sameToken(ck, token)) return apiError(res, 401, 'E_TOKEN', 'Missing or invalid session. Open the URL printed by `proofturn dashboard`.');
       if (url.pathname === '/') return send(res, 200, dashboardAssets().html, 'text/html; charset=utf-8');
       if (url.pathname === '/app.js') return send(res, 200, dashboardAssets().js, 'text/javascript; charset=utf-8');
       if (url.pathname === '/app.css') return send(res, 200, dashboardAssets().css, 'text/css; charset=utf-8');
@@ -238,7 +238,7 @@ function integrations(ws: Workspace) {
     const installed = existsSync(p) && readFileSync(p, 'utf8').includes(MARKER);
     return { provider, configFile: file, installed, support, observedConnected: false };
   });
-  return { schemaVersion: 1, integrations: rows, note: 'Installed means a hook entry exists in the repo config. AgentLens never shows a provider as connected unless a hook event was observed.' };
+  return { schemaVersion: 1, integrations: rows, note: 'Installed means a hook entry exists in the repo config. ProofTurn never shows a provider as connected unless a hook event was observed.' };
 }
 
 export async function cmdDashboard(out: Out, flags: Flags): Promise<number> {
@@ -255,7 +255,7 @@ export async function cmdDashboard(out: Out, flags: Flags): Promise<number> {
     out.warn(`Cannot start dashboard: ${(e as Error).message}`);
     return 3;
   }
-  out.info(`AgentLens dashboard (read-only, loopback only) for ${ws.root}`);
+  out.info(`ProofTurn dashboard (read-only, loopback only) for ${ws.root}`);
   out.info(`Open: ${h.url}`);
   out.info('The token in this URL grants access for this process only. Press Ctrl+C to stop.');
   await new Promise<void>((resolve) => {

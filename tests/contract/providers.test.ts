@@ -77,7 +77,7 @@ describe('Antigravity adapter (experimental, assumed schema)', () => {
 });
 
 describe('config installer preserves unrelated hooks (T23)', () => {
-  const cmd = { node: 'C:\\Program Files\\nodejs\\node.exe', main: "C:\\Users\\Ân O'Neil\\agentlens\\dist\\cli\\main.js" };
+  const cmd = { node: 'C:\\Program Files\\nodejs\\node.exe', main: "C:\\Users\\Ân O'Neil\\proofturn\\dist\\cli\\main.js" };
   const existing = {
     permissions: { allow: ['Bash(npm test)'] },
     hooks: {
@@ -99,8 +99,8 @@ describe('config installer preserves unrelated hooks (T23)', () => {
   it('codex quoting survives spaces, quotes and Unicode', () => {
     const c = addOwn({}, 'codex', cmd, 60) as any;
     const h = c.hooks.Stop[0].hooks[0];
-    expect(h.command).toBe(`'C:\\Program Files\\nodejs\\node.exe' 'C:\\Users\\Ân O'\\''Neil\\agentlens\\dist\\cli\\main.js' hook codex Stop`);
-    expect(h.commandWindows).toBe(`"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\Ân O'Neil\\agentlens\\dist\\cli\\main.js" hook codex Stop`);
+    expect(h.command).toBe(`'C:\\Program Files\\nodejs\\node.exe' 'C:\\Users\\Ân O'\\''Neil\\proofturn\\dist\\cli\\main.js' hook codex Stop`);
+    expect(h.commandWindows).toBe(`"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\Ân O'Neil\\proofturn\\dist\\cli\\main.js" hook codex Stop`);
     expect(c.hooks.Interrupt[0].hooks[0].timeout).toBeLessThanOrEqual(3);
     expect(stripOwn(c)).toEqual({});
   });

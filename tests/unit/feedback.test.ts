@@ -34,7 +34,7 @@ function report(verdict: RunReport['verdict'], findings: Finding[], tree = 'tree
     evidence: [],
     limitations: [],
     trigger: { kind: 'hook' },
-    engine: { name: 'agentlens', version: '0' },
+    engine: { name: 'proofturn', version: '0' },
     humanAcceptance: null,
   };
 }

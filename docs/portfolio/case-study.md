@@ -1,4 +1,4 @@
-# Case study: AgentLens
+# Case study: ProofTurn
 
 *One page. Every number below comes from a run in this repository; see the linked evidence.*
 
@@ -23,7 +23,7 @@ task contract ──▶ approved policy ──▶ checks (scope, tests, test-int
      │                  ▲                                                                                  │
      │          human approval (fingerprint                                                           verdict + report
      │          outside the repo)                                                                         │
-     └── agent works ── Stop hook ─▶ AgentLens ─▶ one bounded repair request, or advisory ◀───────────────┘
+     └── agent works ── Stop hook ─▶ ProofTurn ─▶ one bounded repair request, or advisory ◀───────────────┘
 ```
 
 - **Task contract**: acceptance criteria mapped to checks. Manual criteria stay `UNVERIFIED` until a human decides.
@@ -32,7 +32,7 @@ task contract ──▶ approved policy ──▶ checks (scope, tests, test-int
 - **Evidence**: each run records the working-tree fingerprint before and after, the exact command, exit code, bounded and
   redacted output, and parsed JUnit from a fresh per-run directory. Reports render in terminal, JSON, Markdown, HTML and a
   local dashboard.
-- **Feedback**: through Claude Code / Codex Stop hooks, AgentLens can ask the agent to fix a concrete, repairable finding,
+- **Feedback**: through Claude Code / Codex Stop hooks, ProofTurn can ask the agent to fix a concrete, repairable finding,
   at most a fixed number of times, never for security or scope findings, and fails open if it breaks.
 - **Surfaces**: CLI, local read-only dashboard, MCP server, GitHub Action with a pinned policy hash.
 
@@ -57,10 +57,10 @@ task contract ──▶ approved policy ──▶ checks (scope, tests, test-int
   |---|---|---|
   | Agent self-report | 1 / 14 | 1 / 8 |
   | Tests exit code | 7 / 14 | 0 / 8 |
-  | AgentLens | 14 / 14 | 0 / 8 |
+  | ProofTurn | 14 / 14 | 0 / 8 |
 
   All three gates accepted the 3 violations that are not observable from the repository.
-- Median `verify` 827 ms on the demo project (558 ms AgentLens overhead), 66 MB peak memory, ~11 KB evidence per run.
+- Median `verify` 827 ms on the demo project (558 ms ProofTurn overhead), 66 MB peak memory, ~11 KB evidence per run.
 - Packaged tarball (101 KB) installs offline and verifies a fresh project end to end.
 
 ## Limitations
@@ -70,5 +70,4 @@ are not tested yet. See [implementation status](../implementation-status.md).
 
 ## Next steps
 
-Live smoke with Claude Code and Codex; run the CI matrix on GitHub; pytest/Go report adapters; choose the public name and
-license; collect feedback from a few developers on the quickstart.
+Live smoke with Claude Code and Codex; run the CI matrix on GitHub; pytest/Go report adapters; collect feedback from a few developers on the quickstart.

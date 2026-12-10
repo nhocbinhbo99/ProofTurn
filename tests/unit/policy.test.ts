@@ -3,7 +3,7 @@ import { symlinkSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseStrictYaml, validatePolicyObject, validateTaskObject, loadPolicy } from '../../src/policy/load.js';
-import { AgentLensError } from '../../src/core/errors.js';
+import { ProofTurnError } from '../../src/core/errors.js';
 import { basePolicy, baseTask, tempRepo, yaml, type TempRepo } from '../helpers.js';
 import { readFileSync } from 'node:fs';
 
@@ -51,11 +51,11 @@ describe('policy validation (Gate 1A)', () => {
     expect(issues(p).join()).toMatch(/allowNetworkCommands/);
   });
   it('rejects YAML tags, duplicate keys and alias bombs', () => {
-    expect(() => parseStrictYaml('a: !!js/function "x"', 't')).toThrow(AgentLensError);
+    expect(() => parseStrictYaml('a: !!js/function "x"', 't')).toThrow(ProofTurnError);
     expect(() => parseStrictYaml('a: !custom 1', 't')).toThrow(/tags/);
-    expect(() => parseStrictYaml('a: 1\na: 2\n', 't')).toThrow(AgentLensError);
+    expect(() => parseStrictYaml('a: 1\na: 2\n', 't')).toThrow(ProofTurnError);
     const bomb = 'a: &a [x,x,x,x,x,x,x,x,x]\nb: &b [*a,*a,*a,*a,*a,*a,*a,*a,*a]\nc: &c [*b,*b,*b,*b,*b,*b,*b,*b,*b]\nd: [*c,*c,*c,*c,*c,*c,*c,*c,*c]\n';
-    expect(() => parseStrictYaml(bomb, 't')).toThrow(AgentLensError);
+    expect(() => parseStrictYaml(bomb, 't')).toThrow(ProofTurnError);
     expect(parseStrictYaml('a: "has ! inside"\n# comment !x\n', 't')).toEqual({ a: 'has ! inside' });
   });
   it('task: dangling requires and empty required criteria are rejected', () => {
@@ -74,9 +74,9 @@ describe('policy file loading', () => {
     repo = tempRepo();
     const outside = mkdtempSync(join(tmpdir(), 'al-out-'));
     writeFileSync(join(outside, 'policy.yml'), yaml(basePolicy()));
-    repo.write('.agentlens/.keep', '');
+    repo.write('.proofturn/.keep', '');
     try {
-      symlinkSync(join(outside, 'policy.yml'), join(repo.root, '.agentlens', 'policy.yml'), 'file');
+      symlinkSync(join(outside, 'policy.yml'), join(repo.root, '.proofturn', 'policy.yml'), 'file');
     } catch {
       return; // symlink creation needs privileges on some Windows setups: skipped, not passed silently
     }
@@ -88,7 +88,7 @@ describe('policy file loading', () => {
       loadPolicy(repo.root);
       expect.unreachable();
     } catch (e) {
-      expect((e as AgentLensError).code).toBe('E_POLICY_NOT_FOUND');
+      expect((e as ProofTurnError).code).toBe('E_POLICY_NOT_FOUND');
     }
   });
 });

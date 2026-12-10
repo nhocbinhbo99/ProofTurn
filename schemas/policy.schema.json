@@ -1,6 +1,6 @@
 {
-  "$id": "https://agentlens.invalid/schemas/policy.schema.json",
-  "title": "AgentLens policy (.agentlens/policy.yml)",
+  "$id": "https://proofturn.invalid/schemas/policy.schema.json",
+  "title": "ProofTurn policy (.proofturn/policy.yml)",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
@@ -756,7 +756,7 @@
                     "type": "string",
                     "enum": [
                       "trustbut",
-                      "agentlens"
+                      "proofturn"
                     ]
                   },
                   "maxBytes": {

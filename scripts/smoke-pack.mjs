@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const work = realpathSync(mkdtempSync(join(tmpdir(), 'agentlens-pack-')));
+const work = realpathSync(mkdtempSync(join(tmpdir(), 'proofturn-pack-')));
 const isWin = process.platform === 'win32';
 const npm = isWin ? 'npm.cmd' : 'npm';
 
@@ -37,9 +37,9 @@ console.log(`packed ${tgz} sha256=${sha}`);
 const consumer = join(work, 'consumer');
 cpSync(join(root, 'examples', 'tiny-node'), consumer, { recursive: true });
 must(run(consumer, npm, ['install', '--offline', '--no-audit', '--no-fund', '--ignore-scripts', '--save-dev', tgzPath]), 'offline install');
-const cli = join(consumer, 'node_modules', '@agentlens-dev', 'cli', 'dist', 'cli', 'main.js');
+const cli = join(consumer, 'node_modules', 'proofturn', 'dist', 'cli', 'main.js');
 const home = join(work, 'home');
-const al = (...a) => run(consumer, process.execPath, [cli, ...a], { AGENTLENS_HOME: home, NO_COLOR: '1' });
+const al = (...a) => run(consumer, process.execPath, [cli, ...a], { PROOFTURN_HOME: home, NO_COLOR: '1' });
 
 const ver = must(al('--version'), 'version').stdout.trim();
 must(run(consumer, 'git', ['init', '-q', '-b', 'main']), 'git init');

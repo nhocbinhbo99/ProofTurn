@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { openWorkspace } from '../core/orchestrator.js';
 import { loadPolicy } from '../policy/load.js';
 import { packageRoot, type Out } from '../cli/io.js';
@@ -8,7 +8,7 @@ import type { Flags } from '../cli/commands.js';
 import { adapterFor } from './adapters.js';
 import type { Provider } from './types.js';
 
-export const MARKER = 'agentlens-hook';
+export const MARKER = 'proofturn-hook';
 type Json = Record<string, unknown>;
 
 export interface HookCommand {
@@ -64,12 +64,12 @@ export function addOwn(config: Json, provider: Provider, cmd: HookCommand, timeo
     hooks[event] = [...(Array.isArray(hooks[event]) ? hooks[event] : []), { hooks: [handler] }];
   };
   if (provider === 'claude-code') {
-    push('Stop', { type: 'command', command: cmd.node, args: [cmd.main, 'hook', 'claude', 'Stop'], timeout: timeoutSec, statusMessage: `AgentLens verification (${MARKER})` });
+    push('Stop', { type: 'command', command: cmd.node, args: [cmd.main, 'hook', 'claude', 'Stop'], timeout: timeoutSec, statusMessage: `ProofTurn verification (${MARKER})` });
   } else if (provider === 'codex') {
     const unix = `${posixQuote(cmd.node)} ${posixQuote(cmd.main)} hook codex Stop`;
     const win = `${winQuote(cmd.node)} ${winQuote(cmd.main)} hook codex Stop`;
-    push('Stop', { type: 'command', command: unix, commandWindows: win, timeout: timeoutSec, statusMessage: `AgentLens verification (${MARKER})` });
-    push('Interrupt', { type: 'command', command: unix.replace(/Stop$/, 'Interrupt'), commandWindows: win.replace(/Stop$/, 'Interrupt'), timeout: 3, statusMessage: `AgentLens (${MARKER})` });
+    push('Stop', { type: 'command', command: unix, commandWindows: win, timeout: timeoutSec, statusMessage: `ProofTurn verification (${MARKER})` });
+    push('Interrupt', { type: 'command', command: unix.replace(/Stop$/, 'Interrupt'), commandWindows: win.replace(/Stop$/, 'Interrupt'), timeout: 3, statusMessage: `ProofTurn (${MARKER})` });
   } else {
     // EXPERIMENTAL: schema not confirmed against current Antigravity docs.
     push('Stop', { name: MARKER, type: 'command', command: `${winQuote(cmd.node)} ${winQuote(cmd.main)} hook antigravity Stop`, timeout: timeoutSec });
@@ -87,20 +87,20 @@ function readConfig(path: string): Json {
     if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('not an object');
     return j as Json;
   } catch (e) {
-    throw new AgentLensError('E_INTEGRATION', `${path} is not valid JSON (${(e as Error).message}); refusing to modify it.`, 'Fix the file by hand first. AgentLens never overwrites a config it cannot parse.');
+    throw new ProofTurnError('E_INTEGRATION', `${path} is not valid JSON (${(e as Error).message}); refusing to modify it.`, 'Fix the file by hand first. ProofTurn never overwrites a config it cannot parse.');
   }
 }
 
 export function cmdIntegrate(out: Out, providerArg: string | undefined, flags: Flags): number {
   const adapter = adapterFor(providerArg);
-  if (!adapter) throw new AgentLensError('E_USAGE', 'integrate <claude|codex|antigravity> [--dry-run|--apply|--remove|--status]');
+  if (!adapter) throw new ProofTurnError('E_USAGE', 'integrate <claude|codex|antigravity> [--dry-run|--apply|--remove|--status]');
   const ws = openWorkspace(process.cwd());
   const path = join(ws.root, adapter.configFile);
   const before = readConfig(path);
   const installed = JSON.stringify(before).includes(MARKER);
   if (flags.status) {
     if (out.json) out.data({ provider: adapter.provider, configFile: adapter.configFile, installed, liveVerified: false });
-    else out.info(`${adapter.provider}: ${installed ? 'AgentLens hook present' : 'not installed'} in ${adapter.configFile}. Live behaviour is not verified by this command.`);
+    else out.info(`${adapter.provider}: ${installed ? 'ProofTurn hook present' : 'not installed'} in ${adapter.configFile}. Live behaviour is not verified by this command.`);
     return 0;
   }
   let timeoutSec = 60;
@@ -131,7 +131,7 @@ export function cmdIntegrate(out: Out, providerArg: string | undefined, flags: F
   }
   mkdirSync(dirname(path), { recursive: true });
   if (existsSync(path)) {
-    const bak = `${path}.agentlens-backup-${Date.now()}`;
+    const bak = `${path}.proofturn-backup-${Date.now()}`;
     copyFileSync(path, bak);
     out.info(`Backup: ${bak}`);
   }
@@ -142,7 +142,7 @@ export function cmdIntegrate(out: Out, providerArg: string | undefined, flags: F
       adapter.provider === 'codex'
         ? 'Codex skips new hooks until you trust them: open Codex and review them with /hooks.'
         : adapter.provider === 'claude-code'
-          ? 'Claude Code loads hooks from .claude/settings.json at session start; review them with /hooks. Do not enable this in the session that is building AgentLens itself.'
+          ? 'Claude Code loads hooks from .claude/settings.json at session start; review them with /hooks. Do not enable this in the session that is building ProofTurn itself.'
           : 'Confirm the hook in Antigravity’s hook settings; a failing hook may be ignored (fail-open).';
     out.info(trust);
     out.info('Automatic repair stays off unless policy feedback.mode is balanced or strict. Hooks are not a security boundary; use CI as the gate.');

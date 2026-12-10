@@ -1,14 +1,14 @@
 import { parseArgs } from 'node:util';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { AgentLensError, isAgentLensError } from '../core/errors.js';
+import { ProofTurnError, isProofTurnError } from '../core/errors.js';
 import { ENGINE_VERSION } from '../core/types.js';
 import { makeOut } from './io.js';
 import * as C from './commands.js';
 
-const HELP = `AgentLens ${ENGINE_VERSION} — verify AI-generated changes against an approved task contract.
+const HELP = `ProofTurn ${ENGINE_VERSION} — verify AI-generated changes against an approved task contract.
 
-Usage: agentlens <command> [options]
+Usage: proofturn <command> [options]
 
 Setup
   init [--template generic|node|laravel] [--force] [--dry-run]
@@ -82,7 +82,7 @@ export async function main(argv: string[]): Promise<number> {
   try {
     parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
   } catch (e) {
-    process.stderr.write(`agentlens: ${(e as Error).message}\nRun 'agentlens --help'.\n`);
+    process.stderr.write(`proofturn: ${(e as Error).message}\nRun 'proofturn --help'.\n`);
     return 3;
   }
   const flags = parsed.values as C.Flags;
@@ -151,7 +151,7 @@ export async function main(argv: string[]): Promise<number> {
       default:
         break;
     }
-    process.stderr.write(`agentlens: unknown command '${[cmd, sub].filter(Boolean).join(' ')}'. Run 'agentlens --help'.\n`);
+    process.stderr.write(`proofturn: unknown command '${[cmd, sub].filter(Boolean).join(' ')}'. Run 'proofturn --help'.\n`);
     return 3;
   } catch (e) {
     return reportError(e, out.json);
@@ -159,9 +159,9 @@ export async function main(argv: string[]): Promise<number> {
 }
 
 function reportError(e: unknown, json: boolean): number {
-  const err = isAgentLensError(e) ? e : new AgentLensError('E_INTERNAL', (e as Error)?.stack ?? String(e));
+  const err = isProofTurnError(e) ? e : new ProofTurnError('E_INTERNAL', (e as Error)?.stack ?? String(e));
   if (json) process.stdout.write(JSON.stringify({ error: { code: err.code, message: err.message, hint: err.hint ?? null } }, null, 2) + '\n');
-  else process.stderr.write(`agentlens: ${err.code}: ${err.message}${err.hint ? `\n  hint: ${err.hint}` : ''}\n`);
+  else process.stderr.write(`proofturn: ${err.code}: ${err.message}${err.hint ? `\n  hint: ${err.hint}` : ''}\n`);
   return 3;
 }
 
@@ -178,7 +178,7 @@ if (isEntry) {
       process.exitCode = code;
     },
     (e) => {
-      process.stderr.write(`agentlens: fatal: ${(e as Error)?.stack ?? e}\n`);
+      process.stderr.write(`proofturn: fatal: ${(e as Error)?.stack ?? e}\n`);
       process.exitCode = 3;
     },
   );

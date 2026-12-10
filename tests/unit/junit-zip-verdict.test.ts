@@ -8,7 +8,7 @@ import { computeVerdict, evaluateCriteria, exitCodeFor } from '../../src/core/ve
 import { classifyRegression } from '../../src/checks/regression.js';
 import { weakeningSignals } from '../../src/checks/testIntegrity.js';
 import { flattenKeys } from '../../src/checks/files.js';
-import { assessAgentLensReceipt } from '../../src/checks/receipt.js';
+import { assessProofTurnReceipt } from '../../src/checks/receipt.js';
 import type { CheckResult } from '../../src/core/types.js';
 
 describe('JUnit parser', () => {
@@ -157,10 +157,10 @@ describe('misc pure helpers', () => {
     expect(a.size).toBe(b.size);
     expect([...a]).not.toEqual([...b]);
   });
-  it('agentlens receipt must match subject (T38)', () => {
+  it('proofturn receipt must match subject (T38)', () => {
     const doc = { schemaVersion: 1, verdict: 'VERIFIED', subject: { headSha: 'abc', workingTreeHash: 'w' }, engine: { version: '1' } };
-    expect(assessAgentLensReceipt(doc, { headSha: 'abc', workingTreeHash: 'w' }).status).toBe('VERIFIED');
-    expect(assessAgentLensReceipt(doc, { headSha: 'def', workingTreeHash: 'w' }).code).toBe('F-RECEIPT-STALE');
-    expect(assessAgentLensReceipt({ foo: 1 }, { headSha: 'abc', workingTreeHash: 'w' }).status).toBe('UNVERIFIED');
+    expect(assessProofTurnReceipt(doc, { headSha: 'abc', workingTreeHash: 'w' }).status).toBe('VERIFIED');
+    expect(assessProofTurnReceipt(doc, { headSha: 'def', workingTreeHash: 'w' }).code).toBe('F-RECEIPT-STALE');
+    expect(assessProofTurnReceipt({ foo: 1 }, { headSha: 'abc', workingTreeHash: 'w' }).status).toBe('UNVERIFIED');
   });
 });

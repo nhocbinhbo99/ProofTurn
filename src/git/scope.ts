@@ -30,7 +30,7 @@ export function isCaseInsensitive(cfg: ScopeConfig): boolean {
   return process.platform === 'win32' || process.platform === 'darwin';
 }
 
-const PROTECTED = ['.agentlens/**', '.git/**'];
+const PROTECTED = ['.proofturn/**', '.git/**'];
 
 export function evaluateScope(root: string, changes: Change[], cfg: ScopeConfig, baseline: BaselineEntry[] = []): ScopeEvaluation {
   const ci = isCaseInsensitive(cfg);

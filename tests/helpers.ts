@@ -20,11 +20,11 @@ export interface TempRepo {
   cleanup(): void;
 }
 
-/** A real temporary Git repository plus an isolated AGENTLENS_HOME. */
+/** A real temporary Git repository plus an isolated PROOFTURN_HOME. */
 export function tempRepo(files: Record<string, string> = {}): TempRepo {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'al-repo-')));
   const home = realpathSync(mkdtempSync(join(tmpdir(), 'al-home-')));
-  process.env.AGENTLENS_HOME = home;
+  process.env.PROOFTURN_HOME = home;
   sh(root, 'git', ['init', '-q', '-b', 'main']);
   sh(root, 'git', ['config', 'user.email', 'test@example.com']);
   sh(root, 'git', ['config', 'user.name', 'Test']);

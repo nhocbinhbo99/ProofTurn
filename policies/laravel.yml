@@ -1,4 +1,4 @@
-# AgentLens policy — Laravel package template (schemaVersion 1)
+# ProofTurn policy — Laravel package template (schemaVersion 1)
 # Before approving: make sure `php artisan test` uses an isolated test database (e.g. SQLite :memory:)
 # and no production credentials. APP_ENV=testing alone does not make a database safe.
 schemaVersion: 1

@@ -5,8 +5,8 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 ## [Unreleased] — 0.4.0-beta.0
 
 ### Added
-- Local read-only dashboard (`agentlens dashboard`) with token cookie bootstrap, Host/Origin checks and strict CSP.
-- MCP server over stdio (`agentlens mcp`) with read-only tools; `run_verification` behind `--allow-run`.
+- Local read-only dashboard (`proofturn dashboard`) with token cookie bootstrap, Host/Origin checks and strict CSP.
+- MCP server over stdio (`proofturn mcp`) with read-only tools; `run_verification` behind `--allow-run`.
 - GitHub composite Action and CI matrix; CI approval through a pinned portable policy hash (`policy approve --policy-hash`).
 - Library entry point (`src/index.ts`) and generated JSON Schemas for policy and task files.
 - `examples/tiny-node` and `npm run demo` (honest vs. overclaiming agent).
@@ -22,9 +22,9 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 
 ### Added
 - Hook adapters for Claude Code and Codex (`Stop` event), experimental Antigravity adapter.
-- `agentlens integrate` with preview, backup, marked entries and clean removal.
+- `proofturn integrate` with preview, backup, marked entries and clean removal.
 - Bounded feedback controller (manual / balanced / strict), persisted budget, dedupe, no-progress stop, fail-open.
-- `agentlens claims import`: compare an agent's completion text with observed evidence.
+- `proofturn claims import`: compare an agent's completion text with observed evidence.
 
 ## 0.1 — local verification engine
 

@@ -120,8 +120,8 @@ describe('end-to-end verification on real temp repositories', () => {
   it('protects verification files: editing the policy invalidates approval and nothing runs', async () => {
     repo = tempRepo();
     await setupFixture(repo);
-    const p = readFileSync(join(repo.root, '.agentlens/policy.yml'), 'utf8');
-    repo.write('.agentlens/policy.yml', p.replace('timeoutMs: 20000', 'timeoutMs: 20001'));
+    const p = readFileSync(join(repo.root, '.proofturn/policy.yml'), 'utf8');
+    repo.write('.proofturn/policy.yml', p.replace('timeoutMs: 20000', 'timeoutMs: 20001'));
     repo.write('marker-should-not-exist.txt', '');
     repo.remove('marker-should-not-exist.txt');
     const { code, report } = await verifyJson(repo);
@@ -134,7 +134,7 @@ describe('end-to-end verification on real temp repositories', () => {
 
   it('T13: unapproved policy executes no command', async () => {
     repo = tempRepo();
-    repo.write('.agentlens/policy.yml', yaml(basePolicy()));
+    repo.write('.proofturn/policy.yml', yaml(basePolicy()));
     repo.write('runner.mjs', `import {writeFileSync} from 'node:fs'; writeFileSync('EXECUTED', 'yes');`);
     repo.write('src/app.js', '1');
     repo.commit('init');
@@ -146,7 +146,7 @@ describe('end-to-end verification on real temp repositories', () => {
 
   it('task start refuses an unapproved policy and a dirty tree (unless recorded)', async () => {
     repo = tempRepo();
-    repo.write('.agentlens/policy.yml', yaml(basePolicy()));
+    repo.write('.proofturn/policy.yml', yaml(basePolicy()));
     repo.write('task.yml', yaml(baseTask()));
     repo.write('src/app.js', '1');
     repo.commit('init');
@@ -163,7 +163,7 @@ describe('end-to-end verification on real temp repositories', () => {
 
   it('T12: dirty baseline file changed again -> attribution ambiguity surfaced', async () => {
     repo = tempRepo();
-    repo.write('.agentlens/policy.yml', yaml(basePolicy()));
+    repo.write('.proofturn/policy.yml', yaml(basePolicy()));
     repo.write('task.yml', yaml(baseTask([{ id: 'AC-01', description: 's', requires: ['scope'] }])));
     repo.write('src/app.js', '1');
     repo.write('src/other.js', '1');
@@ -280,7 +280,7 @@ describe('end-to-end verification on real temp repositories', () => {
     expect(html.stdout).not.toMatch(/<img src=x/);
     expect(html.stdout).not.toMatch(/<script/i);
     const md = await cli(repo, 'report', report.runId, '--format', 'md');
-    expect(md.stdout).toContain('AgentLens verification report');
+    expect(md.stdout).toContain('ProofTurn verification report');
     const hist = await cli(repo, 'history', '--json');
     expect(JSON.parse(hist.stdout).runs[0].runId).toBe(report.runId);
   });
@@ -310,7 +310,7 @@ describe('end-to-end verification on real temp repositories', () => {
 
   it('non-interactive approve without a reviewed hash never approves', async () => {
     repo = tempRepo();
-    repo.write('.agentlens/policy.yml', yaml(basePolicy()));
+    repo.write('.proofturn/policy.yml', yaml(basePolicy()));
     repo.commit('init');
     const r = await cli(repo, 'policy', 'approve');
     expect(r.code).toBe(2);

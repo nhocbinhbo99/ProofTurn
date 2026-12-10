@@ -6,18 +6,16 @@ setting; **BLOCKED** = needs the owner or an external system.
 
 ## Status
 
-- Current version / commit: `0.4.0-beta.0`, branch `main`, local repository only (nothing pushed or published).
+- Current version: `0.4.0-beta.0`, repository https://github.com/nhocbinhbo99/ProofTurn, Apache-2.0.
+  Not published to npm. Developed under the working name "AgentLens"; renamed to ProofTurn on 2026-12-10.
 - Phase 0: done. Research, competitor and name check, provider matrix, ADR 0001–0006 (`docs/research/`, `docs/decisions/`).
-- v0.1: done. Local verification engine and CLI (commit `1b493d1`).
+- v0.1: done. Local verification engine and CLI.
 - v0.2: done for contract level. Claude Code and Codex Stop-hook adapters, experimental Antigravity adapter, bounded
-  feedback loop, claims import (commit `a08be9d`). Live provider sessions NOT TESTED.
-- v0.3: done. Dashboard, MCP server, GitHub Action and CI matrix, library entry, JSON Schemas, demo, docs
-  (commits `6b244da` … `581df9f`). CI on GitHub NOT TESTED (not pushed).
-- v0.4: done. Adversarial suite, packaging smoke, threat model with T01–T38 traceability, benchmark
-  (commits `6840a51` … `d679747`).
+  feedback loop, claims import. Live provider sessions NOT TESTED.
+- v0.3: done. Dashboard, MCP server, GitHub Action and CI matrix, library entry, JSON Schemas, demo, docs.
+- v0.4: done. Adversarial suite, packaging smoke, threat model with T01–T38 traceability, benchmark.
 - v1.0 candidate: **not claimed**. The version stays `0.4.0-beta.0` because these stable-release gates are unmet: live
-  provider smoke, Linux/macOS runs, a GitHub-hosted CI run, an MCP client smoke, and the owner's choice of name and
-  license.
+  provider smoke, Linux/macOS runs (CI results pending), and an MCP client smoke.
 
 ## What works (with evidence)
 
@@ -48,10 +46,10 @@ setting; **BLOCKED** = needs the owner or an external system.
 | Command | Environment | Exit | Tests / results | Evidence |
 |---|---|---|---|---|
 | `npm run check` (typecheck, build, schema check, tests) | Windows 11, Node 24.22.1, Git 2.48.1 | 0 | 12 files, 127 tests passed | This run and a fresh clone (below) |
-| Fresh clone: `git clone` → `npm ci --offline` → `npm run check` | Same machine, `%TEMP%\al-clean-clone` | 0 | 127 passed, 1.3 min total | Commit `d679747` |
+| Fresh clone: `git clone` → `npm ci --offline` → `npm run check` | Same machine, `%TEMP%\al-clean-clone` | 0 | 127 passed, 1.3 min total | Before rename; rerun after rename, see below |
 | Fresh clone: `npm run demo` | Same | 0 | honest-agent VERIFIED; overclaiming-agent FAILED, claim CONTRADICTED | Demo stdout, `summary.json` |
 | Fresh clone: `node scripts/smoke-pack.mjs` | Same | 0 | Offline tarball install, verify VERIFIED, doctor exit 0 | Tarball SHA-256 printed per run |
-| Tarball content scan for user paths, e-mail, company names | Same | — | 0 matches | Pack of commit `d679747` |
+| Tarball content scan for user paths, e-mail, company names | Same | — | 0 matches | Packed tarball |
 | `node benchmarks/run-benchmark.mjs --iterations 3` | Same | 0 | Gate passed: 0 detectable violations VERIFIED | `benchmarks/results/2026-12-10-win32.json` |
 | Dogfood: `verify --ci --base HEAD --profile full` on this repo | Same | 1 | FAILED by design (policy + workflow edited in that change) | `docs/ci.md` |
 | Dashboard in a browser on a demo repo | Same | — | Overview and run pages render; screenshots taken | `docs/assets/dashboard-overview.png` |
@@ -89,7 +87,7 @@ setting; **BLOCKED** = needs the owner or an external system.
 - Remaining risks: not a sandbox; same-user tampering; heuristic test-integrity; live hooks unverified; CI pin trusts
   runner `PATH`. Full list: [threat model](architecture/threat-model.md), [known limitations](known-limitations.md).
 - Package: 104 files, 101 KB packed, 370 KB unpacked; 10 runtime packages (MIT/ISC).
-- Runtime (benchmark, tiny project): `verify` median 827 ms (p95 960 ms), AgentLens overhead median 558 ms, peak RSS
+- Runtime (benchmark, tiny project): `verify` median 827 ms (p95 960 ms), ProofTurn overhead median 558 ms, peak RSS
   median 66.2 MB, ~11 KB evidence per run. No daemon, GPU, network or LLM.
 - Benchmark source and raw results: `benchmarks/run-benchmark.mjs`, `benchmarks/scenarios.mjs`,
   `benchmarks/results/2026-12-10-win32.json` and `.csv`.
@@ -101,10 +99,8 @@ setting; **BLOCKED** = needs the owner or an external system.
 |---|---|---|
 | Live Claude Code / Codex smoke not run | Feedback loop proven only against documented contracts | Follow [live-smoke.md](verification/live-smoke.md) in a throwaway repo and record results |
 | Antigravity hook docs unreachable | Adapter shape unconfirmed | Keep `--experimental`; recheck docs later |
-| Nothing pushed | CI matrix (Linux/macOS) and Action never ran | Owner creates the remote and pushes; then read the CI results |
-| Name and license not chosen | Cannot publish; npm name `agentlens` is taken | Owner picks a name (candidates in `docs/research/landscape.md`) and a license; then update `package.json` |
-| `implement_plan.md` is tracked and mentions the owner's employer projects | Should not be public as is | Owner decides: remove from the repo, or redact before publishing |
-| No real MCP client smoke | Protocol tested by tests only | Add `agentlens mcp` to an MCP client in a throwaway repo and call `get_task_status` |
+| CI not yet observed | Linux/macOS results unknown until the first GitHub Actions run | Check the Actions tab after the push |
+| No real MCP client smoke | Protocol tested by tests only | Add `proofturn mcp` to an MCP client in a throwaway repo and call `get_task_status` |
 | Ctrl+C (exit 130) and disk-full paths not automated | Covered by code review only | Manual check, or add tests later |
 
 ## Run locally
@@ -115,7 +111,7 @@ npm run check
 npm run demo
 npm run smoke:pack
 node benchmarks/run-benchmark.mjs --iterations 3
-node dist/cli/main.js dashboard          # inside a repo that has AgentLens runs
+node dist/cli/main.js dashboard          # inside a repo that has ProofTurn runs
 node dist/cli/main.js mcp                # stdio; for an MCP client config
 node dist/cli/main.js integrate claude --dry-run
 ```
@@ -124,6 +120,5 @@ node dist/cli/main.js integrate claude --dry-run
 
 - Prepared: source, README, docs, CHANGELOG, THIRD_PARTY_NOTICES, SECURITY, CONTRIBUTING, GitHub Action, CI workflow,
   JSON Schemas, demo, benchmark with raw data, packaging smoke script, portfolio material in `docs/portfolio/`.
-- Needs owner review and approval before publication: final name and npm scope, LICENSE file, whether
-  `implement_plan.md` stays, creating the public repository, `git push`, any npm publish or GitHub release.
-- Nothing has been pushed or published.
+- Source pushed to GitHub on 2026-12-10 (`main` and `dev`). `implement_plan.md` stays local only and was removed from history.
+- Still needs owner approval: any npm publish or GitHub release.
