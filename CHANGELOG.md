@@ -11,6 +11,12 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 - Library entry point (`src/index.ts`) and generated JSON Schemas for policy and task files.
 - `examples/tiny-node` and `npm run demo` (honest vs. overclaiming agent).
 - README, CLI reference, known limitations, security policy.
+- Threat model with T01–T38 test traceability; adversarial integration suite.
+- Benchmark (25 synthetic scenarios, three baselines) with raw results; offline packaging smoke test.
+- Implementation status report, live provider smoke checklist, portfolio material.
+
+### Fixed
+- Artifact findings now name repo-relative source paths and `<artifact>!/<entry>` paths.
 
 ## 0.2 — provider integrations
 

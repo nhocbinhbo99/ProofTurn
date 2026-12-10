@@ -27,6 +27,6 @@ Accessed 2026-12-10. "Documented" means read in official docs; "contract-tested"
 
 | Provider | Version | OS | Contract tests | Live smoke |
 |---|---|---|---|---|
-| Claude Code | not recorded | Windows 11 | yes (`tests/integration/hooks.test.ts`) | NOT TESTED — must not be installed into the session building this repo (self-trigger risk); owner can run `docs/verification/live-smoke.md` |
+| Claude Code | not recorded | Windows 11 | yes (`tests/contract/providers.test.ts`, `tests/integration/hook.test.ts`) | NOT TESTED — must not be installed into the session building this repo (self-trigger risk); owner can run `docs/verification/live-smoke.md` |
 | Codex | not installed/probed | — | yes | NOT TESTED |
 | Antigravity | not installed/probed | — | yes (assumed schema) | NOT TESTED; docs unreachable |
