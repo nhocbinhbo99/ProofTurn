@@ -85,7 +85,7 @@ describe('MCP server', () => {
       const quick = JSON.parse((await call(tools, repo.root, 'run_verification', { profile: 'quick' })).content[0]!.text);
       expect(quick.verdict).toBe('INCOMPLETE');
       // Edit the policy: approval no longer matches, so nothing must run.
-      repo.write('.agentlens/policy.yml', repo.git('show', 'HEAD:.agentlens/policy.yml').replace('20000', '20001'));
+      repo.write('.proofturn/policy.yml', repo.git('show', 'HEAD:.proofturn/policy.yml').replace('20000', '20001'));
       const blocked = JSON.parse((await call(tools, repo.root, 'run_verification', { profile: 'full' })).content[0]!.text);
       expect(blocked.verdict).not.toBe('VERIFIED');
       expect(blocked.checks.every((c: { status: string }) => c.status === 'NOT_RUN')).toBe(true);
@@ -98,7 +98,7 @@ describe('MCP server', () => {
   it.skipIf(!existsSync(built))('stdio transport writes only JSON-RPC to stdout (built CLI)', async () => {
     repo = tempRepo();
     await setupFixture(repo);
-    const child = spawn(process.execPath, [built, 'mcp'], { cwd: repo.root, env: { ...process.env, AGENTLENS_HOME: repo.home }, windowsHide: true });
+    const child = spawn(process.execPath, [built, 'mcp'], { cwd: repo.root, env: { ...process.env, PROOFTURN_HOME: repo.home }, windowsHide: true });
     let out = '';
     child.stdout.setEncoding('utf8').on('data', (c: string) => (out += c));
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 't', version: '1' } } }) + '\n');

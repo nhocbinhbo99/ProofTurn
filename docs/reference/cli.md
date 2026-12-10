@@ -10,14 +10,14 @@ Run the built CLI with `node dist/cli/main.js <command>`. All commands accept `-
 | 0 | `VERIFIED` (or command succeeded) |
 | 1 | `FAILED`, or a command refused / found problems |
 | 2 | `INCOMPLETE` (something could not be verified: unapproved policy, missing evidence, manual criteria, narrow profile) |
-| 3 | `ERROR` (AgentLens could not run: bad usage, not a Git repo, invalid policy, lock held) |
+| 3 | `ERROR` (ProofTurn could not run: bad usage, not a Git repo, invalid policy, lock held) |
 | 130 | Cancelled (Ctrl+C); the run is recorded as `CANCELLED` |
 
 ## Setup
 
 | Command | Purpose |
 |---|---|
-| `init [--template generic\|node\|laravel] [--force] [--dry-run]` | Write `.agentlens/policy.yml` from a template. Never overwrites without `--force`. |
+| `init [--template generic\|node\|laravel] [--force] [--dry-run]` | Write `.proofturn/policy.yml` from a template. Never overwrites without `--force`. |
 | `doctor [--json]` | Read-only diagnostics: Node, Git, repo, policy validity, approval, storage, installed hooks. |
 | `policy validate [--file <path>] [--json]` | Strict schema validation (unknown keys, duplicate keys and YAML anchors are rejected). |
 | `policy show [--json]` | Effective commands with resolved executables, scope, local fingerprint, portable policy hash. |
@@ -26,9 +26,9 @@ Run the built CLI with `node dist/cli/main.js <command>`. All commands accept `-
 | `policy approve --policy-hash <hash>` | CI: approve only if the policy matches a portable hash pinned in the workflow ([ADR 0007](../decisions/0007-ci-pinned-policy-hash.md)). |
 | `policy revoke` | Remove the approval (history kept). |
 
-Approval is stored outside the repository, in `AGENTLENS_HOME` or the per-user state directory
-(`%LOCALAPPDATA%\agentlens` on Windows, `~/Library/Application Support/agentlens` on macOS,
-`$XDG_STATE_HOME/agentlens` or `~/.local/state/agentlens` on Linux).
+Approval is stored outside the repository, in `PROOFTURN_HOME` or the per-user state directory
+(`%LOCALAPPDATA%\proofturn` on Windows, `~/Library/Application Support/proofturn` on macOS,
+`$XDG_STATE_HOME/proofturn` or `~/.local/state/proofturn` on Linux).
 
 ## Tasks
 
@@ -80,5 +80,5 @@ Full schemas: [schemas/policy.schema.json](../../schemas/policy.schema.json), [s
 
 | Variable | Effect |
 |---|---|
-| `AGENTLENS_HOME` | Override the state directory (approvals, tasks, runs). |
+| `PROOFTURN_HOME` | Override the state directory (approvals, tasks, runs). |
 | `NO_COLOR` | Disable colored terminal output. |

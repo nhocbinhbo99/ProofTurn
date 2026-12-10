@@ -24,7 +24,7 @@ export async function cli(repo: TempRepo, ...args: string[]): Promise<CliResult>
     return true;
   }) as typeof process.stderr.write;
   process.chdir(repo.root);
-  process.env.AGENTLENS_HOME = repo.home;
+  process.env.PROOFTURN_HOME = repo.home;
   try {
     const code = await main(args);
     return { code, stdout, stderr };
@@ -53,7 +53,7 @@ export interface RunnerSpec {
 
 /** Standard fixture: policy + fake runner committed, policy approved, task started. */
 export async function setupFixture(repo: TempRepo, opts: { policy?: Record<string, unknown>; task?: Record<string, unknown>; spec?: RunnerSpec } = {}): Promise<void> {
-  repo.write('.agentlens/policy.yml', yaml(opts.policy ?? basePolicy()));
+  repo.write('.proofturn/policy.yml', yaml(opts.policy ?? basePolicy()));
   repo.write('task.yml', yaml(opts.task ?? baseTask()));
   repo.write('runner.mjs', FAKE_RUNNER);
   repo.write('runner-spec.json', JSON.stringify(opts.spec ?? { cases: [{ name: 'a' }, { name: 'b' }] }));

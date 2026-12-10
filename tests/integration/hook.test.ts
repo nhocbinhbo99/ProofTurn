@@ -16,7 +16,7 @@ async function fire(adapter: AgentAdapter, payload: Record<string, unknown>): Pr
   process.stdout.write = ((c: string) => ((stdout += c), true)) as typeof process.stdout.write;
   process.stderr.write = (() => true) as typeof process.stderr.write;
   process.chdir(repo.root);
-  process.env.AGENTLENS_HOME = repo.home;
+  process.env.PROOFTURN_HOME = repo.home;
   try {
     const code = await handle(adapter, adapter.normalizeEvent(payload, 'Stop'));
     return { code, stdout };

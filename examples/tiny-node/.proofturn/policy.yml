@@ -1,5 +1,5 @@
-# AgentLens policy — Node.js template (schemaVersion 1)
-# Untrusted until a human runs `agentlens policy approve` and reviews the effective commands.
+# ProofTurn policy — Node.js template (schemaVersion 1)
+# Untrusted until a human runs `proofturn policy approve` and reviews the effective commands.
 schemaVersion: 1
 project:
   id: tiny-node-demo

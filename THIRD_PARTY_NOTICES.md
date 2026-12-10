@@ -1,6 +1,6 @@
 # Third-party notices
 
-AgentLens bundles no third-party source code. At runtime it depends on these npm packages (versions pinned in
+ProofTurn bundles no third-party source code. At runtime it depends on these npm packages (versions pinned in
 `package-lock.json`; licenses as declared in their package metadata):
 
 | Package | Version | License |
@@ -19,3 +19,7 @@ AgentLens bundles no third-party source code. At runtime it depends on these npm
 Development-only tools (TypeScript, Vitest, @types/node and their dependencies) are not shipped.
 
 Research references (not used as code): see [docs/research/landscape.md](docs/research/landscape.md).
+
+License review (2026-12-10): all runtime dependencies are MIT or ISC, compatible with ProofTurn's Apache-2.0 license.
+Development dependencies include Apache-2.0, BSD-3-Clause and MPL-2.0 (lightningcss, via the test toolchain) packages; they are
+not distributed with ProofTurn.

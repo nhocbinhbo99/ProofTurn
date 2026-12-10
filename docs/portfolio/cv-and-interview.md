@@ -1,11 +1,11 @@
 # CV snippets and interview notes
 
-Use only what is true at the time you send it. Replace "AgentLens" with the final name once chosen. If the repository
+Use only what is true at the time you send it. If the repository
 is not public yet, say "private, available on request" instead of linking.
 
 ## CV entry (English)
 
-**AgentLens: verification gateway for AI coding agents** (TypeScript, Node.js, Git), personal open-source project, 2026
+**ProofTurn: verification gateway for AI coding agents** (TypeScript, Node.js, Git), personal open-source project, 2026
 
 - Built a local-first CLI that checks AI-generated code changes against a human-approved task contract: Git scope,
   approved test runs with JUnit evidence, test-weakening detection, fail-before/pass-after regression proof, and
@@ -21,7 +21,7 @@ is not public yet, say "private, available on request" instead of linking.
 
 ## CV entry (tiếng Việt)
 
-**AgentLens: cổng kiểm chứng cho AI coding agent** (TypeScript, Node.js, Git), dự án mã nguồn mở cá nhân, 2026
+**ProofTurn: cổng kiểm chứng cho AI coding agent** (TypeScript, Node.js, Git), dự án mã nguồn mở cá nhân, 2026
 
 - Xây dựng CLI chạy cục bộ để kiểm tra thay đổi do AI tạo ra theo hợp đồng task đã được người duyệt: phạm vi file
   trên Git, chạy test đã duyệt kèm bằng chứng JUnit, phát hiện test bị làm yếu, chứng minh lỗi "fail trước / pass
@@ -40,7 +40,7 @@ Record a real run of `npm run demo` and the dashboard; do not stage results.
 | Time | Show | Say |
 |---|---|---|
 | 0–10 s | Overclaiming scenario: agent message "All 6 tests passed" | "The agent says it is done. Should I merge?" |
-| 10–25 s | `npm run demo` output for both scenarios | "AgentLens runs only the checks I approved and records what actually happened." |
+| 10–25 s | `npm run demo` output for both scenarios | "ProofTurn runs only the checks I approved and records what actually happened." |
 | 25–40 s | HTML report: `F-SCOPE-OUTSIDE package.json`, `F-TEST-FAIL`, removed assertion, claim CONTRADICTED | "It edited a file outside the task, a test fails, and it deleted an assertion." |
 | 40–55 s | Dashboard overview and requirement table | "Each acceptance criterion links to evidence. The manual one stays UNVERIFIED." |
 | 55–75 s | Benchmark table in the README | "On 25 labelled cases it caught every detectable violation; plain test exit codes caught half. It cannot catch a wrong business rule, and says so." |
@@ -49,7 +49,7 @@ Record a real run of `npm run demo` and the dashboard; do not stage results.
 ## Interview preparation
 
 **Why no LLM in the core?** Verification has to be reproducible and cheap enough to run on every agent turn. A second
-model's opinion is another claim, not evidence. AgentLens reports what it can observe and abstains otherwise.
+model's opinion is another claim, not evidence. ProofTurn reports what it can observe and abstains otherwise.
 
 **How do hooks work, and why bounded?** Claude Code and Codex call a command at Stop with JSON on stdin; returning
 `{"decision":"block","reason":…}` makes the agent continue. A naive gate can loop forever and burn quota, so the budget
@@ -60,11 +60,11 @@ security and scope findings are never auto-repaired, and any internal error fail
 and resolved executables to a fingerprint stored outside the repo. In CI, a portable hash is pinned in the reviewed
 workflow instead.
 
-**What does fail-before/pass-after prove?** A regression test that also passes on the old code proves nothing. AgentLens
+**What does fail-before/pass-after prove?** A regression test that also passes on the old code proves nothing. ProofTurn
 snapshots the base commit with `git archive`, adds the new test, and requires a non-environmental failure there and a
 pass on the change.
 
-**Windows trade-offs?** Since the Node fix for CVE-2024-27980, `.cmd` files need a shell. AgentLens only wraps them in
+**Windows trade-offs?** Since the Node fix for CVE-2024-27980, `.cmd` files need a shell. ProofTurn only wraps them in
 `cmd.exe` when every argument passes a strict allowlist. A failing test also revealed that a directory junction inside
 the repo could point outside it; scope now resolves real paths and blocks that.
 

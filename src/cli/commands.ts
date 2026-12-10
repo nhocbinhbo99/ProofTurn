@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, statfsSync } from '
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { stringify as yamlStringify } from 'yaml';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { ENGINE_VERSION, type RunReport } from '../core/types.js';
 import { exitCodeFor, type Waiver } from '../core/verdict.js';
 import { verify, openWorkspace, profileChecks, defaultProfile } from '../core/orchestrator.js';
@@ -30,18 +30,18 @@ function str(f: Flags, k: string): string | undefined {
 export function cmdInit(out: Out, flags: Flags): number {
   const ws = openWorkspace(process.cwd());
   const template = str(flags, 'template') ?? 'generic';
-  if (!['generic', 'node', 'laravel'].includes(template)) throw new AgentLensError('E_USAGE', `Unknown template '${template}' (generic|node|laravel).`);
-  const dir = join(ws.root, '.agentlens');
+  if (!['generic', 'node', 'laravel'].includes(template)) throw new ProofTurnError('E_USAGE', `Unknown template '${template}' (generic|node|laravel).`);
+  const dir = join(ws.root, '.proofturn');
   const target = join(dir, 'policy.yml');
   if (existsSync(target) && !flags.force) {
-    throw new AgentLensError('E_USAGE', `${POLICY_REL} already exists.`, 'Edit it directly, or pass --force to overwrite (the old approval becomes invalid).');
+    throw new ProofTurnError('E_USAGE', `${POLICY_REL} already exists.`, 'Edit it directly, or pass --force to overwrite (the old approval becomes invalid).');
   }
   const text = readFileSync(join(packageRoot(), 'policies', `${template}.yml`), 'utf8');
   const projectId = (ws.root.split(/[\\/]/).pop() ?? 'project').replace(/[^A-Za-z0-9_.-]/g, '-').replace(/^[^A-Za-z0-9]+/, '') || 'project';
   const policyText = text.replace(/^(\s*id: )my-[a-z-]+$/m, `$1${projectId.slice(0, 60)}`);
   const raw = parseStrictYaml(policyText, 'template');
   const { policy } = validatePolicyObject(raw);
-  if (!policy) throw new AgentLensError('E_INTERNAL', 'Bundled template failed validation.');
+  if (!policy) throw new ProofTurnError('E_INTERNAL', 'Bundled template failed validation.');
   const taskTemplate = {
     schemaVersion: 1,
     task: {
@@ -59,19 +59,19 @@ export function cmdInit(out: Out, flags: Flags): number {
     },
   };
   if (flags['dry-run']) {
-    out.info(`Would write ${POLICY_REL} (template: ${template}) and .agentlens/task.example.yml.`);
+    out.info(`Would write ${POLICY_REL} (template: ${template}) and .proofturn/task.example.yml.`);
     out.info(policyText);
     return 0;
   }
   mkdirSync(dir, { recursive: true });
   writeFileSync(target, policyText);
   const taskPath = join(dir, 'task.example.yml');
-  if (!existsSync(taskPath)) writeFileSync(taskPath, '# Copy to a task file, edit, then: agentlens task start --file <file>\n' + yamlStringify(taskTemplate));
-  out.info(`Created ${POLICY_REL} (template: ${template}) and .agentlens/task.example.yml.`);
+  if (!existsSync(taskPath)) writeFileSync(taskPath, '# Copy to a task file, edit, then: proofturn task start --file <file>\n' + yamlStringify(taskTemplate));
+  out.info(`Created ${POLICY_REL} (template: ${template}) and .proofturn/task.example.yml.`);
   out.info('Nothing was executed and nothing is trusted yet. Next:');
-  out.info('  1. Review and edit .agentlens/policy.yml (scope, commands).');
-  out.info('  2. agentlens policy approve   — shows every effective command before you approve.');
-  out.info('  3. agentlens task start --file .agentlens/task.example.yml');
+  out.info('  1. Review and edit .proofturn/policy.yml (scope, commands).');
+  out.info('  2. proofturn policy approve   — shows every effective command before you approve.');
+  out.info('  3. proofturn task start --file .proofturn/task.example.yml');
   return 0;
 }
 
@@ -117,8 +117,8 @@ export function cmdDoctor(out: Out): number {
       ['antigravity', '.agents/hooks.json'],
     ] as const) {
       const abs = join(ws.root, file);
-      const has = existsSync(abs) && readFileSync(abs, 'utf8').includes('agentlens');
-      checks.push({ name: `integration:${p}`, ok: has ? true : null, detail: has ? `${file} contains an AgentLens hook (live behaviour not verified by doctor)` : 'not installed' });
+      const has = existsSync(abs) && readFileSync(abs, 'utf8').includes('proofturn');
+      checks.push({ name: `integration:${p}`, ok: has ? true : null, detail: has ? `${file} contains an ProofTurn hook (live behaviour not verified by doctor)` : 'not installed' });
     }
   } catch (e) {
     checks.push({ name: 'repository', ok: false, detail: (e as Error).message });
@@ -126,7 +126,7 @@ export function cmdDoctor(out: Out): number {
   if (out.json) {
     out.data({ engineVersion: ENGINE_VERSION, platform: `${process.platform}-${process.arch}`, stateHome: home, repo, checks });
   } else {
-    out.info(`AgentLens ${ENGINE_VERSION} on ${process.platform}-${process.arch}`);
+    out.info(`ProofTurn ${ENGINE_VERSION} on ${process.platform}-${process.arch}`);
     for (const c of checks) out.info(`  ${c.ok === true ? '[ok]  ' : c.ok === false ? '[FAIL]' : '[--]  '} ${c.name.padEnd(24)} ${c.detail}`);
   }
   return checks.some((c) => c.ok === false) ? 1 : 0;
@@ -267,27 +267,27 @@ function safeUser(): string {
 export function cmdTaskStart(out: Out, flags: Flags): number {
   const ws = openWorkspace(process.cwd());
   const file = str(flags, 'file');
-  if (!file) throw new AgentLensError('E_USAGE', 'task start requires --file <task.yml>.');
+  if (!file) throw new ProofTurnError('E_USAGE', 'task start requires --file <task.yml>.');
   const lp = loadPolicy(ws.root);
   const { fingerprint } = approvalFingerprint(lp.policy, ws.root);
   const st = approvalState(ws.store, fingerprint);
   if (st.state !== 'approved') {
-    throw new AgentLensError('E_APPROVAL', `Policy is ${st.state === 'changed' ? 'changed since approval' : 'not approved'}; a task cannot start on an unapproved policy.`, 'Run `agentlens policy approve`.');
+    throw new ProofTurnError('E_APPROVAL', `Policy is ${st.state === 'changed' ? 'changed since approval' : 'not approved'}; a task cannot start on an unapproved policy.`, 'Run `proofturn policy approve`.');
   }
   const loaded = loadTaskFile(ws.root, file, lp.policy);
   const existing = activeTask(ws.store);
   if (existing && !flags.replace) {
-    throw new AgentLensError('E_TASK_ACTIVE', `Task ${existing.taskId} is still active (${existing.state}).`, 'Finish or cancel it first, or pass --replace.');
+    throw new ProofTurnError('E_TASK_ACTIVE', `Task ${existing.taskId} is still active (${existing.state}).`, 'Finish or cancel it first, or pass --replace.');
   }
   if (existsSync(ws.store.path('tasks', `${assertSafeId(loaded.task.id)}.json`)) && !flags.replace) {
-    throw new AgentLensError('E_TASK_ACTIVE', `A task with id ${loaded.task.id} already exists in history.`, 'Use a new task id.');
+    throw new ProofTurnError('E_TASK_ACTIVE', `A task with id ${loaded.task.id} already exists in history.`, 'Use a new task id.');
   }
   const head = headSha(ws.root);
-  if (!head) throw new AgentLensError('E_GIT', 'Repository has no commits; commit a baseline first.');
+  if (!head) throw new ProofTurnError('E_GIT', 'Repository has no commits; commit a baseline first.');
   const base = str(flags, 'base') ? resolveCommit(ws.root, str(flags, 'base')!) : head;
   const wt = workingTreeState(ws.root);
   if (wt.dirty && !flags['allow-dirty']) {
-    throw new AgentLensError(
+    throw new ProofTurnError(
       'E_DIRTY_BASELINE',
       `Working tree has ${wt.entries.length} uncommitted change(s); a task must start from a known baseline.`,
       'Commit or review them first, or pass --allow-dirty to record them as a pre-existing manifest (attribution becomes ambiguous for those files).',
@@ -326,7 +326,7 @@ export function cmdTaskStart(out: Out, flags: Flags): number {
   out.info(`Base ${base}${rec.dirtyBaseline ? ` (dirty baseline: ${rec.baseline.length} pre-existing change(s) recorded)` : ''}`);
   out.info('Criteria:');
   for (const c of rec.criteria) out.info(`  ${c.id} ${c.required ? '(required)' : '(optional)'} ${c.kind === 'manual' ? '[manual review] ' : ''}${c.description}  ← ${c.requires.join(', ') || 'human'}`);
-  out.info('Verify with: agentlens verify  (profiles: ' + Object.keys(lp.policy.profiles).join(', ') + ')');
+  out.info('Verify with: proofturn verify  (profiles: ' + Object.keys(lp.policy.profiles).join(', ') + ')');
   return 0;
 }
 
@@ -335,7 +335,7 @@ export function cmdTaskStatus(out: Out, flags: Flags): number {
   const t = str(flags, 'task') ? getTask(ws.store, str(flags, 'task')!) : activeTask(ws.store);
   if (!t) {
     if (out.json) out.data({ active: null });
-    else out.info('No active task. Start one with: agentlens task start --file <task.yml>');
+    else out.info('No active task. Start one with: proofturn task start --file <task.yml>');
     return 0;
   }
   const last = t.runs.length ? ws.store.read<RunReport>('runs', t.runs[t.runs.length - 1]!, 'report.json') : null;
@@ -353,7 +353,7 @@ export function cmdTaskStatus(out: Out, flags: Flags): number {
 export function cmdTaskFinish(out: Out, flags: Flags, decision: 'accepted' | 'rejected' | 'cancel'): number {
   const ws = openWorkspace(process.cwd());
   const t = activeTask(ws.store);
-  if (!t) throw new AgentLensError('E_TASK_NOT_FOUND', 'No active task.');
+  if (!t) throw new ProofTurnError('E_TASK_NOT_FOUND', 'No active task.');
   if (decision === 'cancel') {
     transition(t, 'Cancelled', str(flags, 'reason'));
     saveTask(ws.store, t);
@@ -365,7 +365,7 @@ export function cmdTaskFinish(out: Out, flags: Flags, decision: 'accepted' | 're
   const rationale = str(flags, 'rationale') ?? '';
   if (decision === 'accepted' && (!last || last.verdict !== 'VERIFIED' || !last.profileCoversAllRequired)) {
     if (!rationale) {
-      throw new AgentLensError('E_USAGE', `Latest run is ${last ? `${last.verdict} (profile ${last.profile})` : 'missing'}; accepting requires --rationale explaining the residual risk.`, 'Finish never bypasses verification: the verdict stays as recorded.');
+      throw new ProofTurnError('E_USAGE', `Latest run is ${last ? `${last.verdict} (profile ${last.profile})` : 'missing'}; accepting requires --rationale explaining the residual risk.`, 'Finish never bypasses verification: the verdict stays as recorded.');
     }
   }
   t.humanDecision = { decision, by: safeUser(), at: new Date().toISOString(), rationale };
@@ -379,11 +379,11 @@ export function cmdTaskFinish(out: Out, flags: Flags, decision: 'accepted' | 're
 export function cmdTaskWaive(out: Out, flags: Flags): number {
   const ws = openWorkspace(process.cwd());
   const t = activeTask(ws.store);
-  if (!t) throw new AgentLensError('E_TASK_NOT_FOUND', 'No active task.');
+  if (!t) throw new ProofTurnError('E_TASK_NOT_FOUND', 'No active task.');
   const id = str(flags, 'criterion');
   const rationale = str(flags, 'rationale');
-  if (!id || !rationale) throw new AgentLensError('E_USAGE', 'task waive requires --criterion <id> and --rationale <text>.');
-  if (!t.criteria.some((c) => c.id === id)) throw new AgentLensError('E_USAGE', `Unknown criterion ${id}.`);
+  if (!id || !rationale) throw new ProofTurnError('E_USAGE', 'task waive requires --criterion <id> and --rationale <text>.');
+  if (!t.criteria.some((c) => c.id === id)) throw new ProofTurnError('E_USAGE', `Unknown criterion ${id}.`);
   const w: Waiver = { criterionId: id, rationale, by: safeUser(), at: new Date().toISOString(), ...(str(flags, 'expires') ? { expiresAt: new Date(str(flags, 'expires')!).toISOString() } : {}) };
   t.waivers.push(w);
   t.history.push({ at: w.at, event: 'waiver', detail: `${id}: ${rationale}` });
@@ -413,7 +413,7 @@ export async function cmdVerify(out: Out, flags: Flags): Promise<number> {
 export function loadRun(store: RepoStore, runId: string): RunReport {
   assertSafeId(runId, 'run id');
   const r = store.read<RunReport>('runs', runId, 'report.json');
-  if (!r) throw new AgentLensError('E_NOT_FOUND', `Run ${runId} not found.`);
+  if (!r) throw new ProofTurnError('E_NOT_FOUND', `Run ${runId} not found.`);
   const claims = store.read<{ claims: RunReport['claims'] }>('runs', runId, 'claims.json');
   if (claims?.claims) r.claims = claims.claims;
   return r;
@@ -436,7 +436,7 @@ export function evidenceTexts(store: RepoStore, r: RunReport, maxEach = 64 * 102
 export function cmdReport(out: Out, positional: string[], flags: Flags): number {
   const ws = openWorkspace(process.cwd());
   const runId = positional[0] ?? (ws.store.listRuns()[0]?.runId as string | undefined);
-  if (!runId) throw new AgentLensError('E_NOT_FOUND', 'No runs yet. Run `agentlens verify` first.');
+  if (!runId) throw new ProofTurnError('E_NOT_FOUND', 'No runs yet. Run `proofturn verify` first.');
   const r = loadRun(ws.store, runId);
   const format = str(flags, 'format') ?? 'text';
   let body: string;
@@ -444,7 +444,7 @@ export function cmdReport(out: Out, positional: string[], flags: Flags): number 
   else if (format === 'md' || format === 'markdown') body = renderMarkdown(r);
   else if (format === 'html') body = renderHtml(r, evidenceTexts(ws.store, r));
   else if (format === 'text') body = renderTerminal(r);
-  else throw new AgentLensError('E_USAGE', `Unknown format '${format}' (json|html|md|text).`);
+  else throw new ProofTurnError('E_USAGE', `Unknown format '${format}' (json|html|md|text).`);
   const dest = str(flags, 'out');
   if (dest) {
     const abs = resolve(process.cwd(), dest);
@@ -474,10 +474,10 @@ export function cmdHistory(out: Out, flags: Flags): number {
 export function cmdEvidenceShow(out: Out, positional: string[]): number {
   const ws = openWorkspace(process.cwd());
   const [runId, evId] = positional;
-  if (!runId || !evId) throw new AgentLensError('E_USAGE', 'evidence show <run-id> <evidence-id>');
+  if (!runId || !evId) throw new ProofTurnError('E_USAGE', 'evidence show <run-id> <evidence-id>');
   const r = loadRun(ws.store, runId);
   const e = r.evidence.find((x) => x.id === evId);
-  if (!e) throw new AgentLensError('E_NOT_FOUND', `Evidence ${evId} not found in ${runId}.`);
+  if (!e) throw new ProofTurnError('E_NOT_FOUND', `Evidence ${evId} not found in ${runId}.`);
   const text = e.relativePath ? readFileSync(ws.store.runFile(runId, e.relativePath), 'utf8') : null;
   if (out.json) out.data({ evidence: e, text });
   else {

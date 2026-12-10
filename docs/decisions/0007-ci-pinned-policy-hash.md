@@ -9,14 +9,14 @@ Local approval (ADR 0002) binds a human decision to a fingerprint of the policy,
 **resolved executable paths** on that machine. A CI runner resolves `node` to a different path, so a fingerprint
 reviewed on a laptop can never match in CI. CI also has no interactive human and no persistent approval store.
 
-Skipping approval in CI is not acceptable: a pull request could edit `.agentlens/policy.yml` to run any command
+Skipping approval in CI is not acceptable: a pull request could edit `.proofturn/policy.yml` to run any command
 or to widen the scope, and the job would execute it with the workflow's permissions.
 
 ## Decision
 
 - Add a **portable policy hash**: SHA-256 over the canonical policy and the engine version only (no machine paths).
-  `agentlens policy show` prints it next to the local fingerprint.
-- `agentlens policy approve --policy-hash <hash>` approves the local fingerprint only when the portable hash
+  `proofturn policy show` prints it next to the local fingerprint.
+- `proofturn policy approve --policy-hash <hash>` approves the local fingerprint only when the portable hash
   matches, and refuses when any executable cannot be resolved. The record stores method `pinned-policy-hash` and
   the resolved paths, so the evidence shows what actually ran.
 - The GitHub Action requires a `policy-hash` input. The pin lives in the workflow file, which is reviewed like code.
@@ -29,6 +29,6 @@ or to widen the scope, and the job would execute it with the workflow's permissi
 - Executable resolution in CI is trusted to the runner image's `PATH`. This is documented as a limitation:
   a compromised runner image is out of scope.
 - A pull request that edits both the policy and the pin in the workflow is a visible, reviewable change.
-  The scope check also reports both files (`.agentlens/**` is protected, `.github/workflows/**` is denied
+  The scope check also reports both files (`.proofturn/**` is protected, `.github/workflows/**` is denied
   in the shipped templates).
 - Workflows triggered by `pull_request_target` must not use this action on untrusted code; docs/ci.md says so.

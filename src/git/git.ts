@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { sha256 } from '../core/hash.js';
 
 /** Read-only Git access: argv only, no shell, no fetch, no mutation. */
@@ -29,10 +29,10 @@ export function git(cwd: string, args: string[], opts: { allowFail?: boolean; ma
     windowsHide: true,
     maxBuffer: opts.maxBuffer ?? 64 * 1024 * 1024,
   });
-  if (r.error) throw new AgentLensError('E_GIT', `git could not be started: ${r.error.message}`, 'Install Git and make sure it is on PATH.');
+  if (r.error) throw new ProofTurnError('E_GIT', `git could not be started: ${r.error.message}`, 'Install Git and make sure it is on PATH.');
   const res: GitResult = { status: r.status ?? -1, stdout: r.stdout ?? Buffer.alloc(0), stderr: (r.stderr ?? Buffer.alloc(0)).toString('utf8') };
   if (res.status !== 0 && !opts.allowFail) {
-    throw new AgentLensError('E_GIT', `git ${args[0]} failed: ${res.stderr.trim().split('\n')[0] ?? ''}`);
+    throw new ProofTurnError('E_GIT', `git ${args[0]} failed: ${res.stderr.trim().split('\n')[0] ?? ''}`);
   }
   return res;
 }
@@ -43,7 +43,7 @@ export function gitText(cwd: string, args: string[]): string {
 
 export function findRepoRoot(cwd: string): string {
   const r = git(cwd, ['rev-parse', '--show-toplevel'], { allowFail: true });
-  if (r.status !== 0) throw new AgentLensError('E_NOT_GIT_REPO', `Not inside a Git repository: ${cwd}`, 'Run `git init` first.');
+  if (r.status !== 0) throw new ProofTurnError('E_NOT_GIT_REPO', `Not inside a Git repository: ${cwd}`, 'Run `git init` first.');
   const top = r.stdout.toString('utf8').trim();
   return realpathSync(top);
 }
@@ -68,9 +68,9 @@ export function currentBranch(root: string): string | null {
 const REF_RE = /^(?!-)(?!.*\.\.)[A-Za-z0-9._\/@{}^~-]{1,200}$/;
 
 export function resolveCommit(root: string, ref: string): string {
-  if (!REF_RE.test(ref)) throw new AgentLensError('E_USAGE', `Invalid ref: ${JSON.stringify(ref)}`);
+  if (!REF_RE.test(ref)) throw new ProofTurnError('E_USAGE', `Invalid ref: ${JSON.stringify(ref)}`);
   const r = git(root, ['rev-parse', '--verify', '--quiet', '--end-of-options', `${ref}^{commit}`], { allowFail: true });
-  if (r.status !== 0) throw new AgentLensError('E_GIT', `Cannot resolve ref '${ref}' to a commit.`);
+  if (r.status !== 0) throw new ProofTurnError('E_GIT', `Cannot resolve ref '${ref}' to a commit.`);
   return r.stdout.toString('utf8').trim();
 }
 

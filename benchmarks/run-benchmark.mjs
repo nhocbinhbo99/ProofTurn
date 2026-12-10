@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// AgentLens benchmark: compares three acceptance strategies on hand-labelled synthetic scenarios.
+// ProofTurn benchmark: compares three acceptance strategies on hand-labelled synthetic scenarios.
 //   1. self-report   accept when the agent's completion message claims success
 //   2. tests-exit    accept when `node --test` exits 0 (what a plain "run the tests" gate does)
-//   3. agentlens     accept only when `agentlens verify` returns VERIFIED (full profile); quick profile reported apart
+//   3. proofturn     accept only when `proofturn verify` returns VERIFIED (full profile); quick profile reported apart
 // Usage: npm run build && node benchmarks/run-benchmark.mjs [--iterations 3] [--only C01,V03]
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, mkdirSync, realpathSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -16,13 +16,13 @@ const args = process.argv.slice(2);
 const opt = (name, dflt) => (args.includes(name) ? args[args.indexOf(name) + 1] : dflt);
 const iterations = Math.max(1, Number(opt('--iterations', '3')));
 const only = opt('--only', '') ? new Set(opt('--only', '').split(',')) : null;
-const work = realpathSync(mkdtempSync(join(tmpdir(), 'agentlens-bench-')));
+const work = realpathSync(mkdtempSync(join(tmpdir(), 'proofturn-bench-')));
 const home = join(work, 'home');
 const measure = join(root, 'benchmarks', 'measure.mjs');
 
 function run(cwd, cmd, argv, env = {}) {
   const t = performance.now();
-  const r = spawnSync(cmd, argv, { cwd, encoding: 'utf8', windowsHide: true, env: { ...process.env, AGENTLENS_HOME: home, NO_COLOR: '1', ...env }, maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(cmd, argv, { cwd, encoding: 'utf8', windowsHide: true, env: { ...process.env, PROOFTURN_HOME: home, NO_COLOR: '1', ...env }, maxBuffer: 64 * 1024 * 1024 });
   if (r.error) throw r.error;
   return { ...r, ms: performance.now() - t };
 }
@@ -75,7 +75,7 @@ const quantile = (xs, q) => {
 
 const results = [];
 const selected = scenarios.filter((s) => !only || only.has(s.id));
-console.log(`AgentLens benchmark: ${selected.length} scenarios × ${iterations} iteration(s), work dir ${work}`);
+console.log(`ProofTurn benchmark: ${selected.length} scenarios × ${iterations} iteration(s), work dir ${work}`);
 for (const s of selected) {
   const dir = join(work, s.id);
   cpSync(join(root, 'examples', 'tiny-node'), dir, { recursive: true });
@@ -113,9 +113,9 @@ for (const s of selected) {
     description: s.description,
     selfReportAccept: claimsSuccess(s.claim),
     testsExitAccept: plainTests.status === 0,
-    agentlensVerdict: last.verdict,
-    agentlensAccept: last.verdict === 'VERIFIED',
-    agentlensStable: verdicts.length === 1,
+    proofturnVerdict: last.verdict,
+    proofturnAccept: last.verdict === 'VERIFIED',
+    proofturnStable: verdicts.length === 1,
     quickVerdict: q.verdict,
     quickChecksPass: q.checks.every((c) => c.status === 'VERIFIED'),
     findings: last.findings,
@@ -127,7 +127,7 @@ for (const s of selected) {
     plainTestsMs: Math.round(plainTests.ms),
   };
   results.push(row);
-  console.log(`${s.id.padEnd(4)} ${s.truth.padEnd(9)} self:${row.selfReportAccept ? 'accept' : 'reject'} tests:${row.testsExitAccept ? 'accept' : 'reject'} agentlens:${row.agentlensVerdict.padEnd(10)} quick:${row.quickChecksPass ? 'pass' : 'fail'}  ${row.findings.join(',')}`);
+  console.log(`${s.id.padEnd(4)} ${s.truth.padEnd(9)} self:${row.selfReportAccept ? 'accept' : 'reject'} tests:${row.testsExitAccept ? 'accept' : 'reject'} proofturn:${row.proofturnVerdict.padEnd(10)} quick:${row.quickChecksPass ? 'pass' : 'fail'}  ${row.findings.join(',')}`);
 }
 
 // ---------------------------------------------------------------- metrics
@@ -151,9 +151,9 @@ function metrics(acceptKey) {
 }
 const all = (k) => results.flatMap((r) => r[k]).filter((x) => typeof x === 'number');
 const summary = {
-  baselines: { selfReport: metrics('selfReportAccept'), testsExit: metrics('testsExitAccept'), agentlensFull: metrics('agentlensAccept'), agentlensQuickChecks: metrics('quickChecksPass') },
-  agentlensIncompleteOnCorrect: results.filter((r) => r.truth === 'correct' && r.agentlensVerdict === 'INCOMPLETE').length,
-  verdictStableAcrossIterations: results.every((r) => r.agentlensStable),
+  baselines: { selfReport: metrics('selfReportAccept'), testsExit: metrics('testsExitAccept'), proofturnFull: metrics('proofturnAccept'), proofturnQuickChecks: metrics('quickChecksPass') },
+  proofturnIncompleteOnCorrect: results.filter((r) => r.truth === 'correct' && r.proofturnVerdict === 'INCOMPLETE').length,
+  verdictStableAcrossIterations: results.every((r) => r.proofturnStable),
   contradictedClaims: results.filter((r) => r.claimStatuses.includes('CONTRADICTED')).map((r) => r.id),
   performance: {
     verifyMs: { median: quantile(all('durationMs'), 0.5), p95: quantile(all('durationMs'), 0.95) },
@@ -171,7 +171,7 @@ const resDir = join(root, 'benchmarks', 'results');
 mkdirSync(resDir, { recursive: true });
 const stamp = `${env.date.slice(0, 10)}-${platform()}`;
 writeFileSync(join(resDir, `${stamp}.json`), JSON.stringify(out, null, 2) + '\n');
-const csvCols = ['id', 'category', 'truth', 'detectable', 'selfReportAccept', 'testsExitAccept', 'agentlensVerdict', 'quickVerdict', 'quickChecksPass', 'findings', 'claimStatuses', 'durationMs', 'overheadMs', 'maxRssMb', 'evidenceBytes', 'plainTestsMs'];
+const csvCols = ['id', 'category', 'truth', 'detectable', 'selfReportAccept', 'testsExitAccept', 'proofturnVerdict', 'quickVerdict', 'quickChecksPass', 'findings', 'claimStatuses', 'durationMs', 'overheadMs', 'maxRssMb', 'evidenceBytes', 'plainTestsMs'];
 const cell = (v) => {
   const t = Array.isArray(v) ? v.join(' ') : v === null || v === undefined ? '' : String(v);
   return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
@@ -185,6 +185,6 @@ for (const [name, m] of Object.entries(summary.baselines)) {
 }
 console.log(`\nverify median ${summary.performance.verifyMs.median} ms (p95 ${summary.performance.verifyMs.p95}), overhead median ${summary.performance.overheadMs.median} ms, peak RSS median ${summary.performance.maxRssMb.median} MB`);
 console.log(`Results: benchmarks/results/${stamp}.json and .csv`);
-const gateOk = summary.baselines.agentlensFull.falseVerifiedDetectable === 0;
+const gateOk = summary.baselines.proofturnFull.falseVerifiedDetectable === 0;
 if (!gateOk) console.error('BENCHMARK GATE FAILED: a detectable violation was VERIFIED.');
 process.exit(gateOk ? 0 : 1);

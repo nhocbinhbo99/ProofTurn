@@ -1,6 +1,6 @@
 # Threat model (v1)
 
-Scope: AgentLens `0.4.0-beta.0` running locally or in CI. Date: 2026-12-10.
+Scope: ProofTurn `0.4.0-beta.0` running locally or in CI. Date: 2026-12-10.
 
 ## What we protect
 
@@ -28,9 +28,9 @@ compromised Node.js, Git or npm; compromised CI runner images. These are listed 
 ## Trust boundaries
 
 ```text
- repository (agent-writable)          AgentLens process                    state dir (outside repo)
+ repository (agent-writable)          ProofTurn process                    state dir (outside repo)
  ┌──────────────────────────┐   read  ┌──────────────────────────────┐ write ┌───────────────────────────┐
- │ .agentlens/policy.yml  ──┼────────▶│ strict YAML + zod validation │──────▶│ approval.json (fingerprint)│
+ │ .proofturn/policy.yml  ──┼────────▶│ strict YAML + zod validation │──────▶│ approval.json (fingerprint)│
  │ task.yml, source, tests  │         │ approval gate ──▶ runner     │       │ tasks/, runs/, feedback/   │
  │ JUnit / receipts / ZIPs ─┼────────▶│ parsers with size limits     │       └───────────────────────────┘
  └──────────────────────────┘         │ verdict ──▶ reports          │
@@ -39,14 +39,14 @@ compromised Node.js, Git or npm; compromised CI runner images. These are listed 
         └── spawned commands ◀────────┴──────────────────────────────┘
 ```
 
-Every arrow into AgentLens carries untrusted data. The only trusted inputs are the human's approval action and the
-AgentLens binary itself.
+Every arrow into ProofTurn carries untrusted data. The only trusted inputs are the human's approval action and the
+ProofTurn binary itself.
 
 ## Threats and controls
 
 | # | Threat | Control | Residual risk |
 |---|---|---|---|
-| A1 | Agent edits the policy to run a different command or widen scope | Fingerprint approval stored outside the repo; any change → `NOT_RUN` + `INCOMPLETE`; `.agentlens/**` changes are critical findings | Human approves a bad policy without reading it |
+| A1 | Agent edits the policy to run a different command or widen scope | Fingerprint approval stored outside the repo; any change → `NOT_RUN` + `INCOMPLETE`; `.proofturn/**` changes are critical findings | Human approves a bad policy without reading it |
 | A2 | Agent plants an executable (`./node`, `node.cmd`) or a relative PATH entry | Repo-local executables refused; relative PATH entries skipped; resolved path is part of the fingerprint | Absolute PATH entries the user controls are trusted |
 | A3 | Shell injection through arguments | `shell: false`; `cmd.exe` wrapper only for `.cmd`/`.bat` with an argument allowlist | — |
 | A4 | Agent fakes test evidence (stale JUnit, exit 0 with no tests) | Fresh per-run `{{reportDir}}`, min test count, exit/JUnit consistency, skipped tests fail | Agent edits the test runner config in scope; scope/test-integrity findings surface it |
@@ -57,7 +57,7 @@ AgentLens binary itself.
 | A9 | Secrets leak into reports or agent feedback | Bounded capture, redaction of common token formats and secret env values before persistence | Unknown secret formats |
 | A10 | Prompt injection via reports fed back to the agent or over MCP | Feedback reason is a fixed template with sanitised, truncated data; MCP output labelled as data; no tool can approve or run arbitrary commands | An agent may still follow injected text in its own context |
 | A11 | Infinite or expensive repair loop | Budget persisted before emitting a block; dedupe; repeated-finding and no-progress stops; security/human-review findings never auto-repaired; interrupt disables | — |
-| A12 | AgentLens bug blocks the agent forever | Hook fails open (allow stop + diagnostic) on any internal error or corrupt state | A broken AgentLens silently stops enforcing; `doctor` and the dashboard show it |
+| A12 | ProofTurn bug blocks the agent forever | Hook fails open (allow stop + diagnostic) on any internal error or corrupt state | A broken ProofTurn silently stops enforcing; `doctor` and the dashboard show it |
 | A13 | Browser attack on the dashboard | Loopback bind, Host and Origin checks, per-process token → HttpOnly SameSite=Strict cookie, GET only, strict CSP, `textContent` rendering | Other local users on a multi-user host can connect to the port (token still required) |
 | A14 | Untrusted pull request changes the policy in CI | Portable policy hash pinned in the reviewed workflow; mismatch → nothing runs | Workflow edits in the same PR are visible but must be reviewed |
 | A15 | Concurrent runs corrupt state | Per-repo lock with stale recovery; atomic writes | — |

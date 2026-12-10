@@ -1,13 +1,13 @@
-name: AgentLens verify
-description: Verify a change against a reviewed AgentLens policy and publish an evidence report. Runs project code with the job's permissions; it is not a sandbox.
-author: AgentLens contributors
+name: ProofTurn verify
+description: Verify a change against a reviewed ProofTurn policy and publish an evidence report. Runs project code with the job's permissions; it is not a sandbox.
+author: ProofTurn contributors
 branding:
   icon: check-square
   color: gray
 
 inputs:
   policy-hash:
-    description: Portable policy hash printed by `agentlens policy show`. Verification runs only if .agentlens/policy.yml still matches it, so a pull request cannot silently change which commands run.
+    description: Portable policy hash printed by `proofturn policy show`. Verification runs only if .proofturn/policy.yml still matches it, so a pull request cannot silently change which commands run.
     required: true
   profile:
     description: Policy profile to run.
@@ -27,7 +27,7 @@ outputs:
     description: VERIFIED, FAILED, INCOMPLETE, ERROR or CANCELLED.
     value: ${{ steps.verify.outputs.verdict }}
   run-id:
-    description: AgentLens run id.
+    description: ProofTurn run id.
     value: ${{ steps.verify.outputs.run-id }}
   report-dir:
     description: Directory containing report.md, report.html and report.json.
@@ -36,7 +36,7 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Build AgentLens
+    - name: Build ProofTurn
       shell: bash
       working-directory: ${{ github.action_path }}
       run: |
@@ -54,7 +54,7 @@ runs:
         AL_TASK_FILE: ${{ inputs.task-file }}
         AL_FAIL_ON: ${{ inputs.fail-on }}
         AL_PR_BASE: ${{ github.event.pull_request.base.sha }}
-        AGENTLENS_HOME: ${{ runner.temp }}/agentlens-home
+        PROOFTURN_HOME: ${{ runner.temp }}/proofturn-home
       run: |
         set -euo pipefail
         # Inputs arrive through env vars only (no expression interpolation inside the script).
@@ -68,12 +68,12 @@ runs:
           base_args=(--base "$base")
         fi
         set +e
-        node "$AL" verify --ci --json --profile "$AL_PROFILE" ${base_args[@]+"${base_args[@]}"} > "$RUNNER_TEMP/agentlens-verify.json"
+        node "$AL" verify --ci --json --profile "$AL_PROFILE" ${base_args[@]+"${base_args[@]}"} > "$RUNNER_TEMP/proofturn-verify.json"
         code=$?
         set -e
-        out="$RUNNER_TEMP/agentlens-report"
+        out="$RUNNER_TEMP/proofturn-report"
         mkdir -p "$out"
-        cp "$RUNNER_TEMP/agentlens-verify.json" "$out/report.json"
+        cp "$RUNNER_TEMP/proofturn-verify.json" "$out/report.json"
         node "$AL" report --format md --out "$out/report.md" || true
         node "$AL" report --format html --out "$out/report.html" || true
         if [ -f "$out/report.md" ]; then cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
@@ -84,7 +84,7 @@ runs:
           echo "run-id=$run_id"
           echo "report-dir=$out"
         } >> "$GITHUB_OUTPUT"
-        echo "AgentLens verdict: $verdict (exit $code)"
+        echo "ProofTurn verdict: $verdict (exit $code)"
         case "$AL_FAIL_ON" in
           failed) if [ "$verdict" = "FAILED" ] || [ "$verdict" = "ERROR" ]; then exit 1; fi ;;
           *) if [ "$verdict" != "VERIFIED" ]; then exit 1; fi ;;

@@ -49,7 +49,7 @@ jobs:
         run: npm pack --dry-run
 
   dogfood:
-    name: verify this change with the AgentLens action
+    name: verify this change with the ProofTurn action
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: check
@@ -61,18 +61,18 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
-      - name: Run AgentLens on this repository
+      - name: Run ProofTurn on this repository
         id: al
         uses: ./
         with:
-          # Portable hash of .agentlens/policy.yml + engine version, from 'agentlens policy show'. See docs/ci.md.
-          policy-hash: 53055c9ebf864c1fe524a00c3f82754adc35f4c2df8fe5745a2d29b5126f4c73
+          # Portable hash of .proofturn/policy.yml + engine version, from 'proofturn policy show'. See docs/ci.md.
+          policy-hash: 669b6a39014ddc3e7ef7b34417a21ce3fe140f222cfa8c8e39156bb81aeeda0d
           fail-on: failed
         continue-on-error: true
       - name: Upload evidence report
         if: always() && steps.al.outputs.report-dir != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: agentlens-report
+          name: proofturn-report
           path: ${{ steps.al.outputs.report-dir }}
           retention-days: 7

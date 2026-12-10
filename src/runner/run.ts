@@ -50,7 +50,7 @@ export function childEnv(declared: Record<string, string>): Record<string, strin
   env.CI = env.CI ?? 'true';
   env.NO_COLOR = '1';
   env.FORCE_COLOR = '0';
-  env.AGENTLENS_CHILD = '1';
+  env.PROOFTURN_CHILD = '1';
   return { ...env, ...declared };
 }
 

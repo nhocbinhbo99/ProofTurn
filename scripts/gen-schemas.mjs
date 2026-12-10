@@ -10,15 +10,15 @@ const { policySchema, taskSchema } = await import(new URL('../dist/policy/schema
 const check = process.argv.includes('--check');
 
 const targets = [
-  ['policy.schema.json', policySchema, 'AgentLens policy (.agentlens/policy.yml)'],
-  ['task.schema.json', taskSchema, 'AgentLens task contract'],
+  ['policy.schema.json', policySchema, 'ProofTurn policy (.proofturn/policy.yml)'],
+  ['task.schema.json', taskSchema, 'ProofTurn task contract'],
 ];
 
 let stale = 0;
 mkdirSync(join(root, 'schemas'), { recursive: true });
 for (const [file, schema, title] of targets) {
   const json = z.toJSONSchema(schema, { io: 'input', unrepresentable: 'any' });
-  const doc = { $id: `https://agentlens.invalid/schemas/${file}`, title, ...json };
+  const doc = { $id: `https://proofturn.invalid/schemas/${file}`, title, ...json };
   const text = JSON.stringify(doc, null, 2) + '\n';
   const p = join(root, 'schemas', file);
   if (check) {

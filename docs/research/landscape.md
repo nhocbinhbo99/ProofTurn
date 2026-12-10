@@ -1,5 +1,8 @@
 # Landscape and naming research
 
+> Note (2026-12-10): this research was written under the working name AgentLens. The project was renamed to **ProofTurn**
+> because the npm name `agentlens` belongs to an unrelated package; `proofturn` was unregistered on npm at that date.
+
 Accessed: 2026-12-10. Method: npm registry queries (`npm view`), web search, official docs fetch. Nothing below was executed from third-party repositories; no third-party code was copied into AgentLens.
 
 ## Environment inventory (owner machine, 2026-12-10)

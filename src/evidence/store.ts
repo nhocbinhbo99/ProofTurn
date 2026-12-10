@@ -1,24 +1,24 @@
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, writeSync, lstatSync, realpathSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, relative, isAbsolute } from 'node:path';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { randomHex, utcStamp } from '../core/hash.js';
 
 export const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/;
 
 export function assertSafeId(id: string, what = 'id'): string {
-  if (!SAFE_ID.test(id) || id.includes('..')) throw new AgentLensError('E_USAGE', `Invalid ${what}: ${JSON.stringify(id)}`);
+  if (!SAFE_ID.test(id) || id.includes('..')) throw new ProofTurnError('E_USAGE', `Invalid ${what}: ${JSON.stringify(id)}`);
   return id;
 }
 
 /** Per-user state root, outside any repository. */
 export function stateHome(): string {
-  if (process.env.AGENTLENS_HOME) return process.env.AGENTLENS_HOME;
+  if (process.env.PROOFTURN_HOME) return process.env.PROOFTURN_HOME;
   if (process.platform === 'win32') {
-    return join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'agentlens');
+    return join(process.env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'proofturn');
   }
-  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'agentlens');
-  return join(process.env.XDG_STATE_HOME ?? join(homedir(), '.local', 'state'), 'agentlens');
+  if (process.platform === 'darwin') return join(homedir(), 'Library', 'Application Support', 'proofturn');
+  return join(process.env.XDG_STATE_HOME ?? join(homedir(), '.local', 'state'), 'proofturn');
 }
 
 export function writeAtomic(path: string, data: string | Buffer): void {
@@ -32,7 +32,7 @@ export function readJson<T>(path: string): T | null {
   try {
     return JSON.parse(readFileSync(path, 'utf8')) as T;
   } catch {
-    throw new AgentLensError('E_STORE', `Corrupt state file: ${path}`, 'Inspect or delete the file; AgentLens will not guess its contents.');
+    throw new ProofTurnError('E_STORE', `Corrupt state file: ${path}`, 'Inspect or delete the file; ProofTurn will not guess its contents.');
   }
 }
 
@@ -48,7 +48,7 @@ export class RepoStore {
   path(...parts: string[]): string {
     const p = join(this.dir, ...parts);
     const r = relative(this.dir, p);
-    if (r.startsWith('..') || isAbsolute(r)) throw new AgentLensError('E_STORE', 'Path escapes the managed store.');
+    if (r.startsWith('..') || isAbsolute(r)) throw new ProofTurnError('E_STORE', 'Path escapes the managed store.');
     return p;
   }
 
@@ -69,7 +69,7 @@ export class RepoStore {
       const id = `RUN-${utcStamp()}-${randomHex(3)}`;
       if (!existsSync(this.path('runs', id))) return id;
     }
-    throw new AgentLensError('E_STORE', 'Could not allocate a unique run id.');
+    throw new ProofTurnError('E_STORE', 'Could not allocate a unique run id.');
   }
 
   runDir(runId: string): string {
@@ -94,12 +94,12 @@ export class RepoStore {
     const base = this.runDir(runId);
     const p = join(base, rel);
     const r = relative(base, p);
-    if (!rel || r.startsWith('..') || isAbsolute(r)) throw new AgentLensError('E_USAGE', 'Evidence path escapes the run directory.');
-    if (!existsSync(p)) throw new AgentLensError('E_NOT_FOUND', 'Evidence file not found.');
-    if (lstatSync(p).isSymbolicLink()) throw new AgentLensError('E_USAGE', 'Evidence path is a symlink.');
+    if (!rel || r.startsWith('..') || isAbsolute(r)) throw new ProofTurnError('E_USAGE', 'Evidence path escapes the run directory.');
+    if (!existsSync(p)) throw new ProofTurnError('E_NOT_FOUND', 'Evidence file not found.');
+    if (lstatSync(p).isSymbolicLink()) throw new ProofTurnError('E_USAGE', 'Evidence path is a symlink.');
     const real = realpathSync(p);
     const rr = relative(realpathSync(base), real);
-    if (rr.startsWith('..') || isAbsolute(rr)) throw new AgentLensError('E_USAGE', 'Evidence path escapes the run directory.');
+    if (rr.startsWith('..') || isAbsolute(rr)) throw new ProofTurnError('E_USAGE', 'Evidence path escapes the run directory.');
     return real;
   }
 }
@@ -152,10 +152,10 @@ export function acquireLock(store: RepoStore, owner: string): LockHandle {
         rmSync(p, { force: true });
         continue;
       }
-      throw new AgentLensError('E_LOCKED', 'Another AgentLens verification is running for this repository.', 'Wait for it to finish; stale locks expire after 10 minutes.');
+      throw new ProofTurnError('E_LOCKED', 'Another ProofTurn verification is running for this repository.', 'Wait for it to finish; stale locks expire after 10 minutes.');
     }
   }
-  throw new AgentLensError('E_LOCKED', 'Could not acquire repository lock.');
+  throw new ProofTurnError('E_LOCKED', 'Could not acquire repository lock.');
 }
 
 function pidAlive(pid: number): boolean {

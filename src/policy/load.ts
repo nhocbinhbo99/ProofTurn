@@ -2,12 +2,12 @@ import { lstatSync, readFileSync, realpathSync, existsSync } from 'node:fs';
 import { join, relative, isAbsolute, resolve } from 'node:path';
 import { parseDocument } from 'yaml';
 import type { ZodError } from 'zod';
-import { AgentLensError } from '../core/errors.js';
+import { ProofTurnError } from '../core/errors.js';
 import { fingerprint } from '../core/hash.js';
 import { policySchema, taskSchema, type Policy, type TaskFile } from './schema.js';
 
-export const POLICY_REL = '.agentlens/policy.yml';
-export const TASK_REL = '.agentlens/task.yml';
+export const POLICY_REL = '.proofturn/policy.yml';
+export const TASK_REL = '.proofturn/task.yml';
 const MAX_YAML_BYTES = 1024 * 1024;
 
 export interface Issue {
@@ -22,37 +22,37 @@ export function formatZodError(err: ZodError): Issue[] {
 /** Read a file that must resolve inside `root` (symlink escapes rejected). */
 export function readInsideRoot(root: string, file: string, maxBytes: number): string {
   const abs = isAbsolute(file) ? file : resolve(root, file);
-  if (!existsSync(abs)) throw new AgentLensError('E_NOT_FOUND', `File not found: ${file}`);
+  if (!existsSync(abs)) throw new ProofTurnError('E_NOT_FOUND', `File not found: ${file}`);
   const realRoot = realpathSync(root);
   const real = realpathSync(abs);
   const rel = relative(realRoot, real);
   if (rel.startsWith('..') || isAbsolute(rel)) {
-    throw new AgentLensError('E_POLICY_INVALID', `Refusing to read ${file}: resolves outside the repository (symlink/junction escape).`);
+    throw new ProofTurnError('E_POLICY_INVALID', `Refusing to read ${file}: resolves outside the repository (symlink/junction escape).`);
   }
   const st = lstatSync(real);
-  if (!st.isFile()) throw new AgentLensError('E_POLICY_INVALID', `${file} is not a regular file.`);
-  if (st.size > maxBytes) throw new AgentLensError('E_POLICY_INVALID', `${file} is larger than ${maxBytes} bytes.`);
+  if (!st.isFile()) throw new ProofTurnError('E_POLICY_INVALID', `${file} is not a regular file.`);
+  if (st.size > maxBytes) throw new ProofTurnError('E_POLICY_INVALID', `${file} is larger than ${maxBytes} bytes.`);
   return readFileSync(real, 'utf8');
 }
 
 /** Strict YAML: YAML 1.2 core schema, unique keys, no custom tags, bounded aliases, warnings are errors. */
 export function parseStrictYaml(text: string, label: string): unknown {
   if (Buffer.byteLength(text, 'utf8') > MAX_YAML_BYTES) {
-    throw new AgentLensError('E_POLICY_INVALID', `${label}: YAML larger than ${MAX_YAML_BYTES} bytes.`);
+    throw new ProofTurnError('E_POLICY_INVALID', `${label}: YAML larger than ${MAX_YAML_BYTES} bytes.`);
   }
   if (/(^|[\s[{,])!(?!\s)/m.test(stripYamlStrings(text))) {
-    throw new AgentLensError('E_POLICY_INVALID', `${label}: YAML tags (!tag) are not allowed.`);
+    throw new ProofTurnError('E_POLICY_INVALID', `${label}: YAML tags (!tag) are not allowed.`);
   }
   const doc = parseDocument(text, { schema: 'core', uniqueKeys: true, prettyErrors: false, strict: true });
   const problems = [...doc.errors, ...doc.warnings];
   if (problems.length > 0) {
     const first = problems[0]!;
-    throw new AgentLensError('E_POLICY_INVALID', `${label}: invalid YAML: ${first.message.split('\n')[0]}`);
+    throw new ProofTurnError('E_POLICY_INVALID', `${label}: invalid YAML: ${first.message.split('\n')[0]}`);
   }
   try {
     return doc.toJS({ maxAliasCount: 50 });
   } catch (e) {
-    throw new AgentLensError('E_POLICY_INVALID', `${label}: ${(e as Error).message}`);
+    throw new ProofTurnError('E_POLICY_INVALID', `${label}: ${(e as Error).message}`);
   }
 }
 
@@ -115,12 +115,12 @@ export function validatePolicyObject(raw: unknown): { policy?: Policy; issues: I
 export function loadPolicy(root: string, file = POLICY_REL): LoadedPolicy {
   const abs = join(root, file);
   if (!existsSync(abs)) {
-    throw new AgentLensError('E_POLICY_NOT_FOUND', `No policy at ${file}.`, 'Run `agentlens init` to scaffold one.');
+    throw new ProofTurnError('E_POLICY_NOT_FOUND', `No policy at ${file}.`, 'Run `proofturn init` to scaffold one.');
   }
   const raw = parseStrictYaml(readInsideRoot(root, file, MAX_YAML_BYTES), file);
   const { policy, issues } = validatePolicyObject(raw);
   if (!policy) {
-    throw new AgentLensError(
+    throw new ProofTurnError(
       'E_POLICY_INVALID',
       `${file} is invalid:\n` + issues.map((i) => `  - ${i.path}: ${i.message}`).join('\n'),
     );
@@ -161,7 +161,7 @@ export function loadTaskFile(root: string, file: string, policy: Policy): Loaded
   const raw = parseStrictYaml(readInsideRoot(root, file, MAX_YAML_BYTES), file);
   const { task, issues } = validateTaskObject(raw, policy);
   if (!task) {
-    throw new AgentLensError('E_TASK_INVALID', `${file} is invalid:\n` + issues.map((i) => `  - ${i.path}: ${i.message}`).join('\n'));
+    throw new ProofTurnError('E_TASK_INVALID', `${file} is invalid:\n` + issues.map((i) => `  - ${i.path}: ${i.message}`).join('\n'));
   }
   return { task, hash: fingerprint(task), source: file };
 }

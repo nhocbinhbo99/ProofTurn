@@ -1,16 +1,16 @@
 # Known limitations
 
-AgentLens reports what it observed and says `UNVERIFIED` when it cannot observe something. These are the limits of what
+ProofTurn reports what it observed and says `UNVERIFIED` when it cannot observe something. These are the limits of what
 it can observe today. They are stated here so that a `VERIFIED` verdict is not read as more than it is.
 
 ## Trust boundary
 
 - **Not a sandbox.** Approved commands run project code (tests, build scripts) with your user privileges. Review the
   effective commands at approval time the way you would review a CI config.
-- **Same-user tampering.** AgentLens and the coding agent usually run as the same OS user. A malicious process can
+- **Same-user tampering.** ProofTurn and the coding agent usually run as the same OS user. A malicious process can
   forge or edit evidence in the state directory. Content hashes detect corruption and inconsistency, not tampering.
   Run verification in CI (or as a different user) when the agent is adversarial.
-- **The agent can read the policy.** Scope and checks are visible to the agent. AgentLens relies on approval and
+- **The agent can read the policy.** Scope and checks are visible to the agent. ProofTurn relies on approval and
   protected paths, not on secrecy.
 - **CI pinning** trusts the runner image's `PATH` and your dependency install step.
 
@@ -18,7 +18,7 @@ it can observe today. They are stated here so that a `VERIFIED` verdict is not r
 
 - `VERIFIED` means every required check produced passing evidence for this exact working tree. It does not mean the
   change is correct, secure, well designed or what the user wanted. Manual criteria exist for that.
-- Test results are only as good as the tests. AgentLens checks that tests ran, how many, and that they were not
+- Test results are only as good as the tests. ProofTurn checks that tests ran, how many, and that they were not
   obviously weakened; it cannot judge test quality.
 - `test-integrity` is heuristic (pattern counts for assertions and skip markers in common JS/TS/PHP/Python styles).
   It flags signals for review; it can miss refactors that weaken tests and can flag legitimate cleanups.
@@ -45,5 +45,4 @@ it can observe today. They are stated here so that a `VERIFIED` verdict is not r
 
 ## Product
 
-- Pre-release, single maintainer. The name "AgentLens" is a working name; the npm package `agentlens` belongs to an
-  unrelated project. The final name and license are not chosen yet.
+- Pre-release, single maintainer. Not published to npm yet.

@@ -1,4 +1,4 @@
-# AgentLens policy — generic template (schemaVersion 1)
+# ProofTurn policy — generic template (schemaVersion 1)
 # Starts with scope checking only. Add approved commands explicitly; nothing is auto-detected or executed.
 schemaVersion: 1
 project:

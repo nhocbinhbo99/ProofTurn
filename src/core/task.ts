@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs';
-import { AgentLensError } from './errors.js';
+import { ProofTurnError } from './errors.js';
 import type { RepoStore } from '../evidence/store.js';
 import { assertSafeId } from '../evidence/store.js';
 import type { Criterion } from '../policy/schema.js';
@@ -36,7 +36,7 @@ export function activeTask(store: RepoStore): TaskRecord | null {
 
 export function getTask(store: RepoStore, taskId: string): TaskRecord {
   const t = store.read<TaskRecord>('tasks', `${assertSafeId(taskId, 'task id')}.json`);
-  if (!t) throw new AgentLensError('E_TASK_NOT_FOUND', `Task ${taskId} not found.`);
+  if (!t) throw new ProofTurnError('E_TASK_NOT_FOUND', `Task ${taskId} not found.`);
   return t;
 }
 

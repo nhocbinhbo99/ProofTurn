@@ -3,10 +3,13 @@ dist/
 dist-check/
 coverage/
 *.tgz
-.agentlens-tmp/
+.proofturn-tmp/
 benchmarks/results/tmp/
 .DS_Store
 Thumbs.db
 *.log
 .env
 .env.*
+
+# Local planning brief (kept out of the public repository)
+implement_plan.md

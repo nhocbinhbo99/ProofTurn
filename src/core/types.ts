@@ -1,4 +1,4 @@
-export const ENGINE_NAME = 'agentlens';
+export const ENGINE_NAME = 'proofturn';
 export const ENGINE_VERSION = '0.4.0-beta.0';
 export const REPORT_SCHEMA_VERSION = 1 as const;
 

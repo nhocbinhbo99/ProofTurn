@@ -205,18 +205,18 @@ describe('corrupt state and fail-open (T22, T37)', () => {
   });
 });
 
-it('T38: imported AgentLens receipt for another subject is not proof; trustbut receipts stay UNVERIFIED', async () => {
+it('T38: imported ProofTurn receipt for another subject is not proof; trustbut receipts stay UNVERIFIED', async () => {
   repo = tempRepo();
   const policy = policyWith({
     scope: { allow: ['src/**', 'receipts/**'], deny: [] },
     profiles: { full: { checks: ['al', 'tb'] } },
     checks: [
-      { id: 'al', type: 'receipt', required: true, options: { path: 'receipts/agentlens.json', producer: 'agentlens' } },
+      { id: 'al', type: 'receipt', required: true, options: { path: 'receipts/proofturn.json', producer: 'proofturn' } },
       { id: 'tb', type: 'receipt', required: false, options: { path: 'receipts/trustbut.json', producer: 'trustbut' } },
     ],
   });
   await setupFixture(repo, { policy, task: ac(['al']) });
-  repo.write('receipts/agentlens.json', JSON.stringify({ schemaVersion: 1, verdict: 'VERIFIED', engine: { version: '0.0.1' }, subject: { headSha: 'deadbeef'.repeat(5), workingTreeHash: 'x' } }));
+  repo.write('receipts/proofturn.json', JSON.stringify({ schemaVersion: 1, verdict: 'VERIFIED', engine: { version: '0.0.1' }, subject: { headSha: 'deadbeef'.repeat(5), workingTreeHash: 'x' } }));
   repo.write('receipts/trustbut.json', JSON.stringify({ version: '0.7.0', ok: true }));
   const { report } = await verifyJson(repo);
   expect(check(report, 'al').status).toBe('UNVERIFIED');

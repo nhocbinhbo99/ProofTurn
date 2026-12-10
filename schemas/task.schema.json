@@ -1,6 +1,6 @@
 {
-  "$id": "https://agentlens.invalid/schemas/task.schema.json",
-  "title": "AgentLens task contract",
+  "$id": "https://proofturn.invalid/schemas/task.schema.json",
+  "title": "ProofTurn task contract",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {

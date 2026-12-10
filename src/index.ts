@@ -1,5 +1,5 @@
 /**
- * AgentLens library entry point. The CLI (`agentlens`) is the primary interface; this module exposes the
+ * ProofTurn library entry point. The CLI (`proofturn`) is the primary interface; this module exposes the
  * same engine for tools that want to run verification or read reports programmatically.
  *
  * Stability: pre-1.0. Exported names follow semver from 1.0; report JSON follows `schemas/run-report.schema.json`.

@@ -18,7 +18,7 @@ function emit(adapter: AgentAdapter, d: HookDecision): number {
 }
 
 function log(msg: string): void {
-  process.stderr.write(`[agentlens] ${msg}\n`);
+  process.stderr.write(`[proofturn] ${msg}\n`);
 }
 
 /**
@@ -48,7 +48,7 @@ export async function runHook(provider: string | undefined, eventArg: string | u
 }
 
 export async function handle(adapter: AgentAdapter, ev: NormalizedHookEvent): Promise<number> {
-  if (process.env.AGENTLENS_CHILD === '1') return 0; // never recurse from inside a verification child
+  if (process.env.PROOFTURN_CHILD === '1') return 0; // never recurse from inside a verification child
   if (ev.event === 'interrupt') return onInterrupt();
   if (ev.event !== 'stop') return 0; // SessionStart etc.: no task side effects
   const ws = openWorkspace(process.cwd());
@@ -71,7 +71,7 @@ export async function handle(adapter: AgentAdapter, ev: NormalizedHookEvent): Pr
   const st0 = loadState(ws.store, task.taskId);
   if (st0 === 'corrupt') {
     log('feedback state is corrupt; advisory only (never unlimited retries)');
-    return emit(adapter, { kind: 'ADVISORY_ONLY', message: 'AgentLens feedback state is corrupt; automatic repair disabled. Run `agentlens task status`.' });
+    return emit(adapter, { kind: 'ADVISORY_ONLY', message: 'ProofTurn feedback state is corrupt; automatic repair disabled. Run `proofturn task status`.' });
   }
   const dup = st0.events.find((e) => e.key === key);
   if (dup) {

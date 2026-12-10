@@ -83,8 +83,8 @@ export function renderHtml(r: RunReport, evidenceText: Record<string, string> = 
   const limitations = `<h2>Limitations</h2><ul>${r.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
-<title>AgentLens ${esc(r.runId)} — ${esc(r.verdict)}</title><style>${REPORT_CSS}</style></head><body><main>
-<h1>AgentLens verification report</h1>
+<title>ProofTurn ${esc(r.runId)} — ${esc(r.verdict)}</title><style>${REPORT_CSS}</style></head><body><main>
+<h1>ProofTurn verification report</h1>
 <div class="meta"><code>${esc(r.runId)}</code> · ${esc(r.startedAt)} · ${r.durationMs} ms · engine ${esc(r.engine.version)} · trigger ${esc(r.trigger.kind)}${r.trigger.provider ? `/${esc(r.trigger.provider)}` : ''}</div>
 <section class="verdict" aria-label="Verdict"><div class="big">${badge(r.verdict)}</div><div>${esc(r.verdictReason)}</div></section>
 <table><tbody>
@@ -97,6 +97,6 @@ ${rows(['<b>Policy</b>', `${esc(r.policyApproval)} <code>${esc((r.policyHash ?? 
 ${rows(['<b>Human decision</b>', r.humanAcceptance ? esc(`${r.humanAcceptance.decision} by ${r.humanAcceptance.by}: ${r.humanAcceptance.rationale}`) : '<span class="muted">pending (a verdict is not an acceptance)</span>'])}
 </tbody></table>
 ${criteria}${checks}${findings}${claims}${evidence}${limitations}
-<p class="muted">Generated offline by AgentLens. No external resources are loaded by this file.</p>
+<p class="muted">Generated offline by ProofTurn. No external resources are loaded by this file.</p>
 </main></body></html>`;
 }

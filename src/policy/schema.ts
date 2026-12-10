@@ -137,7 +137,7 @@ export const checkSchema = z.discriminatedUnion('type', [
       options: z
         .object({
           path: reportPath,
-          producer: z.enum(['trustbut', 'agentlens']).default('trustbut'),
+          producer: z.enum(['trustbut', 'proofturn']).default('trustbut'),
           maxBytes: z.number().int().min(1).max(16 * 1024 * 1024).default(2 * 1024 * 1024),
         })
         .strict(),

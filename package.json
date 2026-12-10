@@ -1,12 +1,14 @@
 {
-  "name": "@agentlens-dev/cli",
+  "name": "proofturn",
   "version": "0.4.0-beta.0",
   "private": true,
-  "description": "Local-first verification, evidence and bounded feedback gateway for AI coding agents (working name: AgentLens).",
-  "license": "UNLICENSED",
+  "description": "Local-first verification, evidence and bounded feedback gateway for AI coding agents .",
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "git+https://github.com/nhocbinhbo99/ProofTurn.git" },
+  "homepage": "https://github.com/nhocbinhbo99/ProofTurn#readme",
   "type": "module",
   "bin": {
-    "agentlens": "dist/cli/main.js"
+    "proofturn": "dist/cli/main.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -17,7 +19,9 @@
     "policies/",
     "assets/",
     "README.md",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=20.19"

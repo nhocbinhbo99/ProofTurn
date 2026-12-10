@@ -1,6 +1,6 @@
 # Provider capability matrix
 
-Accessed 2026-12-10. "Documented" means read in official docs; "contract-tested" means AgentLens has fixture tests for the documented payload/response; "live" means an actual provider session triggered the hook. **No provider is live-verified yet.**
+Accessed 2026-12-10. "Documented" means read in official docs; "contract-tested" means ProofTurn has fixture tests for the documented payload/response; "live" means an actual provider session triggered the hook. **No provider is live-verified yet.**
 
 | Capability | Claude Code | Codex | Antigravity |
 |---|---|---|---|
@@ -9,17 +9,17 @@ Accessed 2026-12-10. "Documented" means read in official docs; "contract-tested"
 | Structure | `hooks.<Event>[] -> {matcher?, hooks[]: {type:"command", command, args?, timeout?, shell?}}` | `hooks.<Event>[] -> {matcher?, hooks[]: {type:"command", command, timeout?, commandWindows?}}` | Not confirmed. Plan text says named hook groups. Installer writes only after showing preview. |
 | Stop stdin | `session_id`, `transcript_path`, `cwd`, `hook_event_name`, `permission_mode`, `stop_hook_active`, `last_assistant_message`, `background_tasks[]` | `session_id`, `transcript_path`, `cwd`, `hook_event_name`, `model`, `permission_mode`, `turn_id`, `stop_hook_active`, `last_assistant_message` | Not confirmed (plan mentions `fullyIdle`, termination reason, continuation flag) |
 | Continue response | stdout `{"decision":"block","reason":"..."}` exit 0 | stdout `{"decision":"block","reason":"..."}` exit 0; reason becomes a new user-like prompt | `{"decision":"continue","reason":"..."}` (per plan and forum report; unverified) |
-| Allow stop | exit 0, empty stdout | exit 0, empty stdout (plain text on stdout is invalid for Stop) | unverified; AgentLens emits empty stdout and exit 0 |
+| Allow stop | exit 0, empty stdout | exit 0, empty stdout (plain text on stdout is invalid for Stop) | unverified; ProofTurn emits empty stdout and exit 0 |
 | Loop guard | `stop_hook_active` | `stop_hook_active` | continuation flag (unverified) |
 | Default timeout | 600 s (command) | 600 s | unknown |
 | Trust | settings files; hooks reviewed by user | non-managed hooks must be trusted via `/hooks`; hash-pinned | unknown |
 | Windows | exec form (`command` + `args`) needs a real `.exe`; shell form uses Git Bash or PowerShell | `commandWindows` override | Forum report: Stop/PostToolUse hooks never fired on IDE 1.107.0 Windows |
 | Hook is a security boundary? | No | No | No (may fail open) |
 
-## AgentLens adapter decisions
+## ProofTurn adapter decisions
 
 - Claude Code: installer writes **exec form** (`command` = absolute `node.exe`, `args` = [absolute `dist/cli/main.js`, `hook`, `claude`, `stop`]). This avoids shell quoting on Windows entirely.
-- Codex: `command` uses POSIX quoting; `commandWindows` uses a quoted Windows command line. Codex requires the user to trust the hook in `/hooks`; AgentLens never bypasses trust.
+- Codex: `command` uses POSIX quoting; `commandWindows` uses a quoted Windows command line. Codex requires the user to trust the hook in `/hooks`; ProofTurn never bypasses trust.
 - Antigravity: adapter is **experimental / documented-only**. Response uses `decision: "continue"` only when the payload explicitly indicates a normal completion; unknown payload shapes produce no continuation (fail-safe = allow stop + advisory record).
 - All adapters: never continue when `stop_hook_active`/continuation flag is true and the persisted budget is exhausted; never continue on cancel/error/unknown termination; default budget = 1 continuation per task.
 

@@ -27,7 +27,7 @@ export function packageRoot(): string {
     if (existsSync(join(dir, 'package.json')) && existsSync(join(dir, 'policies'))) return dir;
     dir = dirname(dir);
   }
-  throw new Error('Cannot locate AgentLens package root.');
+  throw new Error('Cannot locate ProofTurn package root.');
 }
 
 export async function prompt(question: string): Promise<string> {

@@ -1,4 +1,4 @@
-// AgentLens dashboard: read-only, vanilla JS. All data is inserted with textContent (never innerHTML).
+// ProofTurn dashboard: read-only, vanilla JS. All data is inserted with textContent (never innerHTML).
 const API = '/api/v1';
 const main = document.getElementById('main');
 
@@ -31,18 +31,18 @@ async function get(path) {
 
 function setPage(nodes, title) {
   main.replaceChildren(...[].concat(nodes));
-  document.title = `${title} — AgentLens`;
+  document.title = `${title} — ProofTurn`;
   main.focus({ preventScroll: true });
 }
 
 function errorView(e) {
-  return h('div', { class: 'empty', role: 'alert' }, h('p', {}, 'Could not load data: ', e.message), h('p', { class: 'muted' }, 'If the session expired, restart `agentlens dashboard` and open the new URL.'));
+  return h('div', { class: 'empty', role: 'alert' }, h('p', {}, 'Could not load data: ', e.message), h('p', { class: 'muted' }, 'If the session expired, restart `proofturn dashboard` and open the new URL.'));
 }
 
 function quickstart() {
   return h('div', { class: 'empty' },
     h('p', {}, 'No verification runs yet. This dashboard only shows real, persisted evidence — there is no sample data.'),
-    h('pre', {}, 'agentlens init --template node\nagentlens policy approve\nagentlens task start --file .agentlens/task.example.yml\nagentlens verify'));
+    h('pre', {}, 'proofturn init --template node\nproofturn policy approve\nproofturn task start --file .proofturn/task.example.yml\nproofturn verify'));
 }
 
 function card(k, v, extra) {
@@ -55,7 +55,7 @@ async function overview() {
   const last = o.lastRun;
   nodes.push(h('div', { class: 'grid' },
     card('Policy approval', o.approval, o.policy ? `fingerprint ${short(o.policy.fingerprint, 16)}` : 'no valid policy'),
-    card('Active task', o.activeTask ? o.activeTask.taskId : 'none', o.activeTask ? `${o.activeTask.title} · ${o.activeTask.state}` : 'Start one with `agentlens task start`'),
+    card('Active task', o.activeTask ? o.activeTask.taskId : 'none', o.activeTask ? `${o.activeTask.title} · ${o.activeTask.state}` : 'Start one with `proofturn task start`'),
     card('Last verdict', last ? badge(last.verdict, true) : '—', last ? `${last.runId} · ${last.profile}` : ''),
     card('Repair loop', o.feedback ? `${o.feedback.attempts} attempt(s)` : '—', o.policy ? `mode ${o.policy.feedback.mode}, max ${o.policy.feedback.maxRepairRounds}${o.feedback?.disabled ? ' · disabled' : ''}` : ''),
     card('Local storage', `${o.storage.runs} run(s)`, `${Math.round(o.storage.bytes / 1024)} KiB of ${o.policy ? Math.round(o.policy.storage.maxBytes / 1048576) + ' MiB' : '?'} budget`),
@@ -157,7 +157,7 @@ async function evidence(runId, evId) {
   const { evidence: e, text } = await get(`/runs/${encodeURIComponent(runId)}/evidence/${encodeURIComponent(evId)}`);
   setPage([
     h('p', {}, h('a', { href: `#/run/${runId}` }, `← ${runId}`)), h('h1', {}, e.id),
-    h('div', { class: 'grid' }, card('Source', e.source, e.source.startsWith('observed') ? 'observed by AgentLens' : 'imported / claimed — not independently observed'),
+    h('div', { class: 'grid' }, card('Source', e.source, e.source.startsWith('observed') ? 'observed by ProofTurn' : 'imported / claimed — not independently observed'),
       card('Producer', `${e.producer.name} ${e.producer.version}`, when(e.observedAt)),
       card('Subject', short(e.subjectFingerprint, 16), e.sha256 ? `sha256 ${short(e.sha256, 16)}…` : ''),
       card('Flags', [e.redacted ? 'redacted' : 'not redacted', e.truncated ? 'truncated' : 'complete'].join(' · '))),
@@ -201,7 +201,7 @@ async function integrations() {
   setPage([h('h1', {}, 'Integrations'), h('p', { class: 'muted' }, d.note),
     h('div', { class: 'table-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Provider'), h('th', {}, 'Config'), h('th', {}, 'Hook entry'), h('th', {}, 'Support status'))),
       h('tbody', {}, d.integrations.map((i) => h('tr', {}, h('td', {}, i.provider), h('td', {}, h('code', {}, i.configFile)), h('td', {}, i.installed ? 'present' : 'not installed'), h('td', {}, i.support)))))),
-    h('h2', {}, 'Manage from the CLI'), h('pre', {}, 'agentlens integrate claude        # preview\nagentlens integrate claude --apply\nagentlens integrate claude --remove')], 'Integrations');
+    h('h2', {}, 'Manage from the CLI'), h('pre', {}, 'proofturn integrate claude        # preview\nproofturn integrate claude --apply\nproofturn integrate claude --remove')], 'Integrations');
 }
 
 async function route() {

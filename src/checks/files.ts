@@ -112,7 +112,7 @@ export const fileHashAdapter: CheckAdapter<FileHash> = {
 
 export const manualAdapter: CheckAdapter<Manual> = {
   type: 'manual',
-  assertion: 'Requires a human reviewer; AgentLens never marks this VERIFIED automatically.',
+  assertion: 'Requires a human reviewer; ProofTurn never marks this VERIFIED automatically.',
   limitations: ['Manual checks remain UNVERIFIED until a human records a decision (waiver/acceptance is not evidence).'],
   async run(check) {
     return { status: 'UNVERIFIED', summary: check.options.instructions || 'Manual review required.', findings: [{ code: 'F-MANUAL-REVIEW', severity: 'info', category: 'human-review', message: `Manual check '${check.id}' needs a human decision.` }] };

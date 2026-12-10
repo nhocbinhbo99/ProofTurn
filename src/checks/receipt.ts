@@ -17,12 +17,12 @@ export interface ReceiptAssessment {
   version: string;
 }
 
-/** Validate an imported AgentLens report (e.g. from trusted CI) against the current subject. Pure. */
-export function assessAgentLensReceipt(doc: unknown, current: { headSha: string | null; workingTreeHash: string }): ReceiptAssessment {
+/** Validate an imported ProofTurn report (e.g. from trusted CI) against the current subject. Pure. */
+export function assessProofTurnReceipt(doc: unknown, current: { headSha: string | null; workingTreeHash: string }): ReceiptAssessment {
   const d = doc as Record<string, unknown> | null;
-  const base = { producer: 'agentlens', version: String((d?.engine as Record<string, unknown> | undefined)?.version ?? 'unknown') };
+  const base = { producer: 'proofturn', version: String((d?.engine as Record<string, unknown> | undefined)?.version ?? 'unknown') };
   if (!d || d.schemaVersion !== 1 || typeof d.verdict !== 'string' || !d.subject) {
-    return { ...base, status: 'UNVERIFIED', code: 'F-RECEIPT-SCHEMA', message: 'Not an AgentLens report with schemaVersion 1.' };
+    return { ...base, status: 'UNVERIFIED', code: 'F-RECEIPT-SCHEMA', message: 'Not an ProofTurn report with schemaVersion 1.' };
   }
   const subj = d.subject as Record<string, unknown>;
   if (subj.headSha !== current.headSha || subj.workingTreeHash !== current.workingTreeHash) {
@@ -62,15 +62,15 @@ export const receiptAdapter: CheckAdapter<ReceiptCheck> = {
       return { status: 'UNVERIFIED', summary: 'Receipt is not valid JSON.', findings: [{ code: 'F-RECEIPT-SCHEMA', severity: 'medium', category: 'human-review', message: 'Malformed receipt.' }] };
     }
     let a: ReceiptAssessment;
-    if (check.options.producer === 'agentlens') {
+    if (check.options.producer === 'proofturn') {
       const wt = workingTreeState(ctx.repoRoot);
-      a = assessAgentLensReceipt(doc, { headSha: headSha(ctx.repoRoot), workingTreeHash: wt.fingerprint });
+      a = assessProofTurnReceipt(doc, { headSha: headSha(ctx.repoRoot), workingTreeHash: wt.fingerprint });
     } else {
       const d = (doc ?? {}) as Record<string, unknown>;
       a = {
         status: 'UNVERIFIED',
         code: 'F-RECEIPT-UNPINNED',
-        message: 'trustbut receipt recorded for review; its schema is not pinned/reviewed in this AgentLens version, so it is not counted as proof.',
+        message: 'trustbut receipt recorded for review; its schema is not pinned/reviewed in this ProofTurn version, so it is not counted as proof.',
         producer: 'trustbut',
         version: String(d.version ?? d.schemaVersion ?? d.schema ?? 'unknown'),
       };

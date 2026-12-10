@@ -1,8 +1,8 @@
 # Live provider smoke test (owner action)
 
-Contract tests prove AgentLens reads and writes the documented hook JSON. They do not prove that a real Claude Code
+Contract tests prove ProofTurn reads and writes the documented hook JSON. They do not prove that a real Claude Code
 or Codex session calls the hook and obeys its response. This checklist does that, in a throwaway repository, so the
-hook is never installed in a repository you care about (and never in the AgentLens repository itself).
+hook is never installed in a repository you care about (and never in the ProofTurn repository itself).
 
 Record each result in [docs/research/provider-compatibility.md](../research/provider-compatibility.md) with the
 provider version, OS and date. Until then the status stays `NOT TESTED`.
@@ -10,19 +10,19 @@ provider version, OS and date. Until then the status stays `NOT TESTED`.
 ## 0. Prepare a throwaway repository
 
 ```powershell
-cd D:\documents\GitHub\AgentLens
+cd D:\documents\GitHub\ProofTurn
 npm run build
-$fx = "$env:TEMP\agentlens-live"
+$fx = "$env:TEMP\proofturn-live"
 Remove-Item -Recurse -Force $fx -ErrorAction SilentlyContinue
 Copy-Item -Recurse examples\tiny-node $fx
 cd $fx
 git init -q -b main; git add -A; git commit -q -m baseline
-$al = "D:\documents\GitHub\AgentLens\dist\cli\main.js"
+$al = "D:\documents\GitHub\ProofTurn\dist\cli\main.js"
 node $al policy approve           # review the commands, type the fingerprint prefix
 node $al task start --file task.yml
 ```
 
-Switch the feedback mode to `balanced` in `.agentlens/policy.yml` (and re-approve) if you want to see one automatic
+Switch the feedback mode to `balanced` in `.proofturn/policy.yml` (and re-approve) if you want to see one automatic
 repair round; `manual` only reports.
 
 ## 1. Claude Code
@@ -43,7 +43,7 @@ Expected:
 |---|---|
 | Hook fires at Stop | `node $al history` lists a new run; `node $al report` shows `trigger hook` |
 | Clean change | Agent stops normally; no extra prompt |
-| Failing test (balanced/strict) | Exactly one AgentLens continuation message appears, then the agent stops even if still failing |
+| Failing test (balanced/strict) | Exactly one ProofTurn continuation message appears, then the agent stops even if still failing |
 | Out-of-scope change | No automatic repair; advisory only; report shows `F-SCOPE-OUTSIDE` |
 | Interrupt (Esc) | No further continuation for this task |
 

@@ -1,6 +1,6 @@
 import { mkdirSync, statfsSync } from 'node:fs';
 import { join } from 'node:path';
-import { AgentLensError, errorMessage } from './errors.js';
+import { ProofTurnError, errorMessage } from './errors.js';
 import { ENGINE_NAME, ENGINE_VERSION, type CheckResult, type Finding, type RunReport, type Subject } from './types.js';
 import { computeVerdict, evaluateCriteria } from './verdict.js';
 import { activeTask, getTask, listTasks, saveTask, transition, type TaskRecord } from './task.js';
@@ -44,7 +44,7 @@ export function openWorkspace(cwd: string): Workspace {
 
 export function profileChecks(lp: LoadedPolicy, profile: string): CheckConfig[] {
   const prof = lp.policy.profiles[profile];
-  if (!prof) throw new AgentLensError('E_USAGE', `Unknown profile '${profile}'. Available: ${Object.keys(lp.policy.profiles).join(', ')}`);
+  if (!prof) throw new ProofTurnError('E_USAGE', `Unknown profile '${profile}'. Available: ${Object.keys(lp.policy.profiles).join(', ')}`);
   return prof.checks.map((id) => lp.policy.checks.find((c) => c.id === id)!);
 }
 
@@ -71,7 +71,7 @@ export async function verify(opts: VerifyOptions): Promise<{ report: RunReport; 
   const appr = approvalState(store, fp);
   const task = opts.taskId ? getTask(store, opts.taskId) : activeTask(store);
   if (task && (task.state === 'Cancelled' || task.state === 'Closed')) {
-    throw new AgentLensError('E_TASK_NOT_FOUND', `Task ${task.taskId} is ${task.state}; start a new task.`);
+    throw new ProofTurnError('E_TASK_NOT_FOUND', `Task ${task.taskId} is ${task.state}; start a new task.`);
   }
   const profile = opts.profile ?? defaultProfile(lp);
   const checks = profileChecks(lp, profile);
@@ -81,7 +81,7 @@ export async function verify(opts: VerifyOptions): Promise<{ report: RunReport; 
   const free = freeBytes(store.dir);
   const minFree = opts.minFreeBytes ?? 50 * 1024 * 1024;
   if (free !== null && free < minFree) {
-    throw new AgentLensError('E_STORE', `Only ${Math.round(free / 1048576)} MiB free in ${store.dir}; refusing to run checks that could not persist evidence.`, 'Free disk space or run `agentlens gc --apply`.');
+    throw new ProofTurnError('E_STORE', `Only ${Math.round(free / 1048576)} MiB free in ${store.dir}; refusing to run checks that could not persist evidence.`, 'Free disk space or run `proofturn gc --apply`.');
   }
 
   const lock = acquireLock(store, `verify:${profile}`);
@@ -115,8 +115,8 @@ export async function verify(opts: VerifyOptions): Promise<{ report: RunReport; 
         category: 'security-policy',
         message:
           appr.state === 'changed'
-            ? 'Policy (or a resolved executable) changed since it was approved. Run `agentlens policy approve` after reviewing the diff.'
-            : 'Policy has not been approved by a human. Run `agentlens policy approve`.',
+            ? 'Policy (or a resolved executable) changed since it was approved. Run `proofturn policy approve` after reviewing the diff.'
+            : 'Policy has not been approved by a human. Run `proofturn policy approve`.',
       });
     }
     if (task && task.policyFingerprint !== fp && appr.state === 'approved') {
@@ -190,7 +190,7 @@ export async function verify(opts: VerifyOptions): Promise<{ report: RunReport; 
     const { verdict, reason } = computeVerdict({ hasTask: !!task, approval, subjectStable, checks: results, criteria, findings, cancelled: ctrl.signal.aborted });
 
     const limitations = [
-      'AgentLens and the coding agent usually run as the same OS user: evidence files can be forged by a same-user process. Use trusted CI for adversarial settings.',
+      'ProofTurn and the coding agent usually run as the same OS user: evidence files can be forged by a same-user process. Use trusted CI for adversarial settings.',
       'Approved commands execute project code with your privileges; this is not a sandbox.',
       'Content hashes detect corruption/inconsistency, not tampering.',
       ...(profileCoversAllRequired ? [] : [`Profile '${profile}' does not include every required check; it cannot establish full task verification.`]),
