@@ -1,0 +1,75 @@
+# AgentLens policy — Laravel package template (schemaVersion 1)
+# Before approving: make sure `php artisan test` uses an isolated test database (e.g. SQLite :memory:)
+# and no production credentials. APP_ENV=testing alone does not make a database safe.
+schemaVersion: 1
+project:
+  id: my-laravel-package
+scope:
+  allow:
+    - packages/demo/Iam/**
+  deny:
+    - bootstrap/**
+    - public/build/**
+    - .env
+    - .env.*
+  includeUntracked: true
+profiles:
+  quick:
+    checks: [scope, translations, feature-tests]
+  full:
+    checks: [scope, translations, feature-tests, test-integrity, build, artifact]
+checks:
+  - id: scope
+    type: git-scope
+    required: true
+  - id: translations
+    type: json-key-parity
+    required: true
+    options:
+      left: packages/demo/Iam/lang/vi.json
+      right: packages/demo/Iam/lang/en.json
+      allowedMissing: []
+  - id: feature-tests
+    type: command
+    required: true
+    exec:
+      file: php
+      args: [artisan, test, packages/demo/Iam/tests/Feature, --log-junit, "{{reportDir}}/junit.xml"]
+      cwd: .
+      timeoutMs: 180000
+      risk: executes-project-code
+      env:
+        APP_ENV: testing
+        DB_CONNECTION: sqlite
+        DB_DATABASE: ":memory:"
+    report:
+      format: junit
+      path: "{{reportDir}}/junit.xml"
+      minTests: 1
+      maxFailures: 0
+      maxSkipped: 0
+  - id: test-integrity
+    type: test-integrity
+    required: false
+    options:
+      testGlobs: ["packages/demo/Iam/tests/**", "phpunit.xml", "phpunit.xml.dist"]
+  - id: build
+    type: command
+    required: true
+    exec:
+      file: npm
+      args: [run, build]
+      timeoutMs: 300000
+      risk: executes-project-code
+  - id: artifact
+    type: artifact-manifest
+    required: true
+    options:
+      source: packages/demo/Iam
+      artifact: dist/iam-demo.zip
+      archivePrefix: Iam/
+      exclude: [tests/**, node_modules/**]
+feedback:
+  mode: manual
+  maxRepairRounds: 1
+  hookProfile: quick

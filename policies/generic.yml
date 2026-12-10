@@ -1,0 +1,39 @@
+# AgentLens policy — generic template (schemaVersion 1)
+# Starts with scope checking only. Add approved commands explicitly; nothing is auto-detected or executed.
+schemaVersion: 1
+project:
+  id: my-project
+scope:
+  allow:
+    - "**"
+  deny:
+    - .env
+    - .env.*
+    - .github/workflows/**
+  includeUntracked: true
+profiles:
+  quick:
+    checks: [scope]
+  full:
+    checks: [scope, review]
+checks:
+  - id: scope
+    type: git-scope
+    required: true
+  - id: review
+    type: manual
+    required: false
+    options:
+      instructions: A human reviews the diff for intent and quality.
+  # Example command check (uncomment, adapt, then re-approve):
+  # - id: tests
+  #   type: command
+  #   required: true
+  #   exec:
+  #     file: npm
+  #     args: [test]
+  #     timeoutMs: 300000
+feedback:
+  mode: manual
+  maxRepairRounds: 1
+  hookProfile: quick

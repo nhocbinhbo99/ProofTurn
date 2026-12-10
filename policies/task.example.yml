@@ -1,0 +1,21 @@
+# AgentLens task contract (schemaVersion 1).
+# Criteria reference check ids from .agentlens/policy.yml. Manual criteria are never auto-verified.
+schemaVersion: 1
+task:
+  id: task-001
+  title: Describe the change in one line
+  description: What the agent must do, and what it must not touch.
+  criteria:
+    - id: AC-01
+      description: Only files inside the approved scope are changed.
+      required: true
+      requires: [scope]
+    - id: AC-02
+      description: The test suite runs (at least one test) and passes with no skips.
+      required: true
+      requires: [tests]
+    - id: AC-03
+      description: A human confirms the change matches the intent of the task.
+      required: false
+      kind: manual
+      rationale: Semantic intent cannot be established by automated checks.
