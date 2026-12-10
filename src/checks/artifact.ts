@@ -102,10 +102,13 @@ export const artifactAdapter: CheckAdapter<ArtifactCheck> = {
     const missing = [...s.keys()].filter((p) => !a.has(p));
     const extra = [...a.keys()].filter((p) => !s.has(p));
     const changed = [...s.values()].filter((r) => a.has(r.path) && a.get(r.path)!.sha256 !== r.sha256).map((r) => r.path);
+    // Name files the way a reviewer finds them: repo-relative for sources, archive!/entry for extras.
+    const srcRel = (p: string): string => (check.options.source === '.' ? p : `${check.options.source.replace(/\/+$/, '')}/${p}`);
+    const inArtifact = (p: string): string => `${check.options.artifact}!/${check.options.archivePrefix}${p}`;
     const findings: Finding[] = [];
-    if (missing.length) findings.push({ code: 'F-ARTIFACT-MISSING-FILES', severity: 'high', category: 'repairable', message: `${missing.length} source file(s) missing from artifact.`, subjects: missing.slice(0, 50) });
-    if (extra.length) findings.push({ code: 'F-ARTIFACT-EXTRA-FILES', severity: 'medium', category: 'human-review', message: `${extra.length} file(s) in artifact not in source.`, subjects: extra.slice(0, 50) });
-    if (changed.length) findings.push({ code: 'F-ARTIFACT-STALE', severity: 'high', category: 'repairable', message: `${changed.length} file(s) differ between artifact and source (stale artifact).`, subjects: changed.slice(0, 50) });
+    if (missing.length) findings.push({ code: 'F-ARTIFACT-MISSING-FILES', severity: 'high', category: 'repairable', message: `${missing.length} source file(s) missing from artifact.`, subjects: missing.slice(0, 50).map(srcRel) });
+    if (extra.length) findings.push({ code: 'F-ARTIFACT-EXTRA-FILES', severity: 'medium', category: 'human-review', message: `${extra.length} file(s) in artifact not in source.`, subjects: extra.slice(0, 50).map(inArtifact) });
+    if (changed.length) findings.push({ code: 'F-ARTIFACT-STALE', severity: 'high', category: 'repairable', message: `${changed.length} file(s) differ between artifact and source (stale artifact).`, subjects: changed.slice(0, 50).map(srcRel) });
     if (source.symlinks.length) findings.push({ code: 'F-ARTIFACT-SOURCE-SYMLINK', severity: 'low', category: 'human-review', message: 'Symlinks in source were not followed.', subjects: source.symlinks.slice(0, 20) });
     const id = ctx.evidence.add(check.id, 'observed_artifact', `source ${source.rows.length} files vs artifact ${artifactRows.length} files`, {
       data: {
