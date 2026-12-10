@@ -31,7 +31,8 @@
     "demo": "node scripts/demo.mjs",
     "schemas": "node scripts/gen-schemas.mjs",
     "bench": "node benchmarks/run-benchmark.mjs",
-    "pack:dry": "npm pack --dry-run"
+    "pack:dry": "npm pack --dry-run",
+    "smoke:pack": "node scripts/smoke-pack.mjs"
   },
   "keywords": [
     "ai",
