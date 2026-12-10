@@ -1,0 +1,52 @@
+# AgentLens policy — Node.js template (schemaVersion 1)
+# Untrusted until a human runs `agentlens policy approve` and reviews the effective commands.
+schemaVersion: 1
+project:
+  id: tiny-node-demo
+scope:
+  # Paths the agent may change for this kind of task. Deny always wins.
+  allow:
+    - src/**
+    - test/**
+    - tests/**
+  deny:
+    - .env
+    - .env.*
+    - .github/workflows/**
+  includeUntracked: true
+  generatedPaths: []
+profiles:
+  quick:
+    checks: [scope, tests]
+  full:
+    checks: [scope, tests, test-integrity]
+checks:
+  - id: scope
+    type: git-scope
+    required: true
+  - id: tests
+    type: command
+    required: true
+    description: Node built-in test runner with JUnit output written to a fresh per-run directory.
+    exec:
+      file: node
+      args: [--test, --test-reporter=junit, "--test-reporter-destination={{reportDir}}/junit.xml"]
+      cwd: .
+      timeoutMs: 120000
+      risk: executes-project-code
+    report:
+      format: junit
+      path: "{{reportDir}}/junit.xml"
+      minTests: 1
+      maxFailures: 0
+      maxSkipped: 0
+  - id: test-integrity
+    type: test-integrity
+    required: true
+    options:
+      testGlobs: ["test/**", "tests/**", "**/*.test.*", "**/*.spec.*"]
+      failOnWeakening: true
+feedback:
+  mode: manual
+  maxRepairRounds: 1
+  hookProfile: quick

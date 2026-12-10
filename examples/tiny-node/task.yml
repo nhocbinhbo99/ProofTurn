@@ -1,0 +1,20 @@
+schemaVersion: 1
+task:
+  id: add-bulk-discount
+  title: Add a bulk discount helper
+  description: Add bulkDiscount(cents, quantity) in src/price.js with tests. Do not change package.json.
+  criteria:
+    - id: AC-01
+      description: Only src/** and test/** change.
+      requires: [scope]
+    - id: AC-02
+      description: All tests pass, none skipped, at least one test ran.
+      requires: [tests]
+    - id: AC-03
+      description: Existing tests were not weakened or deleted.
+      requires: [test-integrity]
+    - id: AC-04
+      description: A reviewer confirms the discount rule matches the product brief.
+      required: false
+      kind: manual
+      rationale: Business intent is not machine-checkable.
