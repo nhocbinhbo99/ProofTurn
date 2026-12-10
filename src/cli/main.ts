@@ -16,6 +16,7 @@ Setup
   policy validate [--file <path>] [--json]
   policy show [--json]                    Effective commands, scope, approval state
   policy approve [--hash <fingerprint>]   Human review; non-interactive needs the full reviewed hash
+  policy approve --policy-hash <hash>     CI: approve only if the policy matches a hash pinned in the workflow
   policy revoke
 
 Tasks
@@ -27,7 +28,7 @@ Tasks
   task cancel [--reason <text>]
 
 Verification
-  verify [--profile quick|full|<name>] [--task <id>] [--base <ref>] [--json]
+  verify [--profile quick|full|<name>] [--task <id>] [--base <ref>] [--ci] [--json]
   report [<run-id>] [--format text|json|html|md] [--out <file>]
   history [--task <id>] [--limit N] [--json]
   evidence show <run-id> <evidence-id> [--json]
@@ -52,6 +53,7 @@ const OPTIONS = {
   'dry-run': { type: 'boolean' },
   file: { type: 'string' },
   hash: { type: 'string' },
+  'policy-hash': { type: 'string' },
   base: { type: 'string' },
   'allow-dirty': { type: 'boolean' },
   replace: { type: 'boolean' },

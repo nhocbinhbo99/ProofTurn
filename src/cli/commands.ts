@@ -8,7 +8,7 @@ import { exitCodeFor, type Waiver } from '../core/verdict.js';
 import { verify, openWorkspace, profileChecks, defaultProfile } from '../core/orchestrator.js';
 import { activeTask, getTask, saveTask, setActive, transition, listTasks, type TaskRecord } from '../core/task.js';
 import { loadPolicy, loadTaskFile, parseStrictYaml, validatePolicyObject, POLICY_REL, readInsideRoot } from '../policy/load.js';
-import { approvalFingerprint, approvalState, saveApproval, revokeApproval, type ApprovalRecord } from '../policy/approval.js';
+import { approvalFingerprint, approvalState, saveApproval, revokeApproval, portablePolicyHash, type ApprovalRecord } from '../policy/approval.js';
 import { resolveCommit, headSha, currentBranch } from '../git/git.js';
 import { workingTreeState } from '../git/snapshot.js';
 import { stateHome, assertSafeId, type RepoStore } from '../evidence/store.js';
@@ -174,10 +174,11 @@ export function cmdPolicyShow(out: Out): number {
   const { fingerprint, commands } = approvalFingerprint(lp.policy, ws.root);
   const st = approvalState(ws.store, fingerprint);
   if (out.json) {
-    out.data({ fingerprint, approval: st.state, commands, scope: lp.policy.scope, profiles: lp.policy.profiles, feedback: lp.policy.feedback });
+    out.data({ fingerprint, policyHash: portablePolicyHash(lp.policy), approval: st.state, commands, scope: lp.policy.scope, profiles: lp.policy.profiles, feedback: lp.policy.feedback });
     return 0;
   }
   out.info(`Policy ${POLICY_REL}  fingerprint ${fingerprint}`);
+  out.info(`Portable policy hash (pin this in CI): ${portablePolicyHash(lp.policy)}`);
   out.info(`Approval: ${st.state}${st.state !== 'unapproved' ? ` (approved ${st.record.approvedAt} by ${st.record.approvedBy})` : ''}`);
   out.info(`Scope allow: ${lp.policy.scope.allow.join(', ')}`);
   out.info(`Scope deny:  ${lp.policy.scope.deny.join(', ') || '(none)'}`);
@@ -205,8 +206,19 @@ export async function cmdPolicyApprove(out: Out, flags: Flags): Promise<number> 
   if (missing.length) out.warn(`Warning: ${missing.length} executable(s) not found; those checks will report ERROR.`);
   out.info(`Fingerprint: ${fingerprint}`);
   const hash = str(flags, 'hash');
+  const pinned = str(flags, 'policy-hash');
   let method: ApprovalRecord['method'];
-  if (hash !== undefined) {
+  if (pinned !== undefined) {
+    if (pinned !== portablePolicyHash(lp.policy)) {
+      out.warn('The policy does not match the pinned --policy-hash (policy or engine version changed). Nothing approved.');
+      return 1;
+    }
+    if (missing.length) {
+      out.warn('Pinned approval refused: some executables were not found on this machine.');
+      return 1;
+    }
+    method = 'pinned-policy-hash';
+  } else if (hash !== undefined) {
     if (hash !== fingerprint) {
       out.warn('The --hash value does not match the current fingerprint. Nothing approved.');
       return 1;

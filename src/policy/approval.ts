@@ -24,7 +24,7 @@ export interface ApprovalRecord {
   fingerprint: string;
   approvedAt: string;
   approvedBy: string;
-  method: 'interactive' | 'reviewed-hash';
+  method: 'interactive' | 'reviewed-hash' | 'pinned-policy-hash';
   engineVersion: string;
   commands: EffectiveCommand[];
 }
@@ -62,6 +62,14 @@ export function approvalFingerprint(policy: Policy, repoRoot: string): { fingerp
     executables: commands.map((c) => ({ id: c.checkId, path: c.resolvedPath, launch: c.launch })),
   });
   return { fingerprint: fp, commands };
+}
+
+/**
+ * Machine-independent hash of the policy and engine version (no resolved paths). Used to pin a reviewed
+ * policy in a CI workflow file, where executables resolve differently than on the developer machine.
+ */
+export function portablePolicyHash(policy: Policy): string {
+  return fingerprint({ kind: 'agentlens-policy-pin', engineVersion: ENGINE_VERSION, policy });
 }
 
 export type ApprovalState = { state: 'approved'; record: ApprovalRecord } | { state: 'unapproved' } | { state: 'changed'; record: ApprovalRecord };

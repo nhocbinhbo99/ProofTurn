@@ -1,0 +1,91 @@
+name: AgentLens verify
+description: Verify a change against a reviewed AgentLens policy and publish an evidence report. Runs project code with the job's permissions; it is not a sandbox.
+author: AgentLens contributors
+branding:
+  icon: check-square
+  color: gray
+
+inputs:
+  policy-hash:
+    description: Portable policy hash printed by `agentlens policy show`. Verification runs only if .agentlens/policy.yml still matches it, so a pull request cannot silently change which commands run.
+    required: true
+  profile:
+    description: Policy profile to run.
+    default: full
+  base:
+    description: Base commit or ref for scope checks. Defaults to the pull request base SHA, else the parent commit.
+    default: ''
+  task-file:
+    description: Optional task contract (YAML) inside the repository. Without it the verdict covers checks only.
+    default: ''
+  fail-on:
+    description: "Which verdicts fail the step: 'failed' (FAILED/ERROR only) or 'not-verified' (anything but VERIFIED)."
+    default: not-verified
+
+outputs:
+  verdict:
+    description: VERIFIED, FAILED, INCOMPLETE, ERROR or CANCELLED.
+    value: ${{ steps.verify.outputs.verdict }}
+  run-id:
+    description: AgentLens run id.
+    value: ${{ steps.verify.outputs.run-id }}
+  report-dir:
+    description: Directory containing report.md, report.html and report.json.
+    value: ${{ steps.verify.outputs.report-dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build AgentLens
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --ignore-scripts --no-audit --no-fund
+        npm run build
+
+    - name: Verify
+      id: verify
+      shell: bash
+      env:
+        AL: ${{ github.action_path }}/dist/cli/main.js
+        AL_POLICY_HASH: ${{ inputs.policy-hash }}
+        AL_PROFILE: ${{ inputs.profile }}
+        AL_BASE: ${{ inputs.base }}
+        AL_TASK_FILE: ${{ inputs.task-file }}
+        AL_FAIL_ON: ${{ inputs.fail-on }}
+        AL_PR_BASE: ${{ github.event.pull_request.base.sha }}
+        AGENTLENS_HOME: ${{ runner.temp }}/agentlens-home
+      run: |
+        set -euo pipefail
+        # Inputs arrive through env vars only (no expression interpolation inside the script).
+        base="${AL_BASE:-${AL_PR_BASE:-}}"
+        if [ -z "$base" ]; then base="$(git rev-parse HEAD~1 2>/dev/null || git rev-parse HEAD)"; fi
+        node "$AL" policy approve --policy-hash "$AL_POLICY_HASH"
+        if [ -n "$AL_TASK_FILE" ]; then
+          node "$AL" task start --file "$AL_TASK_FILE" --base "$base"
+          base_args=()
+        else
+          base_args=(--base "$base")
+        fi
+        set +e
+        node "$AL" verify --ci --json --profile "$AL_PROFILE" ${base_args[@]+"${base_args[@]}"} > "$RUNNER_TEMP/agentlens-verify.json"
+        code=$?
+        set -e
+        out="$RUNNER_TEMP/agentlens-report"
+        mkdir -p "$out"
+        cp "$RUNNER_TEMP/agentlens-verify.json" "$out/report.json"
+        node "$AL" report --format md --out "$out/report.md" || true
+        node "$AL" report --format html --out "$out/report.html" || true
+        if [ -f "$out/report.md" ]; then cat "$out/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        verdict="$(node -e 'try{process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).verdict||"ERROR")}catch{process.stdout.write("ERROR")}' "$out/report.json")"
+        run_id="$(node -e 'try{process.stdout.write(JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).runId||"")}catch{}' "$out/report.json")"
+        {
+          echo "verdict=$verdict"
+          echo "run-id=$run_id"
+          echo "report-dir=$out"
+        } >> "$GITHUB_OUTPUT"
+        echo "AgentLens verdict: $verdict (exit $code)"
+        case "$AL_FAIL_ON" in
+          failed) if [ "$verdict" = "FAILED" ] || [ "$verdict" = "ERROR" ]; then exit 1; fi ;;
+          *) if [ "$verdict" != "VERIFIED" ]; then exit 1; fi ;;
+        esac

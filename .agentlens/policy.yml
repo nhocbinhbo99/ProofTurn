@@ -1,0 +1,70 @@
+# AgentLens dogfood policy for this repository (used by the CI `dogfood` job).
+# It only defines what to verify. No provider hook is installed in this repo (see CLAUDE.md).
+schemaVersion: 1
+project:
+  id: agentlens
+scope:
+  allow:
+    - src/**
+    - tests/**
+    - assets/**
+    - policies/**
+    - schemas/**
+    - scripts/**
+    - examples/**
+    - benchmarks/**
+    - docs/**
+    - "*.md"
+    - package.json
+    - package-lock.json
+    - action.yml
+    - tsconfig*.json
+    - vitest.config.ts
+  deny:
+    - .env
+    - .env.*
+    - .github/workflows/**
+  includeUntracked: true
+  generatedPaths: [dist/**]
+profiles:
+  quick:
+    checks: [scope, typecheck]
+  full:
+    checks: [scope, typecheck, unit-tests, test-integrity]
+checks:
+  - id: scope
+    type: git-scope
+    required: true
+  - id: typecheck
+    type: command
+    required: true
+    description: Strict TypeScript typecheck of sources and tests.
+    exec:
+      file: node
+      args: [node_modules/typescript/bin/tsc, -p, tsconfig.json, --noEmit]
+      timeoutMs: 180000
+      risk: executes-project-code
+  - id: unit-tests
+    type: command
+    required: true
+    description: Unit test suite with JUnit evidence written to a fresh per-run directory.
+    exec:
+      file: node
+      args: [node_modules/vitest/vitest.mjs, run, tests/unit, --reporter=junit, "--outputFile={{reportDir}}/junit.xml"]
+      timeoutMs: 300000
+      risk: executes-project-code
+    report:
+      format: junit
+      path: "{{reportDir}}/junit.xml"
+      minTests: 10
+      maxFailures: 0
+  - id: test-integrity
+    type: test-integrity
+    required: false
+    options:
+      testGlobs: ["tests/**"]
+      failOnWeakening: false
+feedback:
+  mode: manual
+  maxRepairRounds: 1
+  hookProfile: quick
