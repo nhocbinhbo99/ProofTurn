@@ -40,7 +40,7 @@ it can observe today. They are stated here so that a `VERIFIED` verdict is not r
 - Verification runs checks sequentially. Large test suites take as long as they take; timeouts are per check.
 - Captured output is bounded (per stream) and evidence storage has a size budget with garbage collection; very large
   JUnit files are rejected rather than parsed.
-- Git operations shell out to the `git` binary (tested with Git 2.56 on Windows); repositories with submodules report changed
+- Git operations shell out to the `git` binary (tested with Git 2.48.1 for Windows); repositories with submodules report changed
   submodules as findings rather than descending into them.
 
 ## Product

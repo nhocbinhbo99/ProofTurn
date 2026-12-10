@@ -127,6 +127,22 @@ pull request cannot silently change what runs. See [docs/ci.md](docs/ci.md).
 
 ![Local dashboard](docs/assets/dashboard-overview.png)
 
+## Benchmark
+
+25 hand-labelled synthetic scenarios on the demo project (8 correct changes, 14 detectable violations, 3 violations
+no tool here can observe). Windows 11, Node 24, 3 iterations each. Full method, raw data and caveats in
+[benchmarks/](benchmarks/README.md).
+
+| Accept the change when… | Detectable violations caught | Correct changes rejected | Undetectable violations accepted |
+|---|---|---|---|
+| the agent says it worked | 1 / 14 | 1 / 8 | 3 / 3 |
+| `node --test` exits 0 | 7 / 14 | 0 / 8 | 3 / 3 |
+| **AgentLens returns VERIFIED** | **14 / 14** | **0 / 8** | 3 / 3 |
+
+Median `verify` time 827 ms, of which 558 ms is AgentLens overhead; peak memory 66 MB; about 11 KB of evidence per run.
+These are synthetic cases written by the author: they show which mistakes each gate can see, not how often agents
+make them.
+
 ## Security model in one paragraph
 
 The policy file lives in the repository, so the agent can edit it. AgentLens therefore treats it as untrusted until a
