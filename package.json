@@ -1,11 +1,12 @@
 {
   "name": "proofturn",
   "version": "0.4.0-beta.0",
-  "private": true,
   "description": "Local-first verification, evidence and bounded feedback gateway for AI coding agents .",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/nhocbinhbo99/ProofTurn.git" },
   "homepage": "https://github.com/nhocbinhbo99/ProofTurn#readme",
+  "bugs": { "url": "https://github.com/nhocbinhbo99/ProofTurn/issues" },
+  "publishConfig": { "access": "public", "tag": "latest" },
   "type": "module",
   "bin": {
     "proofturn": "dist/cli/main.js"
@@ -27,6 +28,7 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "prepublishOnly": "npm run check",
     "build": "node scripts/clean.mjs dist && tsc -p tsconfig.build.json && node scripts/postbuild.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
