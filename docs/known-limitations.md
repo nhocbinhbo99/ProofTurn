@@ -22,8 +22,13 @@ it can observe today. They are stated here so that a `VERIFIED` verdict is not r
   obviously weakened; it cannot judge test quality.
 - `test-integrity` is heuristic (pattern counts for assertions and skip markers in common JS/TS/PHP/Python styles).
   It flags signals for review; it can miss refactors that weaken tests and can flag legitimate cleanups.
-- Claim extraction is deterministic pattern matching for three claim kinds: test counts or "all tests
-  pass", build success, and "only changed X". Free-form claims stay `UNVERIFIED`.
+- Claim extraction is deterministic pattern matching for three claim kinds: test counts ("6 tests passed", "170/170
+  tests", a pasted "Tests: N passed" line) or "all tests pass", build success, and "only changed X". Free-form claims stay
+  `UNVERIFIED`.
+- Test reports are read from JUnit XML or Jest/Vitest JSON. Other runners (pytest, Go) need a JUnit reporter.
+- `behavior-diff` compares only what its probe prints for the inputs it chooses. Behaviour outside the probe is
+  unchecked. `allowChanged` lives in the approved policy, so a task that changes behaviour on purpose either needs
+  those keys listed or `onChange: review` and a human look at the listed differences.
 
 ## Platform and provider coverage
 

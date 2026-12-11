@@ -1,0 +1,32 @@
+ProofTurn RUN-20261211071753-594a70  profile=full  8155 ms
+Task:    t1-fortnight — Add fortnight unit
+Subject: base 8e506cfbf6aa  head 88a26a85b1f7 (pt2-T1-fortnight)  tree 7c7bb8ea1f0e
+Policy:  approved  045c51d31d1fc3b4
+
+Checks
+  [OK]   VERIFIED  scope  5 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  170 tests: 170 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  3 changed test file(s); no weakening signals detected.
+  [??]   UNVERIFIED  behavior  2 unexpected behaviour change(s) in 6536 probe records.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+  [??]   UNVERIFIED  AC-05  Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+           behavior: UNVERIFIED
+
+Findings
+  F-BEHAVIOR-CHANGED [high/human-review] behavior: 2 of 6536 probe records changed that the policy does not allow to change. Confirm the change is intended, or list the keys in allowChanged.
+      - parse/"1 fortnight": NaN -> 1209600000
+      - parse/"1 fortnights": NaN -> 1209600000
+
+Verdict: [INC]  INCOMPLETE  Required criteria without verified evidence: AC-05 (UNVERIFIED).
+Next:    proofturn report RUN-20261211071753-594a70 --format html

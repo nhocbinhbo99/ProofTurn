@@ -28,11 +28,12 @@ ProofTurn answers narrower, checkable questions, and says `UNVERIFIED` when it c
 | Question | How ProofTurn checks it |
 |---|---|
 | Did only allowed files change? | Git snapshot vs. task base, allow/deny globs, protected paths, symlink/junction escape detection |
-| Did the tests run and pass? | Runs the **approved** command, parses JUnit XML, requires a minimum test count, rejects skipped/zero tests |
+| Did the tests run and pass? | Runs the **approved** command, parses JUnit XML or Jest/Vitest JSON, requires a minimum test count, rejects skipped/zero tests |
 | Were tests weakened? | Detects deleted test files, removed assertions, added `.skip`/`.only` |
 | Does the agent's claim match? | Extracts claims like "6 tests passed" and compares them with observed evidence |
 | Was the subject stable? | Working tree fingerprint before and after; a change during verification invalidates the run |
 | Did a bug get fixed? | Optional regression proof: the test fails on the base commit and passes on the change |
+| Did public behaviour change? | Optional behaviour diff: an approved probe runs on the base commit and on the change; every changed output is listed |
 
 ## 30-second demo
 

@@ -5,6 +5,11 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 ## [Unreleased] — 0.4.0-beta.0
 
 ### Added
+- `command.report.format: jest-json`: test counts from `jest --json --outputFile` (and Vitest `--reporter=json`),
+  with the same freshness, minimum, skip and failure rules as JUnit. Claims like "170/170 tests" and a pasted
+  "Tests: N passed" line are now extracted.
+- `behavior-diff` check: an approved probe runs on the base commit and on the change; every changed output record is
+  listed, with `allowChanged` for intended changes and `onChange: fail | review` (ADR 0008).
 - CodeQL code scanning workflow (JavaScript/TypeScript; weekly and on pull requests).
 - Community files: CODEOWNERS, issue forms, pull request template, Code of Conduct, Dependabot (npm and GitHub Actions).
 - Local read-only dashboard (`proofturn dashboard`) with token cookie bootstrap, Host/Origin checks and strict CSP.

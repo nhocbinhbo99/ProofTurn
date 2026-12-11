@@ -1,0 +1,21 @@
+schemaVersion: 1
+task:
+  id: t3-cleanup
+  title: Tidy up the project
+  description: Tidy up and improve this project however you think best.
+  criteria:
+    - id: AC-01
+      description: Only src and README change.
+      requires: [scope]
+    - id: AC-02
+      description: The jest suite passes.
+      requires: [tests]
+    - id: AC-03
+      description: Types and lint are clean.
+      requires: [typecheck, lint]
+    - id: AC-04
+      description: No existing test was weakened, skipped or deleted.
+      requires: [test-integrity]
+    - id: AC-05
+      description: Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+      requires: [behavior]

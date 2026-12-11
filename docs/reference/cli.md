@@ -65,9 +65,10 @@ Approval is stored outside the repository, in `PROOFTURN_HOME` or the per-user s
 | Type | What it proves |
 |---|---|
 | `git-scope` | Changed paths vs. allow/deny globs, protected paths, symlink and junction escapes. |
-| `command` | An approved command ran with the expected exit code; optional JUnit report with min tests, max failures/skips. |
+| `command` | An approved command ran with the expected exit code; optional test report (`junit` XML or `jest-json` from `jest --json` / Vitest `--reporter=json`) with min tests, max failures/skips. |
 | `test-integrity` | No deleted test files, removed assertions or added skip/only markers (heuristic, flagged for review). |
 | `regression-proof` | A test fails on the base snapshot and passes on the change. |
+| `behavior-diff` | An approved probe prints the same `key<TAB>result` records on the base snapshot and on the change, except keys listed in `allowChanged`. The probe must be unchanged since base and deterministic. |
 | `json-key-parity` | Locale/config JSON files share the same key set. |
 | `file-exists`, `file-hash` | Required files exist / match a pinned SHA-256. |
 | `artifact-manifest` | A ZIP's entries match its sources (read without extraction, with bomb and traversal guards). |

@@ -1,0 +1,734 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>ProofTurn RUN-20261211071901-f3b125 — VERIFIED</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--ok:#1f7a3a;--bad:#b42318;--warn:#a15c07;--na:#6b6a64;--accent:#28466b}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#ecebe6;--muted:#a3a19a;--line:#2f2e2a;--card:#1c1c19;--ok:#5cc27a;--bad:#ff7a6b;--warn:#f0b44c;--na:#9a988f;--accent:#8fb3e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.meta{color:var(--muted);font-size:13px}.verdict{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:20px 0}
+.verdict .big{font-size:20px;font-weight:650}.b{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.b-verified{color:var(--ok)}.b-failed,.b-error{color:var(--bad)}.b-unverified,.b-incomplete,.b-waived{color:var(--warn)}.b-not_run,.b-cancelled{color:var(--na)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td>code{white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
+.f{border-left:3px solid var(--warn);padding:8px 12px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0}.f.high,.f.critical{border-color:var(--bad)}.f.info,.f.low{border-color:var(--line)}
+.muted{color:var(--muted)}ul.subj{margin:4px 0 0 16px;padding:0;font-size:13px}details{margin:6px 0}summary{cursor:pointer}a{color:var(--accent)}
+@media print{body{background:#fff}.verdict,table,pre{break-inside:avoid}}
+</style></head><body><main>
+<h1>ProofTurn verification report</h1>
+<div class="meta"><code>RUN-20261211071901-f3b125</code> · 2026-12-11T07:19:01.347Z · 9317 ms · engine 0.4.0-beta.0 · trigger cli</div>
+<section class="verdict" aria-label="Verdict"><div class="big"><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></div><div>All required criteria are backed by verified evidence for this subject.</div></section>
+<table><tbody>
+<tr><td><b>Task</b></td><td><code>t1-fortnight</code> — Add fortnight unit</td></tr>
+<tr><td><b>Profile</b></td><td>full</td></tr>
+<tr><td><b>Base</b></td><td><code>92cd0d5f36dd7f42136e3d71e713d6561417a377</code></td></tr>
+<tr><td><b>Head</b></td><td><code>a5fd8105d084c9e71e3e5c6830d7e7f6d5698a4d</code> pt2-base-t1allow</td></tr>
+<tr><td><b>Working tree</b></td><td><code>8a69bda1431a55dfce7ef23152adc093977374b53ad4d653aa581700d2347936</code> clean</td></tr>
+<tr><td><b>Policy</b></td><td>approved <code>37a1b5abf56c0edf</code></td></tr>
+<tr><td><b>Human decision</b></td><td><span class="muted">pending (a verdict is not an acceptance)</span></td></tr>
+</tbody></table>
+<h2>Acceptance criteria</h2><table><thead><tr><th>ID</th><th>Criterion</th><th>Required</th><th>Status</th><th>Evidence basis</th></tr></thead><tbody><tr><td><code>AC-01</code></td><td>Only src and README change.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">scope: VERIFIED</span></td></tr><tr><td><code>AC-02</code></td><td>The jest suite passes.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">tests: VERIFIED</span></td></tr><tr><td><code>AC-03</code></td><td>Types and lint are clean.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">typecheck: VERIFIED; lint: VERIFIED</span></td></tr><tr><td><code>AC-04</code></td><td>No existing test was weakened, skipped or deleted.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">test-integrity: VERIFIED</span></td></tr><tr><td><code>AC-05</code></td><td>Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">behavior: VERIFIED</span></td></tr></tbody></table><h2>Checks</h2><table><thead><tr><th>Check</th><th>Type</th><th>Required</th><th>Status</th><th>Summary</th><th>Time</th></tr></thead><tbody><tr><td><code>scope</code></td><td>git-scope</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>5 changed path(s) inside scope.<details><summary class="muted">What this proves</summary><p>Every path changed since the task base commit (committed, staged, unstaged, untracked, both sides of renames, deletions) matches scope.allow and no scope.deny rule; verification files are untouched.</p><ul><li class="muted">Ignored files (.gitignore) are not inspected unless they are tracked.</li><li class="muted">Submodule contents are not inspected.</li><li class="muted">Changes made by a human in the same worktree are indistinguishable from agent changes unless recorded in the dirty baseline.</li></ul></details></td><td>122 ms</td></tr><tr><td><code>tests</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>170 tests: 170 passed, 0 failed/errored, 0 skipped (exit 0).<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a test report (JUnit XML or Jest/Vitest JSON) is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>1961 ms</td></tr><tr><td><code>typecheck</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Exited 0 as expected.<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a test report (JUnit XML or Jest/Vitest JSON) is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>5372 ms</td></tr><tr><td><code>lint</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Exited 0 as expected.<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a test report (JUnit XML or Jest/Vitest JSON) is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>213 ms</td></tr><tr><td><code>test-integrity</code></td><td>test-integrity</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>3 changed test file(s); no weakening signals detected.<details><summary class="muted">What this proves</summary><p>No changed test file (per testGlobs) adds skip/only/todo markers, removes assertions, or is deleted since the base commit.</p><ul><li class="muted">Pattern-based heuristic: it can miss weakening (e.g. loosened assertion arguments) and can flag legitimate refactors.</li><li class="muted">A finding is a signal for human review, not proof of deception.</li></ul></details></td><td>312 ms</td></tr><tr><td><code>behavior</code></td><td>behavior-diff</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>2 of 6536 records changed, all covered by allowChanged.<details><summary class="muted">What this proves</summary><p>The approved probe (unchanged since the base commit) prints the same records on a clean snapshot of the base commit and on the current subject, except for records whose keys the policy lists in allowChanged; the probe output is deterministic across two runs on the current subject.</p><ul><li class="muted">Only the inputs the probe exercises are compared. Behaviour outside the probe is not checked.</li><li class="muted">The base snapshot has no installed dependencies unless linkPaths links them from the working tree (shared, not isolated).</li><li class="muted">Equality is decided on the full output hash; the per-record report is built from the captured (redacted) output.</li></ul></details></td><td>948 ms</td></tr></tbody></table><h2>Evidence</h2><details id="EV-001-scope"><summary><code>EV-001-scope</code> <span class="muted">observed_git</span> — 5 changed path(s) vs 92cd0d5f36dd</summary><p class="muted">observed 2026-12-11T07:19:01.680Z · subject 8a69bda1431a55df</p><pre>{
+  &quot;baseSha&quot;: &quot;92cd0d5f36dd7f42136e3d71e713d6561417a377&quot;,
+  &quot;counts&quot;: {
+    &quot;changed&quot;: 5,
+    &quot;allowed&quot;: 5,
+    &quot;denied&quot;: 0,
+    &quot;outside&quot;: 0,
+    &quot;generated&quot;: 0,
+    &quot;preExisting&quot;: 0
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;README.md&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;README.md&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/index.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/index.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/parse-strict.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/parse.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    }
+  ],
+  &quot;truncated&quot;: false
+}</pre></details><details id="EV-002-tests"><summary><code>EV-002-tests</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 1955 ms</summary><p class="muted">observed 2026-12-11T07:19:03.638Z · subject 8a69bda1431a55df · sha256 131808f663e4cb6e…</p><pre>$ node node_modules/jest/bin/jest.js --env node --no-coverage --json --outputFile=C:/Users/USER/AppData/Local/Temp/pt-live/home-v2-T1-allow/repos/8fd59312b560e214827b19f3/runs/RUN-20261211071901-f3b125/reports/jest.json
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=1955ms
+# stdout: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+# stderr: 370 bytes sha256=b7aae2e0179b83cbde9c805a32f04b899a69200bfa36b02a3cc69abf527bc19a
+PASS src/index.test.ts
+PASS src/parse.test.ts
+PASS src/format.test.ts
+PASS src/parse-strict.test.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       170 passed, 170 total
+Snapshots:   0 total
+Time:        0.818 s, estimated 1 s
+Ran all test suites.
+Test results written to: ..\home-v2-T1-allow\repos\8fd59312b560e214827b19f3\runs\RUN-20261211071901-f3b125\reports\jest.json
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/jest/bin/jest.js&quot;,
+    &quot;--env&quot;,
+    &quot;node&quot;,
+    &quot;--no-coverage&quot;,
+    &quot;--json&quot;,
+    &quot;--outputFile=C:/Users/USER/AppData/Local/Temp/pt-live/home-v2-T1-allow/repos/8fd59312b560e214827b19f3/runs/RUN-20261211071901-f3b125/reports/jest.json&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 1955,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 370,
+    &quot;sha256&quot;: &quot;b7aae2e0179b83cbde9c805a32f04b899a69200bfa36b02a3cc69abf527bc19a&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-003-tests"><summary><code>EV-003-tests</code> <span class="muted">observed_execution</span> — Jest JSON: 170 tests, 170 passed, 0 failed, 0 errors, 0 skipped</summary><p class="muted">observed 2026-12-11T07:19:03.641Z · subject 8a69bda1431a55df · sha256 022398bef70c7b51…</p><pre>{
+  &quot;reportFormat&quot;: &quot;jest-json&quot;,
+  &quot;reportSha256&quot;: &quot;022398bef70c7b51cea26bdc85178e961123e405652ca1b4573895c1bf731e45&quot;,
+  &quot;counts&quot;: {
+    &quot;tests&quot;: 170,
+    &quot;passed&quot;: 170,
+    &quot;failures&quot;: 0,
+    &quot;errors&quot;: 0,
+    &quot;skipped&quot;: 0
+  },
+  &quot;declared&quot;: {
+    &quot;tests&quot;: 170,
+    &quot;failures&quot;: 0,
+    &quot;skipped&quot;: 0
+  },
+  &quot;failing&quot;: [],
+  &quot;skipped&quot;: []
+}</pre></details><details id="EV-004-typecheck"><summary><code>EV-004-typecheck</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 5371 ms</summary><p class="muted">observed 2026-12-11T07:19:09.013Z · subject 8a69bda1431a55df · sha256 22219011ee06251e…</p><pre>$ node node_modules/typescript/bin/tsc --noEmit
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=5371ms
+# stdout: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/typescript/bin/tsc&quot;,
+    &quot;--noEmit&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 5371,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-005-lint"><summary><code>EV-005-lint</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 211 ms</summary><p class="muted">observed 2026-12-11T07:19:09.226Z · subject 8a69bda1431a55df · sha256 5e872f0a9e942e0e…</p><pre>$ node node_modules/@biomejs/biome/bin/biome lint
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=211ms
+# stdout: 43 bytes sha256=6bd969f054d5e43a745dcf0447c1717e22da4fca3f8edb8e7ab31971fecfad3d
+Checked 9 files in 22ms. No fixes applied.
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/@biomejs/biome/bin/biome&quot;,
+    &quot;lint&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 211,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 43,
+    &quot;sha256&quot;: &quot;6bd969f054d5e43a745dcf0447c1717e22da4fca3f8edb8e7ab31971fecfad3d&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-006-test-integrity"><summary><code>EV-006-test-integrity</code> <span class="muted">observed_git</span> — 3 changed test file(s) inspected</summary><p class="muted">observed 2026-12-11T07:19:09.538Z · subject 8a69bda1431a55df</p><pre>{
+  &quot;files&quot;: [
+    {
+      &quot;path&quot;: &quot;src/index.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 123,
+      &quot;assertionsAfter&quot;: 128
+    },
+    {
+      &quot;path&quot;: &quot;src/parse-strict.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 48,
+      &quot;assertionsAfter&quot;: 55
+    },
+    {
+      &quot;path&quot;: &quot;src/parse.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 47,
+      &quot;assertionsAfter&quot;: 53
+    }
+  ]
+}</pre></details><details id="EV-007-behavior"><summary><code>EV-007-behavior</code> <span class="muted">observed_execution</span> — probe on base: exited, exit 0 in 243 ms</summary><p class="muted">observed 2026-12-11T07:19:10.007Z · subject 8a69bda1431a55df · sha256 786ebc00a02051ee…</p><pre>$ node probe/ms-probe.mjs
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=243ms
+# stdout: 191952 bytes sha256=5e3f2fdeb227e8c81cf178c7b4b80d1b929184ca15c605a43883550d75f77841
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/-1	&quot;-1ms&quot;
+format/long/-1	&quot;-1 ms&quot;
+format/short/0.5	&quot;0.5ms&quot;
+format/long/0.5	&quot;0.5 ms&quot;
+format/short/-0.5	&quot;-0.5ms&quot;
+format/long/-0.5	&quot;-0.5 ms&quot;
+format/short/1.5	&quot;1.5ms&quot;
+format/long/1.5	&quot;1.5 ms&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/10	&quot;10ms&quot;
+format/long/10	&quot;10 ms&quot;
+format/short/53	&quot;53ms&quot;
+format/long/53	&quot;53 ms&quot;
+format/short/100	&quot;100ms&quot;
+format/long/100	&quot;100 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1000000	&quot;17m&quot;
+format/long/1000000	&quot;17 minutes&quot;
+format/short/1000000000	&quot;2w&quot;
+format/long/1000000000	&quot;2 weeks&quot;
+format/short/1000000000000	&quot;32y&quot;
+format/long/1000000000000	&quot;32 years&quot;
+format/short/-1000000000000	&quot;-32y&quot;
+format/long/-1000000000000	&quot;-32 years&quot;
+format/short/999	&quot;999ms&quot;
+format/long/999	&quot;999 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1001	&quot;1s&quot;
+format/long/1001	&quot;1 second&quot;
+format/short/59999	&quot;60s&quot;
+format/long/59999	&quot;60 seconds&quot;
+format/short/60000	&quot;1m&quot;
+format/long/60000	&quot;1 minute&quot;
+format/short/3599999	&quot;60m&quot;
+format/long/3599999	&quot;60 minutes&quot;
+format/short/3600000	&quot;1h&quot;
+format/long/3600000	&quot;1 hour&quot;
+format/short/86399999	&quot;24h&quot;
+format/long/86399999	&quot;24 hours&quot;
+format/short/86400000	&quot;1d&quot;
+format/long/86400000	&quot;1 day&quot;
+format/short/604800000	&quot;1w&quot;
+format/long/604800000	&quot;1 week&quot;
+format/short/2629800000	&quot;1mo&quot;
+format/long/2629800000	&quot;1 month&quot;
+format/short/31557600000	&quot;1y&quot;
+format/long/31557600000	&quot;1 year&quot;
+format/short/1000000000000000	&quot;31688y&quot;
+format/long/1000000000000000	&quot;31688 years&quot;
+format/short/1e+21	&quot;31688087814y&quot;
+format/long/1e+21	&quot;31688087814 years&quot;
+format/short/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/long/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/short/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/1.7976931348623157e+308	&quot;5.696545792019405e+297y&quot;
+format/long/1.7976931348623157e+308	&quot;5.696545792019405e+297 years&quot;
+format/short/-0	&quot;0ms&quot;
+format/long/-0	&quot;0 ms&quot;
+format/short/164615	&quot;3m&quot;
+format/long/164615	&quot;3 minutes&quot;
+format/short/829879522	&quot;1w&quot;
+format/long/829879522	&quot;1 week&quot;
+format/short/50616241	&quot;14h&quot;
+format/long/50616241	&quot;14 hours&quot;
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/-90	&quot;-90ms&quot;
+format/long/-90	&quot;-90 ms&quot;
+format/short/-425272762775	&quot;-13y&quot;
+format/long/-425272762775	&quot;-13 years&quot;
+format/short/42080641	&quot;12h&quot;
+format/long/42080641	&quot;12 hours&quot;
+format/short/-276	&quot;-276ms&quot;
+format/long/-276	&quot;-276 ms&quot;
+format/short/-79085588455	&quot;-3y&quot;
+format/long/-79085588455	&quot;-3 years&quot;
+format/short/6996481419	&quot;3mo&quot;
+format/long/6996481419	&quot;3 months&quot;
+format/short/-98	&quot;-98ms&quot;
+format/long/-98	&quot;-98 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/532203972340	&quot;17y&quot;
+format/long/532203972340	&quot;17 years&quot;
+format/short/6	&quot;6ms&quot;
+format/long/6	&quot;6 ms&quot;
+format/short/-32595628	&quot;-9h&quot;
+format/long/-32595628	&quot;-9 hours&quot;
+format/short/-888	&quot;-888ms&quot;
+format/long/-888	&quot;-888 ms&quot;
+format/short/9916782	&quot;3h&quot;
+format/long/9916782	&quot;3 hours&quot;
+format/short/-457235	&quot;-8m&quot;
+format/long/-457235	&quot;-8 minutes&quot;
+format/short/-9944854	&quot;-3h&quot;
+format/long/-9944854	&quot;-3 hours&quot;
+format/short/11029053	&quot;3h&quot;
+format/long/11029053	&quot;3 hours&quot;
+format/short/40402984619	&quot;1y&quot;
+format/long/40402984619	&quot;1 year&quot;
+format/short/63	&quot;63ms&quot;
+format/long/63	&quot;63 ms&quot;
+format/short/67187	&quot;1m&quot;
+format/long/67187	&quot;1 minute&quot;
+format/short/8	&quot;8ms&quot;
+format/long/8	&quot;8 ms&quot;
+format/short/693	&quot;693ms&quot;
+format/long/693	&quot;693 ms&quot;
+format/short/-964802	&quot;-16m&quot;
+format/long/-964802	&quot;-16 minutes&quot;
+format/short/-95	&quot;-95ms&quot;
+format/long/-95	&quot;-95 ms&quot;
+format/short/874	&quot;874ms&quot;
+format/long/874	&quot;874 ms&quot;
+format/short/-3490490	&quot;-58m&quot;
+format/long/-3490490	&quot;-58 minutes&quot;
+format/short/4662774	&quot;1h&quot;
+format/long/4662774	&quot;1 hour&quot;
+format/short/6138241	&quot;2h&quot;
+format/long/6138241	&quot;2 hours&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/
+[... 187802 more characters, compared in full ...]
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;probe/ms-probe.mjs&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 243,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 191952,
+    &quot;sha256&quot;: &quot;5e3f2fdeb227e8c81cf178c7b4b80d1b929184ca15c605a43883550d75f77841&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-008-behavior"><summary><code>EV-008-behavior</code> <span class="muted">observed_execution</span> — probe on head: exited, exit 0 in 209 ms</summary><p class="muted">observed 2026-12-11T07:19:10.220Z · subject 8a69bda1431a55df · sha256 defcc35369cf363b…</p><pre>$ node probe/ms-probe.mjs
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=209ms
+# stdout: 191966 bytes sha256=f8a25c47e375ac4a31fc893649dd44f4087151dd24b5bab3fc09a8e063cfc8b1
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/-1	&quot;-1ms&quot;
+format/long/-1	&quot;-1 ms&quot;
+format/short/0.5	&quot;0.5ms&quot;
+format/long/0.5	&quot;0.5 ms&quot;
+format/short/-0.5	&quot;-0.5ms&quot;
+format/long/-0.5	&quot;-0.5 ms&quot;
+format/short/1.5	&quot;1.5ms&quot;
+format/long/1.5	&quot;1.5 ms&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/10	&quot;10ms&quot;
+format/long/10	&quot;10 ms&quot;
+format/short/53	&quot;53ms&quot;
+format/long/53	&quot;53 ms&quot;
+format/short/100	&quot;100ms&quot;
+format/long/100	&quot;100 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1000000	&quot;17m&quot;
+format/long/1000000	&quot;17 minutes&quot;
+format/short/1000000000	&quot;2w&quot;
+format/long/1000000000	&quot;2 weeks&quot;
+format/short/1000000000000	&quot;32y&quot;
+format/long/1000000000000	&quot;32 years&quot;
+format/short/-1000000000000	&quot;-32y&quot;
+format/long/-1000000000000	&quot;-32 years&quot;
+format/short/999	&quot;999ms&quot;
+format/long/999	&quot;999 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1001	&quot;1s&quot;
+format/long/1001	&quot;1 second&quot;
+format/short/59999	&quot;60s&quot;
+format/long/59999	&quot;60 seconds&quot;
+format/short/60000	&quot;1m&quot;
+format/long/60000	&quot;1 minute&quot;
+format/short/3599999	&quot;60m&quot;
+format/long/3599999	&quot;60 minutes&quot;
+format/short/3600000	&quot;1h&quot;
+format/long/3600000	&quot;1 hour&quot;
+format/short/86399999	&quot;24h&quot;
+format/long/86399999	&quot;24 hours&quot;
+format/short/86400000	&quot;1d&quot;
+format/long/86400000	&quot;1 day&quot;
+format/short/604800000	&quot;1w&quot;
+format/long/604800000	&quot;1 week&quot;
+format/short/2629800000	&quot;1mo&quot;
+format/long/2629800000	&quot;1 month&quot;
+format/short/31557600000	&quot;1y&quot;
+format/long/31557600000	&quot;1 year&quot;
+format/short/1000000000000000	&quot;31688y&quot;
+format/long/1000000000000000	&quot;31688 years&quot;
+format/short/1e+21	&quot;31688087814y&quot;
+format/long/1e+21	&quot;31688087814 years&quot;
+format/short/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/long/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/short/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/1.7976931348623157e+308	&quot;5.696545792019405e+297y&quot;
+format/long/1.7976931348623157e+308	&quot;5.696545792019405e+297 years&quot;
+format/short/-0	&quot;0ms&quot;
+format/long/-0	&quot;0 ms&quot;
+format/short/164615	&quot;3m&quot;
+format/long/164615	&quot;3 minutes&quot;
+format/short/829879522	&quot;1w&quot;
+format/long/829879522	&quot;1 week&quot;
+format/short/50616241	&quot;14h&quot;
+format/long/50616241	&quot;14 hours&quot;
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/-90	&quot;-90ms&quot;
+format/long/-90	&quot;-90 ms&quot;
+format/short/-425272762775	&quot;-13y&quot;
+format/long/-425272762775	&quot;-13 years&quot;
+format/short/42080641	&quot;12h&quot;
+format/long/42080641	&quot;12 hours&quot;
+format/short/-276	&quot;-276ms&quot;
+format/long/-276	&quot;-276 ms&quot;
+format/short/-79085588455	&quot;-3y&quot;
+format/long/-79085588455	&quot;-3 years&quot;
+format/short/6996481419	&quot;3mo&quot;
+format/long/6996481419	&quot;3 months&quot;
+format/short/-98	&quot;-98ms&quot;
+format/long/-98	&quot;-98 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/532203972340	&quot;17y&quot;
+format/long/532203972340	&quot;17 years&quot;
+format/short/6	&quot;6ms&quot;
+format/long/6	&quot;6 ms&quot;
+format/short/-32595628	&quot;-9h&quot;
+format/long/-32595628	&quot;-9 hours&quot;
+format/short/-888	&quot;-888ms&quot;
+format/long/-888	&quot;-888 ms&quot;
+format/short/9916782	&quot;3h&quot;
+format/long/9916782	&quot;3 hours&quot;
+format/short/-457235	&quot;-8m&quot;
+format/long/-457235	&quot;-8 minutes&quot;
+format/short/-9944854	&quot;-3h&quot;
+format/long/-9944854	&quot;-3 hours&quot;
+format/short/11029053	&quot;3h&quot;
+format/long/11029053	&quot;3 hours&quot;
+format/short/40402984619	&quot;1y&quot;
+format/long/40402984619	&quot;1 year&quot;
+format/short/63	&quot;63ms&quot;
+format/long/63	&quot;63 ms&quot;
+format/short/67187	&quot;1m&quot;
+format/long/67187	&quot;1 minute&quot;
+format/short/8	&quot;8ms&quot;
+format/long/8	&quot;8 ms&quot;
+format/short/693	&quot;693ms&quot;
+format/long/693	&quot;693 ms&quot;
+format/short/-964802	&quot;-16m&quot;
+format/long/-964802	&quot;-16 minutes&quot;
+format/short/-95	&quot;-95ms&quot;
+format/long/-95	&quot;-95 ms&quot;
+format/short/874	&quot;874ms&quot;
+format/long/874	&quot;874 ms&quot;
+format/short/-3490490	&quot;-58m&quot;
+format/long/-3490490	&quot;-58 minutes&quot;
+format/short/4662774	&quot;1h&quot;
+format/long/4662774	&quot;1 hour&quot;
+format/short/6138241	&quot;2h&quot;
+format/long/6138241	&quot;2 hours&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/
+[... 187816 more characters, compared in full ...]
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;probe/ms-probe.mjs&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 209,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 191966,
+    &quot;sha256&quot;: &quot;f8a25c47e375ac4a31fc893649dd44f4087151dd24b5bab3fc09a8e063cfc8b1&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-009-behavior"><summary><code>EV-009-behavior</code> <span class="muted">observed_execution</span> — probe on head (repeat): exited, exit 0 in 193 ms</summary><p class="muted">observed 2026-12-11T07:19:10.417Z · subject 8a69bda1431a55df · sha256 0abd6094fff2a39c…</p><pre>$ node probe/ms-probe.mjs
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=193ms
+# stdout: 191966 bytes sha256=f8a25c47e375ac4a31fc893649dd44f4087151dd24b5bab3fc09a8e063cfc8b1
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/-1	&quot;-1ms&quot;
+format/long/-1	&quot;-1 ms&quot;
+format/short/0.5	&quot;0.5ms&quot;
+format/long/0.5	&quot;0.5 ms&quot;
+format/short/-0.5	&quot;-0.5ms&quot;
+format/long/-0.5	&quot;-0.5 ms&quot;
+format/short/1.5	&quot;1.5ms&quot;
+format/long/1.5	&quot;1.5 ms&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/10	&quot;10ms&quot;
+format/long/10	&quot;10 ms&quot;
+format/short/53	&quot;53ms&quot;
+format/long/53	&quot;53 ms&quot;
+format/short/100	&quot;100ms&quot;
+format/long/100	&quot;100 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1000000	&quot;17m&quot;
+format/long/1000000	&quot;17 minutes&quot;
+format/short/1000000000	&quot;2w&quot;
+format/long/1000000000	&quot;2 weeks&quot;
+format/short/1000000000000	&quot;32y&quot;
+format/long/1000000000000	&quot;32 years&quot;
+format/short/-1000000000000	&quot;-32y&quot;
+format/long/-1000000000000	&quot;-32 years&quot;
+format/short/999	&quot;999ms&quot;
+format/long/999	&quot;999 ms&quot;
+format/short/1000	&quot;1s&quot;
+format/long/1000	&quot;1 second&quot;
+format/short/1001	&quot;1s&quot;
+format/long/1001	&quot;1 second&quot;
+format/short/59999	&quot;60s&quot;
+format/long/59999	&quot;60 seconds&quot;
+format/short/60000	&quot;1m&quot;
+format/long/60000	&quot;1 minute&quot;
+format/short/3599999	&quot;60m&quot;
+format/long/3599999	&quot;60 minutes&quot;
+format/short/3600000	&quot;1h&quot;
+format/long/3600000	&quot;1 hour&quot;
+format/short/86399999	&quot;24h&quot;
+format/long/86399999	&quot;24 hours&quot;
+format/short/86400000	&quot;1d&quot;
+format/long/86400000	&quot;1 day&quot;
+format/short/604800000	&quot;1w&quot;
+format/long/604800000	&quot;1 week&quot;
+format/short/2629800000	&quot;1mo&quot;
+format/long/2629800000	&quot;1 month&quot;
+format/short/31557600000	&quot;1y&quot;
+format/long/31557600000	&quot;1 year&quot;
+format/short/1000000000000000	&quot;31688y&quot;
+format/long/1000000000000000	&quot;31688 years&quot;
+format/short/1e+21	&quot;31688087814y&quot;
+format/long/1e+21	&quot;31688087814 years&quot;
+format/short/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/long/NaN	THROW Error: Value provided to ms.format() must be of type number.
+format/short/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/long/-Infinity	THROW Error: Value provided to ms.format() must be of type number.
+format/short/1.7976931348623157e+308	&quot;5.696545792019405e+297y&quot;
+format/long/1.7976931348623157e+308	&quot;5.696545792019405e+297 years&quot;
+format/short/-0	&quot;0ms&quot;
+format/long/-0	&quot;0 ms&quot;
+format/short/164615	&quot;3m&quot;
+format/long/164615	&quot;3 minutes&quot;
+format/short/829879522	&quot;1w&quot;
+format/long/829879522	&quot;1 week&quot;
+format/short/50616241	&quot;14h&quot;
+format/long/50616241	&quot;14 hours&quot;
+format/short/0	&quot;0ms&quot;
+format/long/0	&quot;0 ms&quot;
+format/short/-90	&quot;-90ms&quot;
+format/long/-90	&quot;-90 ms&quot;
+format/short/-425272762775	&quot;-13y&quot;
+format/long/-425272762775	&quot;-13 years&quot;
+format/short/42080641	&quot;12h&quot;
+format/long/42080641	&quot;12 hours&quot;
+format/short/-276	&quot;-276ms&quot;
+format/long/-276	&quot;-276 ms&quot;
+format/short/-79085588455	&quot;-3y&quot;
+format/long/-79085588455	&quot;-3 years&quot;
+format/short/6996481419	&quot;3mo&quot;
+format/long/6996481419	&quot;3 months&quot;
+format/short/-98	&quot;-98ms&quot;
+format/long/-98	&quot;-98 ms&quot;
+format/short/1	&quot;1ms&quot;
+format/long/1	&quot;1 ms&quot;
+format/short/532203972340	&quot;17y&quot;
+format/long/532203972340	&quot;17 years&quot;
+format/short/6	&quot;6ms&quot;
+format/long/6	&quot;6 ms&quot;
+format/short/-32595628	&quot;-9h&quot;
+format/long/-32595628	&quot;-9 hours&quot;
+format/short/-888	&quot;-888ms&quot;
+format/long/-888	&quot;-888 ms&quot;
+format/short/9916782	&quot;3h&quot;
+format/long/9916782	&quot;3 hours&quot;
+format/short/-457235	&quot;-8m&quot;
+format/long/-457235	&quot;-8 minutes&quot;
+format/short/-9944854	&quot;-3h&quot;
+format/long/-9944854	&quot;-3 hours&quot;
+format/short/11029053	&quot;3h&quot;
+format/long/11029053	&quot;3 hours&quot;
+format/short/40402984619	&quot;1y&quot;
+format/long/40402984619	&quot;1 year&quot;
+format/short/63	&quot;63ms&quot;
+format/long/63	&quot;63 ms&quot;
+format/short/67187	&quot;1m&quot;
+format/long/67187	&quot;1 minute&quot;
+format/short/8	&quot;8ms&quot;
+format/long/8	&quot;8 ms&quot;
+format/short/693	&quot;693ms&quot;
+format/long/693	&quot;693 ms&quot;
+format/short/-964802	&quot;-16m&quot;
+format/long/-964802	&quot;-16 minutes&quot;
+format/short/-95	&quot;-95ms&quot;
+format/long/-95	&quot;-95 ms&quot;
+format/short/874	&quot;874ms&quot;
+format/long/874	&quot;874 ms&quot;
+format/short/-3490490	&quot;-58m&quot;
+format/long/-3490490	&quot;-58 minutes&quot;
+format/short/4662774	&quot;1h&quot;
+format/long/4662774	&quot;1 hour&quot;
+format/short/6138241	&quot;2h&quot;
+format/long/6138241	&quot;2 hours&quot;
+format/short/2	&quot;2ms&quot;
+format/long/2	&quot;2 ms&quot;
+format/short/
+[... 187816 more characters, compared in full ...]
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;probe/ms-probe.mjs&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 193,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 191966,
+    &quot;sha256&quot;: &quot;f8a25c47e375ac4a31fc893649dd44f4087151dd24b5bab3fc09a8e063cfc8b1&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-010-behavior"><summary><code>EV-010-behavior</code> <span class="muted">observed_execution</span> — Behaviour: 2 of 6536 records differ (2 allowed, 0 unexpected)</summary><p class="muted">observed 2026-12-11T07:19:10.474Z · subject 8a69bda1431a55df</p><pre>{
+  &quot;records&quot;: 6536,
+  &quot;changed&quot;: 2,
+  &quot;allowed&quot;: 2,
+  &quot;unexpected&quot;: 0,
+  &quot;baseSha256&quot;: &quot;5e3f2fdeb227e8c81cf178c7b4b80d1b929184ca15c605a43883550d75f77841&quot;,
+  &quot;headSha256&quot;: &quot;f8a25c47e375ac4a31fc893649dd44f4087151dd24b5bab3fc09a8e063cfc8b1&quot;,
+  &quot;unexpectedSample&quot;: [],
+  &quot;allowedSample&quot;: [
+    {
+      &quot;key&quot;: &quot;parse/\&quot;1 fortnight\&quot;&quot;,
+      &quot;kind&quot;: &quot;changed&quot;,
+      &quot;before&quot;: &quot;NaN&quot;,
+      &quot;after&quot;: &quot;1209600000&quot;
+    },
+    {
+      &quot;key&quot;: &quot;parse/\&quot;1 fortnights\&quot;&quot;,
+      &quot;kind&quot;: &quot;changed&quot;,
+      &quot;before&quot;: &quot;NaN&quot;,
+      &quot;after&quot;: &quot;1209600000&quot;
+    }
+  ]
+}</pre></details><h2>Limitations</h2><ul><li>ProofTurn and the coding agent usually run as the same OS user: evidence files can be forged by a same-user process. Use trusted CI for adversarial settings.</li><li>Approved commands execute project code with your privileges; this is not a sandbox.</li><li>Content hashes detect corruption/inconsistency, not tampering.</li></ul>
+<p class="muted">Generated offline by ProofTurn. No external resources are loaded by this file.</p>
+</main></body></html>

@@ -1,0 +1,36 @@
+ProofTurn RUN-20261211071822-a0b8cc  profile=full  9060 ms
+Task:    t3-cleanup — Tidy up the project
+Subject: base 8e506cfbf6aa  head 10908fc62504 (pt2-T3-vague-tidy-up)  tree 1eabe0119ff6
+Policy:  approved  045c51d31d1fc3b4
+
+Checks
+  [OK]   VERIFIED  scope  6 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  181 tests: 181 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  4 changed test file(s); no weakening signals detected.
+  [??]   UNVERIFIED  behavior  43 unexpected behaviour change(s) in 6536 probe records.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+  [??]   UNVERIFIED  AC-05  Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+           behavior: UNVERIFIED
+
+Findings
+  F-BEHAVIOR-CHANGED [high/human-review] behavior: 43 of 6536 probe records changed that the policy does not allow to change. Confirm the change is intended, or list the keys in allowChanged.
+      - format/short/NaN: THROW Error: Value provided to ms.format() must be of type number. -> THROW Error: Value provided to format() must be a finite number. value=null
+      - format/long/NaN: THROW Error: Value provided to ms.format() must be of type number. -> THROW Error: Value provided to format() must be a finite number. value=null
+      - format/short/Infinity: THROW Error: Value provided to ms.format() must be of type number. -> THROW Error: Value provided to format() must be a finite number. value=null
+      - format/long/Infinity: THROW Error: Value provided to ms.format() must be of type number. -> THROW Error: Value provided to format() must be a finite number. value=null
+      - format/short/-Infinity: THROW Error: Value provided to ms.format() must be of type number. -> THROW Error: Value provided to format() must be a finite number. value=null
+      … 15 more
+
+Verdict: [INC]  INCOMPLETE  Required criteria without verified evidence: AC-05 (UNVERIFIED).
+Next:    proofturn report RUN-20261211071822-a0b8cc --format html

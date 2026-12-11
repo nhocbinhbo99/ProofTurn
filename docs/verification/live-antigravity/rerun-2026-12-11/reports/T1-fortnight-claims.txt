@@ -1,0 +1,4 @@
+Compared 1 claim(s) with RUN-20261211071753-594a70 (claims are untrusted input; only observed evidence counts):
+  CONSISTENT   test-count claimed: 170 passed | observed: 170 passed, 0 failed of 170
+Compared 1 claim(s) with RUN-20261211071753-594a70 (claims are untrusted input; only observed evidence counts):
+  CONTRADICTED test-count claimed: 999 passed | observed: 170 passed, 0 failed of 170

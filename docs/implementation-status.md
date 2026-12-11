@@ -1,6 +1,6 @@
 # Implementation / release readiness report
 
-Date: 2026-12-10. Everything below was executed on one Windows 11 machine unless a row says otherwise.
+Date: 2026-12-10, updated 2026-12-11. Everything below was executed on one Windows 11 machine unless a row says otherwise.
 Labels: **VERIFIED** = executed here with the evidence named; **NOT TESTED** = code exists, not executed in that
 setting; **BLOCKED** = needs the owner or an external system.
 
@@ -25,12 +25,14 @@ setting; **BLOCKED** = needs the owner or an external system.
 | Human approval, revocation, changed-policy denial | VERIFIED | `tests/integration/verify.test.ts` (T13, policy edit), `ci-approval.test.ts` | Same-user process can edit the state dir |
 | Git scope (staged, unstaged, untracked, renames, deletes, junction/symlink escape) | VERIFIED | `verify.test.ts` T10–T12, T15, symlink test | Linux/macOS NOT TESTED |
 | Safe command runner (no shell, PATH hardening, timeout tree-kill, redaction) | VERIFIED | `verify.test.ts` T14, T17, T18; `negative.test.ts` T17 grandchild | Ctrl+C path manual only |
-| JUnit evidence (fresh dir, min tests, skips, XXE) | VERIFIED | `verify.test.ts` T03–T05, T09; unit JUnit tests | JUnit only (no pytest/Go adapters yet) |
+| JUnit evidence (fresh dir, min tests, skips, XXE) | VERIFIED | `verify.test.ts` T03–T05, T09; unit JUnit tests | — |
+| Jest/Vitest JSON evidence (same rules as JUnit) | VERIFIED | `tests/unit/jest-behavior.test.ts`, `tests/integration/jest-behavior.test.ts`; live re-run on `vercel/ms` (jest 30) | Vitest JSON shape tested with a fake runner only; no pytest/Go adapters |
+| Behaviour diff (probe on base vs. change) | VERIFIED | `tests/integration/jest-behavior.test.ts` (8 cases incl. probe tamper, nondeterminism, linked `node_modules`); live re-run on `vercel/ms` | Only probed inputs are compared; `allowChanged` is per policy, not per task |
 | Test-integrity heuristics | VERIFIED | `negative.test.ts`, benchmark V03–V06 | Misses edited expectations (benchmark U02) |
 | Regression proof (fail-before / pass-after) | VERIFIED | `negative.test.ts` T06–T08 | Snapshot has no `node_modules`; env-failure detection is heuristic |
 | Artifact manifest, ZIP guards, i18n parity, receipts | VERIFIED | `negative.test.ts` T24–T26, T38; unit ZIP tests | trustbut receipts stay UNVERIFIED by design |
 | Reports: terminal, JSON, Markdown, HTML | VERIFIED | `verify.test.ts` report test; `negative.test.ts` T28; `docs/assets/report-*.png` | — |
-| Claims import (claim vs evidence) | VERIFIED | `unit/feedback.test.ts`; demo; benchmark (5 contradictions) | Three claim kinds only |
+| Claims import (claim vs evidence) | VERIFIED | `unit/feedback.test.ts`, `unit/jest-behavior.test.ts`; demo; benchmark (5 contradictions); live `vercel/ms` re-run | Three claim kinds only |
 | Claude Code / Codex hook adapters + installer | VERIFIED (contract) | `tests/contract/providers.test.ts`, `tests/integration/hook.test.ts` | Live session NOT TESTED |
 | Antigravity adapter | Experimental | contract tests against an assumed schema | Docs unreachable; NOT TESTED live |
 | Bounded feedback loop (budget, dedupe, no-progress, interrupt, fail-open) | VERIFIED (simulated provider) | `hook.test.ts` T19, T20, T36; `negative.test.ts` T37 | Live NOT TESTED |
@@ -45,7 +47,8 @@ setting; **BLOCKED** = needs the owner or an external system.
 
 | Command | Environment | Exit | Tests / results | Evidence |
 |---|---|---|---|---|
-| `npm run check` (typecheck, build, schema check, tests) | Windows 11, Node 24.22.1, Git 2.48.1 | 0 | 12 files, 127 tests passed | This run and a fresh clone (below) |
+| `npm run check` (typecheck, build, schema check, tests) | Windows 11, Node 24.22.1, Git 2.48.1 | 0 | 14 files, 147 tests passed (2026-12-11; 127 before ADR 0008) | Local run |
+| Live re-run on `vercel/ms` with Jest JSON + behaviour probe | Same | — | Control VERIFIED; T1/T2/T3 agent diffs flagged 2/32/43 changed outputs; T1 with `allowChanged` VERIFIED | [live-antigravity/README.md](verification/live-antigravity/README.md#re-run-after-adr-0008-2026-12-11) |
 | Fresh clone: `git clone` → `npm ci --offline` → `npm run check` | Same machine, `%TEMP%\al-clean-clone` | 0 | 127 passed, 1.3 min total | Before rename; rerun after rename, see below |
 | Fresh clone: `npm run demo` | Same | 0 | honest-agent VERIFIED; overclaiming-agent FAILED, claim CONTRADICTED | Demo stdout, `summary.json` |
 | Fresh clone: `node scripts/smoke-pack.mjs` | Same | 0 | Offline tarball install, verify VERIFIED, doctor exit 0 | Tarball SHA-256 printed per run |
@@ -79,6 +82,7 @@ setting; **BLOCKED** = needs the owner or an external system.
 | 0005 | Dashboard read-only, vanilla JS, no build step | Small attack surface | Fewer UI features |
 | 0006 | Hand-rolled MCP stdio server, no SDK dependency | Small dependency tree, full control of stdout | Must track protocol changes manually |
 | 0007 | CI approval via portable policy hash pinned in the workflow | Local fingerprint is machine-specific | Pin must be updated with policy/engine changes |
+| 0008 | Jest JSON reports; `behavior-diff` check | Live run: Jest claims unverifiable, behaviour change unflagged | Probe is a human-written contract; probe runs are part of approval |
 | — | trustbut not bundled; receipts recorded as UNVERIFIED | Schema not pinned/reviewed | No credit taken for upstream detection |
 | — | Plan's Antigravity-first priority swapped for Claude/Codex first | Antigravity docs unreachable | Antigravity stays experimental |
 

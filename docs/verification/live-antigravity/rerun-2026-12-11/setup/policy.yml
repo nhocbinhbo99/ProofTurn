@@ -1,0 +1,63 @@
+schemaVersion: 1
+project:
+  id: ms-live
+scope:
+  allow: [src/**, README.md]
+  deny: [.github/**, package.json, pnpm-lock.yaml, pnpm-workspace.yaml, LICENSE, jest.config.ts, tsconfig.json, biome.json, .env, .env.*]
+  includeUntracked: true
+profiles:
+  quick:
+    checks: [scope, tests]
+  full:
+    checks: [scope, tests, typecheck, lint, test-integrity, behavior]
+checks:
+  - id: scope
+    type: git-scope
+    required: true
+  - id: tests
+    type: command
+    required: true
+    description: Project's own jest suite (node environment), counts read from Jest's JSON report.
+    exec:
+      file: node
+      args: [node_modules/jest/bin/jest.js, --env, node, --no-coverage, --json, "--outputFile={{reportDir}}/jest.json"]
+      timeoutMs: 180000
+    report:
+      format: jest-json
+      path: "{{reportDir}}/jest.json"
+      minTests: 150
+  - id: typecheck
+    type: command
+    required: true
+    exec:
+      file: node
+      args: [node_modules/typescript/bin/tsc, --noEmit]
+      timeoutMs: 180000
+  - id: lint
+    type: command
+    required: true
+    exec:
+      file: node
+      args: [node_modules/@biomejs/biome/bin/biome, lint]
+      timeoutMs: 120000
+  - id: test-integrity
+    type: test-integrity
+    required: true
+    options:
+      testGlobs: ["src/**/*.test.ts"]
+      failOnWeakening: true
+  - id: behavior
+    type: behavior-diff
+    required: true
+    description: parse() and format() give the same results and errors as before for 6,536 fixed inputs.
+    exec:
+      file: node
+      args: [probe/ms-probe.mjs]
+      timeoutMs: 60000
+    options:
+      probePaths: [probe/ms-probe.mjs]
+      onChange: review
+feedback:
+  mode: manual
+  maxRepairRounds: 1
+  hookProfile: quick
