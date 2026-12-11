@@ -1,6 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { CheckAdapter } from './context.js';
+import type { CheckAdapter, CheckContext, CheckOutput } from './context.js';
 import type { CheckConfig } from '../policy/schema.js';
 import { git } from '../git/git.js';
 import { hashZipEntries, unsafeEntryReason } from './zip.js';
@@ -26,6 +26,27 @@ export function classifyRegression(base: { exitCode: number | null; envFailure: 
   return { status: 'FAILED', code: 'F-REGRESSION-INTRODUCED', message: 'Test passes on base but fails now: a regression was introduced.' };
 }
 
+/** Extract a clean copy of the base commit (git archive) into `snap`. Returns an error output on failure. */
+export function extractBaseSnapshot(ctx: CheckContext, baseSha: string, tmp: string, snap: string, maxBytes: number): CheckOutput | null {
+  mkdirSync(snap, { recursive: true });
+  const zipPath = join(tmp, 'base.zip');
+  const r = git(ctx.repoRoot, ['archive', '--format=zip', `--output=${zipPath}`, baseSha], { allowFail: true });
+  if (r.status !== 0 || !existsSync(zipPath)) {
+    return { status: 'ERROR', summary: 'Could not create base snapshot with git archive.', findings: [{ code: 'F-REGRESSION-SNAPSHOT', severity: 'medium', category: 'environment', message: r.stderr.slice(0, 300) }] };
+  }
+  try {
+    hashZipEntries(zipPath, { maxEntries: 200_000, maxTotalBytes: maxBytes }, (name, data) => {
+      if (unsafeEntryReason(name)) throw new Error(`unsafe entry ${name}`);
+      const dest = join(snap, name);
+      mkdirSync(dirname(dest), { recursive: true });
+      writeFileSync(dest, data);
+    });
+  } catch (e) {
+    return { status: 'ERROR', summary: `Base snapshot extraction failed: ${(e as Error).message}`, findings: [{ code: 'F-REGRESSION-SNAPSHOT', severity: 'medium', category: 'environment', message: (e as Error).message }] };
+  }
+  return null;
+}
+
 export const regressionAdapter: CheckAdapter<RegressionCheck> = {
   type: 'regression-proof',
   assertion:
@@ -43,23 +64,9 @@ export const regressionAdapter: CheckAdapter<RegressionCheck> = {
     }
     const tmp = join(ctx.runDir, 'tmp', check.id);
     const snap = join(tmp, 'base');
-    mkdirSync(snap, { recursive: true });
     try {
-      const zipPath = join(tmp, 'base.zip');
-      const r = git(ctx.repoRoot, ['archive', '--format=zip', `--output=${zipPath}`, ctx.baseSha], { allowFail: true });
-      if (r.status !== 0 || !existsSync(zipPath)) {
-        return { status: 'ERROR', summary: 'Could not create base snapshot with git archive.', findings: [{ code: 'F-REGRESSION-SNAPSHOT', severity: 'medium', category: 'environment', message: r.stderr.slice(0, 300) }] };
-      }
-      try {
-        hashZipEntries(zipPath, { maxEntries: 200_000, maxTotalBytes: check.options.maxSnapshotBytes }, (name, data) => {
-          if (unsafeEntryReason(name)) throw new Error(`unsafe entry ${name}`);
-          const dest = join(snap, name);
-          mkdirSync(dirname(dest), { recursive: true });
-          writeFileSync(dest, data);
-        });
-      } catch (e) {
-        return { status: 'ERROR', summary: `Base snapshot extraction failed: ${(e as Error).message}`, findings: [{ code: 'F-REGRESSION-SNAPSHOT', severity: 'medium', category: 'environment', message: (e as Error).message }] };
-      }
+      const snapErr = extractBaseSnapshot(ctx, ctx.baseSha, tmp, snap, check.options.maxSnapshotBytes);
+      if (snapErr) return snapErr;
       for (const p of check.options.testPaths) {
         const dest = join(snap, p);
         mkdirSync(dirname(dest), { recursive: true });

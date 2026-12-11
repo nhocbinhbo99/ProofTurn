@@ -744,6 +744,160 @@
               },
               "type": {
                 "type": "string",
+                "const": "behavior-diff"
+              },
+              "exec": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512
+                  },
+                  "args": {
+                    "default": [],
+                    "maxItems": 256,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "cwd": {
+                    "default": ".",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1024
+                  },
+                  "timeoutMs": {
+                    "default": 120000,
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 3600000
+                  },
+                  "risk": {
+                    "default": "executes-project-code",
+                    "type": "string",
+                    "enum": [
+                      "read-only",
+                      "executes-project-code",
+                      "network",
+                      "writes-files"
+                    ]
+                  },
+                  "env": {
+                    "default": {},
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "maxLength": 4096
+                    }
+                  },
+                  "allowRepoLocal": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "expectExitCode": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "additionalProperties": false
+              },
+              "options": {
+                "type": "object",
+                "properties": {
+                  "probePaths": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "allowChanged": {
+                    "default": [],
+                    "maxItems": 500,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 512
+                    }
+                  },
+                  "onChange": {
+                    "default": "fail",
+                    "type": "string",
+                    "enum": [
+                      "fail",
+                      "review"
+                    ]
+                  },
+                  "linkPaths": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  },
+                  "maxOutputBytes": {
+                    "default": 8388608,
+                    "type": "integer",
+                    "minimum": 1024,
+                    "maximum": 67108864
+                  },
+                  "maxSnapshotBytes": {
+                    "default": 209715200,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483648
+                  }
+                },
+                "required": [
+                  "probePaths"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "exec",
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+              },
+              "required": {
+                "default": true,
+                "type": "boolean"
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "type": {
+                "type": "string",
                 "const": "receipt"
               },
               "options": {
