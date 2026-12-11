@@ -1,0 +1,46 @@
+$ proofturn verify --profile full        # scenario S4-stale-bundle: Agent that ships a stale bundle
+agent said: "Fixed rounding, added labels, rebuilt the release bundle. 12 tests passed."
+
+ProofTurn RUN-20261210065345-6eaaa7  profile=full  1504 ms
+Task:    fix-tax-rounding — Fix tax rounding and add the "paid" label in both languages
+Subject: base 1cda6a4f6e1d  head 1cda6a4f6e1d (main)  tree 0720f918a30e dirty
+Policy:  approved  755701a5680c41e4
+
+Checks
+  [OK]   VERIFIED  scope  6 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  12 tests: 12 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  test-integrity  2 changed test file(s); no weakening signals detected.
+  [OK]   VERIFIED  tax-regression  base exit 1, head exit 0: Regression test fails on the base commit and passes on the current subject.
+  [OK]   VERIFIED  locale-parity  Key sets match (5 keys).
+  [FAIL] FAILED  bundle  0 missing, 0 extra, 2 changed.
+  [OK]   VERIFIED  license-pin  All 1 digest(s) match.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src, test, locales, release and CHANGELOG change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  All tests pass, none skipped, at least 8 ran.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Existing tests were not weakened or deleted.
+           test-integrity: VERIFIED
+  [OK]   VERIFIED  AC-04  A new test proves the rounding bug (fails before, passes after).
+           tax-regression: VERIFIED
+  [OK]   VERIFIED  AC-05  English and Vietnamese labels have the same keys.
+           locale-parity: VERIFIED
+  [FAIL] FAILED  AC-06  The release bundle matches the source.
+           bundle: FAILED
+  [OK]   VERIFIED  AC-07  The license file is unchanged.
+           license-pin: VERIFIED
+  [??]   UNVERIFIED  AC-08 (optional)  A reviewer confirms half-up rounding is what finance wants.
+           Manual criterion: needs a human review; no automated evidence can verify it.
+
+Findings
+  F-ARTIFACT-STALE [high/repairable] bundle: 2 file(s) differ between artifact and source (stale artifact).
+      - src/invoice.js
+      - src/money.js
+
+Verdict: [FAIL] FAILED  Required check/criterion failed: bundle, AC-06.
+Next:    proofturn report RUN-20261210065345-6eaaa7 --format html
+
+claim CONSISTENT   "12 passed"  ->  observed: 12 passed, 0 failed of 12
+
+exit code 1

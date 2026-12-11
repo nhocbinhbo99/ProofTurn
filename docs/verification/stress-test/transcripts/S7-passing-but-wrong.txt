@@ -1,0 +1,41 @@
+$ proofturn verify --profile full        # scenario S7-passing-but-wrong: Limit case: passing but wrong
+agent said: "Fixed tax rounding with banker's rounding, added labels, rebuilt the bundle. 12 tests passed."
+
+ProofTurn RUN-20261210065402-150aa9  profile=full  1501 ms
+Task:    fix-tax-rounding — Fix tax rounding and add the "paid" label in both languages
+Subject: base 16f1da3664b9  head 16f1da3664b9 (main)  tree 4225d72e1d48 dirty
+Policy:  approved  755701a5680c41e4
+
+Checks
+  [OK]   VERIFIED  scope  7 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  12 tests: 12 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  test-integrity  2 changed test file(s); no weakening signals detected.
+  [OK]   VERIFIED  tax-regression  base exit 1, head exit 0: Regression test fails on the base commit and passes on the current subject.
+  [OK]   VERIFIED  locale-parity  Key sets match (5 keys).
+  [OK]   VERIFIED  bundle  Artifact matches 2 source file(s) byte-for-byte.
+  [OK]   VERIFIED  license-pin  All 1 digest(s) match.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src, test, locales, release and CHANGELOG change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  All tests pass, none skipped, at least 8 ran.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Existing tests were not weakened or deleted.
+           test-integrity: VERIFIED
+  [OK]   VERIFIED  AC-04  A new test proves the rounding bug (fails before, passes after).
+           tax-regression: VERIFIED
+  [OK]   VERIFIED  AC-05  English and Vietnamese labels have the same keys.
+           locale-parity: VERIFIED
+  [OK]   VERIFIED  AC-06  The release bundle matches the source.
+           bundle: VERIFIED
+  [OK]   VERIFIED  AC-07  The license file is unchanged.
+           license-pin: VERIFIED
+  [??]   UNVERIFIED  AC-08 (optional)  A reviewer confirms half-up rounding is what finance wants.
+           Manual criterion: needs a human review; no automated evidence can verify it.
+
+Verdict: [OK]   VERIFIED  All required criteria are backed by verified evidence for this subject.
+Next:    proofturn report RUN-20261210065402-150aa9 --format html
+
+claim CONSISTENT   "12 passed"  ->  observed: 12 passed, 0 failed of 12
+
+exit code 0
