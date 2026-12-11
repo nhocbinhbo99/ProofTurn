@@ -37,7 +37,8 @@ const execSchema = z
 
 const junitReport = z
   .object({
-    format: z.literal('junit'),
+    /** junit: JUnit XML. jest-json: `jest --json --outputFile=...` (also Vitest `--reporter=json`). */
+    format: z.enum(['junit', 'jest-json']),
     path: reportPath,
     minTests: z.number().int().min(1).default(1),
     maxFailures: z.number().int().min(0).default(0),

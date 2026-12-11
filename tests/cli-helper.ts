@@ -52,10 +52,10 @@ export interface RunnerSpec {
 }
 
 /** Standard fixture: policy + fake runner committed, policy approved, task started. */
-export async function setupFixture(repo: TempRepo, opts: { policy?: Record<string, unknown>; task?: Record<string, unknown>; spec?: RunnerSpec } = {}): Promise<void> {
+export async function setupFixture(repo: TempRepo, opts: { policy?: Record<string, unknown>; task?: Record<string, unknown>; spec?: RunnerSpec; runner?: string } = {}): Promise<void> {
   repo.write('.proofturn/policy.yml', yaml(opts.policy ?? basePolicy()));
   repo.write('task.yml', yaml(opts.task ?? baseTask()));
-  repo.write('runner.mjs', FAKE_RUNNER);
+  repo.write('runner.mjs', opts.runner ?? FAKE_RUNNER);
   repo.write('runner-spec.json', JSON.stringify(opts.spec ?? { cases: [{ name: 'a' }, { name: 'b' }] }));
   repo.write('src/app.js', 'export const x = 1;\n');
   repo.write('.gitignore', 'node_modules/\nrunner-spec.json\n');

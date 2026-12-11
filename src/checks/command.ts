@@ -6,6 +6,7 @@ import type { Finding } from '../core/types.js';
 import { runApproved, type RunOutcome } from '../runner/run.js';
 import { sha256 } from '../core/hash.js';
 import { parseJUnit, JUnitError, type JUnitSummary } from './junit.js';
+import { parseJestJson, JestJsonError } from './jestJson.js';
 
 export function substitute(value: string, ctx: { reportDir: string; repoRoot: string }): string {
   return value.replaceAll('{{reportDir}}', ctx.reportDir.replace(/\\/g, '/')).replaceAll('{{repoRoot}}', ctx.repoRoot.replace(/\\/g, '/'));
@@ -95,7 +96,7 @@ function within(base: string, p: string): boolean {
 export const commandAdapter: CheckAdapter<CommandCheck> = {
   type: 'command',
   assertion:
-    'The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a JUnit report is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.',
+    'The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a test report (JUnit XML or Jest/Vitest JSON) is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.',
   limitations: [
     'A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.',
     'Project code runs with the user’s privileges; this is not a sandbox.',
@@ -136,7 +137,7 @@ function assessJUnit(check: CommandCheck, ctx: CheckContext, pre: ReportPrestate
     }
     return {
       status: 'ERROR',
-      summary: 'Command exited successfully but the expected JUnit report is missing; exit code alone is not accepted as proof.',
+      summary: 'Command exited successfully but the expected test report is missing; exit code alone is not accepted as proof.',
       evidenceIds: ids,
       findings: [{ code: 'F-JUNIT-MISSING', severity: 'high', category: 'human-review', message: `Expected report ${rep.path} was not written.` }],
     };
@@ -160,18 +161,20 @@ function assessJUnit(check: CommandCheck, ctx: CheckContext, pre: ReportPrestate
     };
   }
   let s: JUnitSummary;
+  const label = rep.format === 'jest-json' ? 'Jest JSON' : 'JUnit';
   try {
-    s = parseJUnit(buf.toString('utf8'));
+    s = rep.format === 'jest-json' ? parseJestJson(buf.toString('utf8')) : parseJUnit(buf.toString('utf8'));
   } catch (e) {
-    const msg = e instanceof JUnitError ? e.message : `Unexpected parser error: ${(e as Error).message}`;
+    const msg = e instanceof JUnitError || e instanceof JestJsonError ? e.message : `Unexpected parser error: ${(e as Error).message}`;
     return { status: 'ERROR', summary: msg, evidenceIds: ids, findings: [{ code: 'F-JUNIT-MALFORMED', severity: 'medium', category: 'environment', message: msg }] };
   }
   const failing = s.cases.filter((c) => c.status === 'failed' || c.status === 'error');
   const skippedCases = s.cases.filter((c) => c.status === 'skipped');
   ids.push(
-    ctx.evidence.add(check.id, 'observed_execution', `JUnit: ${s.tests} tests, ${s.passed} passed, ${s.failures} failed, ${s.errors} errors, ${s.skipped} skipped`, {
+    ctx.evidence.add(check.id, 'observed_execution', `${label}: ${s.tests} tests, ${s.passed} passed, ${s.failures} failed, ${s.errors} errors, ${s.skipped} skipped`, {
       sha256: digest,
       data: {
+        reportFormat: rep.format,
         reportSha256: digest,
         counts: { tests: s.tests, passed: s.passed, failures: s.failures, errors: s.errors, skipped: s.skipped },
         declared: s.declared,

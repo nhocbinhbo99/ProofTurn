@@ -258,7 +258,10 @@
                 "properties": {
                   "format": {
                     "type": "string",
-                    "const": "junit"
+                    "enum": [
+                      "junit",
+                      "jest-json"
+                    ]
                   },
                   "path": {
                     "type": "string",
