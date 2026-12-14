@@ -123,6 +123,6 @@ node dist/cli/main.js integrate claude --dry-run
 ## Release checklist
 
 - Prepared: source, README, docs, CHANGELOG, THIRD_PARTY_NOTICES, SECURITY, CONTRIBUTING, GitHub Action, CI workflow,
-  JSON Schemas, demo, benchmark with raw data, packaging smoke script, portfolio material in `docs/portfolio/`.
+  JSON Schemas, demo, benchmark with raw data, packaging smoke script. Personal CV material lives only on the owner's machine.
 - Source pushed to GitHub on 2026-12-10 (`main` and `dev`). `implement_plan.md` stays local only and was removed from history.
 - Still needs owner approval: any npm publish or GitHub release.

@@ -23,7 +23,7 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 - README, CLI reference, known limitations, security policy.
 - Threat model with T01–T38 test traceability; adversarial integration suite.
 - Benchmark (25 synthetic scenarios, three baselines) with raw results; offline packaging smoke test.
-- Implementation status report, live provider smoke checklist, portfolio material.
+- Implementation status report, live provider smoke checklist.
 
 ### Fixed
 - Artifact findings now name repo-relative source paths and `<artifact>!/<entry>` paths.
