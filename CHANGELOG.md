@@ -4,6 +4,9 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 
 ## [Unreleased] — 0.4.0-beta.0
 
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
+
 ### Added
 - `command.report.format: jest-json`: test counts from `jest --json --outputFile` (and Vitest `--reporter=json`),
   with the same freshness, minimum, skip and failure rules as JUnit. Claims like "170/170 tests" and a pasted
@@ -27,6 +30,9 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 
 ## 0.2 — provider integrations
 
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
+
 ### Added
 - Hook adapters for Claude Code and Codex (`Stop` event), experimental Antigravity adapter.
 - `proofturn integrate` with preview, backup, marked entries and clean removal.
@@ -34,6 +40,9 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 - `proofturn claims import`: compare an agent's completion text with observed evidence.
 
 ## 0.1 — local verification engine
+
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
 
 ### Added
 - Policy schema with strict YAML loading, human approval fingerprint stored outside the repo.

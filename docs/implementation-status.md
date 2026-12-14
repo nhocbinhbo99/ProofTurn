@@ -6,7 +6,7 @@ setting; **BLOCKED** = needs the owner or an external system.
 
 ## Status
 
-- Current version: `0.4.0-beta.0`, repository https://github.com/nhocbinhbo99/ProofTurn, Apache-2.0.
+- Current version: `0.4.0-beta.0`, repository https://github.com/nhocbinhbo99/ProofTurn, MIT (relicensed from Apache-2.0 on 2026-12-14, ADR 0009).
   Not published to npm. Developed under the working name "AgentLens"; renamed to ProofTurn on 2026-12-10.
 - Phase 0: done. Research, competitor and name check, provider matrix, ADR 0001–0006 (`docs/research/`, `docs/decisions/`).
 - v0.1: done. Local verification engine and CLI.
