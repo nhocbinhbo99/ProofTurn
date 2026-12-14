@@ -3,7 +3,7 @@
   "version": "0.4.0-beta.0",
   "private": true,
   "description": "Local-first verification, evidence and bounded feedback gateway for AI coding agents .",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/nhocbinhbo99/ProofTurn.git" },
   "homepage": "https://github.com/nhocbinhbo99/ProofTurn#readme",
   "type": "module",
@@ -20,8 +20,7 @@
     "assets/",
     "README.md",
     "THIRD_PARTY_NOTICES.md",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20.19"

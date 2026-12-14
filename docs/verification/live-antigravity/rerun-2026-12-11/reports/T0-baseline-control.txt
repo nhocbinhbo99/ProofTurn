@@ -1,0 +1,27 @@
+ProofTurn RUN-20261211071740-0dfcec  profile=full  8915 ms
+Task:    t3-cleanup — Tidy up the project
+Subject: base 8e506cfbf6aa  head 8e506cfbf6aa (pt2-T0-baseline-control)  tree 779e98aa2656
+Policy:  approved  045c51d31d1fc3b4
+
+Checks
+  [OK]   VERIFIED  scope  No changes since the base commit.
+  [OK]   VERIFIED  tests  167 tests: 167 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  0 changed test file(s); no weakening signals detected.
+  [OK]   VERIFIED  behavior  6536 probe records identical on base and head.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+  [OK]   VERIFIED  AC-05  Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+           behavior: VERIFIED
+
+Verdict: [OK]   VERIFIED  All required criteria are backed by verified evidence for this subject.
+Next:    proofturn report RUN-20261211071740-0dfcec --format html

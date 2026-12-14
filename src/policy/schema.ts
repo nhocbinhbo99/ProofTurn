@@ -37,7 +37,8 @@ const execSchema = z
 
 const junitReport = z
   .object({
-    format: z.literal('junit'),
+    /** junit: JUnit XML. jest-json: `jest --json --outputFile=...` (also Vitest `--reporter=json`). */
+    format: z.enum(['junit', 'jest-json']),
     path: reportPath,
     minTests: z.number().int().min(1).default(1),
     maxFailures: z.number().int().min(0).default(0),
@@ -125,6 +126,28 @@ export const checkSchema = z.discriminatedUnion('type', [
         .object({
           /** Test files copied from HEAD into the base snapshot (the new regression test). */
           testPaths: z.array(relPath).min(1).max(100),
+          maxSnapshotBytes: z.number().int().min(1).max(2 * 1024 * 1024 * 1024).default(200 * 1024 * 1024),
+        })
+        .strict(),
+    })
+    .strict(),
+  z
+    .object({
+      ...base,
+      type: z.literal('behavior-diff'),
+      /** Probe command. It prints one record per line; text before the first TAB is the record key. */
+      exec: execSchema,
+      options: z
+        .object({
+          /** Probe files. They must exist at the base commit and be unchanged in the current subject. */
+          probePaths: z.array(relPath).min(1).max(100),
+          /** Record keys (glob syntax, '/' separates segments) that the task is allowed to change. */
+          allowChanged: z.array(z.string().min(1).max(512)).max(500).default([]),
+          /** fail: unexpected differences fail the check. review: they leave it UNVERIFIED for a human. */
+          onChange: z.enum(['fail', 'review']).default('fail'),
+          /** Directories linked (not copied) from the working tree into the base snapshot, e.g. node_modules. */
+          linkPaths: z.array(relPath).max(20).default([]),
+          maxOutputBytes: z.number().int().min(1024).max(64 * 1024 * 1024).default(8 * 1024 * 1024),
           maxSnapshotBytes: z.number().int().min(1).max(2 * 1024 * 1024 * 1024).default(200 * 1024 * 1024),
         })
         .strict(),

@@ -20,6 +20,6 @@ Development-only tools (TypeScript, Vitest, @types/node and their dependencies) 
 
 Research references (not used as code): see [docs/research/landscape.md](docs/research/landscape.md).
 
-License review (2026-12-10): all runtime dependencies are MIT or ISC, compatible with ProofTurn's Apache-2.0 license.
+License review (2026-12-10): all runtime dependencies are MIT or ISC, compatible with ProofTurn's MIT license.
 Development dependencies include Apache-2.0, BSD-3-Clause and MPL-2.0 (lightningcss, via the test toolchain) packages; they are
 not distributed with ProofTurn.

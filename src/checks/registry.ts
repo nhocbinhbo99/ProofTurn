@@ -7,6 +7,7 @@ import { artifactAdapter } from './artifact.js';
 import { testIntegrityAdapter } from './testIntegrity.js';
 import { regressionAdapter } from './regression.js';
 import { receiptAdapter } from './receipt.js';
+import { behaviorAdapter } from './behavior.js';
 
 /** Static registry: check types are dispatched by validated type only; nothing is loaded dynamically. */
 const REGISTRY: Record<CheckConfig['type'], CheckAdapter<never>> = {
@@ -19,6 +20,7 @@ const REGISTRY: Record<CheckConfig['type'], CheckAdapter<never>> = {
   'test-integrity': testIntegrityAdapter as CheckAdapter<never>,
   'regression-proof': regressionAdapter as CheckAdapter<never>,
   receipt: receiptAdapter as CheckAdapter<never>,
+  'behavior-diff': behaviorAdapter as CheckAdapter<never>,
   manual: manualAdapter as CheckAdapter<never>,
 };
 
@@ -29,5 +31,5 @@ export function adapterFor(check: CheckConfig): CheckAdapter<CheckConfig> {
 }
 
 export function executesProjectCode(check: CheckConfig): boolean {
-  return check.type === 'command' || check.type === 'regression-proof';
+  return check.type === 'command' || check.type === 'regression-proof' || check.type === 'behavior-diff';
 }

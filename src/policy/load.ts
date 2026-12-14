@@ -90,7 +90,7 @@ export function validatePolicyObject(raw: unknown): { policy?: Policy; issues: I
         });
       }
     }
-    if (c.type === 'command' && c.exec.risk === 'network' && !policy.trust.allowNetworkCommands) {
+    if ('exec' in c && c.exec.risk === 'network' && !policy.trust.allowNetworkCommands) {
       issues.push({ path: `checks.${i}.exec.risk`, message: "risk 'network' requires trust.allowNetworkCommands: true" });
     }
   }

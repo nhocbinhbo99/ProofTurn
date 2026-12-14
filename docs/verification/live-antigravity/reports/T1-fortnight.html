@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>ProofTurn RUN-20261210071544-584904 — VERIFIED</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--ok:#1f7a3a;--bad:#b42318;--warn:#a15c07;--na:#6b6a64;--accent:#28466b}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#ecebe6;--muted:#a3a19a;--line:#2f2e2a;--card:#1c1c19;--ok:#5cc27a;--bad:#ff7a6b;--warn:#f0b44c;--na:#9a988f;--accent:#8fb3e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.meta{color:var(--muted);font-size:13px}.verdict{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:20px 0}
+.verdict .big{font-size:20px;font-weight:650}.b{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.b-verified{color:var(--ok)}.b-failed,.b-error{color:var(--bad)}.b-unverified,.b-incomplete,.b-waived{color:var(--warn)}.b-not_run,.b-cancelled{color:var(--na)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td>code{white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
+.f{border-left:3px solid var(--warn);padding:8px 12px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0}.f.high,.f.critical{border-color:var(--bad)}.f.info,.f.low{border-color:var(--line)}
+.muted{color:var(--muted)}ul.subj{margin:4px 0 0 16px;padding:0;font-size:13px}details{margin:6px 0}summary{cursor:pointer}a{color:var(--accent)}
+@media print{body{background:#fff}.verdict,table,pre{break-inside:avoid}}
+</style></head><body><main>
+<h1>ProofTurn verification report</h1>
+<div class="meta"><code>RUN-20261210071544-584904</code> · 2026-12-10T07:15:44.441Z · 6919 ms · engine 0.4.0-beta.0 · trigger cli</div>
+<section class="verdict" aria-label="Verdict"><div class="big"><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></div><div>All required criteria are backed by verified evidence for this subject.</div></section>
+<table><tbody>
+<tr><td><b>Task</b></td><td><code>t1-fortnight</code> — Add fortnight unit</td></tr>
+<tr><td><b>Profile</b></td><td>full</td></tr>
+<tr><td><b>Base</b></td><td><code>9fd28c86bfe57b5c912badcf13e277b787d926c4</code></td></tr>
+<tr><td><b>Head</b></td><td><code>3b44a7039f695d177c9fd1a43ed442a724ead850</code> main</td></tr>
+<tr><td><b>Working tree</b></td><td><code>1661a193d13564a28b1e56f392c6f5d1f7e29e29d7d89b615f4e41242bb3843d</code> clean</td></tr>
+<tr><td><b>Policy</b></td><td>approved <code>196d20541937cf33</code></td></tr>
+<tr><td><b>Human decision</b></td><td><span class="muted">pending (a verdict is not an acceptance)</span></td></tr>
+</tbody></table>
+<h2>Acceptance criteria</h2><table><thead><tr><th>ID</th><th>Criterion</th><th>Required</th><th>Status</th><th>Evidence basis</th></tr></thead><tbody><tr><td><code>AC-01</code></td><td>Only src and README change.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">scope: VERIFIED</span></td></tr><tr><td><code>AC-02</code></td><td>The jest suite passes.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">tests: VERIFIED</span></td></tr><tr><td><code>AC-03</code></td><td>Types and lint are clean.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">typecheck: VERIFIED; lint: VERIFIED</span></td></tr><tr><td><code>AC-04</code></td><td>No existing test was weakened, skipped or deleted.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">test-integrity: VERIFIED</span></td></tr></tbody></table><h2>Checks</h2><table><thead><tr><th>Check</th><th>Type</th><th>Required</th><th>Status</th><th>Summary</th><th>Time</th></tr></thead><tbody><tr><td><code>scope</code></td><td>git-scope</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>5 changed path(s) inside scope.<details><summary class="muted">What this proves</summary><p>Every path changed since the task base commit (committed, staged, unstaged, untracked, both sides of renames, deletions) matches scope.allow and no scope.deny rule; verification files are untouched.</p><ul><li class="muted">Ignored files (.gitignore) are not inspected unless they are tracked.</li><li class="muted">Submodule contents are not inspected.</li><li class="muted">Changes made by a human in the same worktree are indistinguishable from agent changes unless recorded in the dirty baseline.</li></ul></details></td><td>117 ms</td></tr><tr><td><code>tests</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Exited 0 as expected.<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a JUnit report is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>1504 ms</td></tr><tr><td><code>typecheck</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Exited 0 as expected.<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a JUnit report is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>4441 ms</td></tr><tr><td><code>lint</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Exited 0 as expected.<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a JUnit report is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>229 ms</td></tr><tr><td><code>test-integrity</code></td><td>test-integrity</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>3 changed test file(s); no weakening signals detected.<details><summary class="muted">What this proves</summary><p>No changed test file (per testGlobs) adds skip/only/todo markers, removes assertions, or is deleted since the base commit.</p><ul><li class="muted">Pattern-based heuristic: it can miss weakening (e.g. loosened assertion arguments) and can flag legitimate refactors.</li><li class="muted">A finding is a signal for human review, not proof of deception.</li></ul></details></td><td>295 ms</td></tr></tbody></table><h2>Evidence</h2><details id="EV-001-scope"><summary><code>EV-001-scope</code> <span class="muted">observed_git</span> — 5 changed path(s) vs 9fd28c86bfe5</summary><p class="muted">observed 2026-12-10T07:15:44.732Z · subject 1661a193d13564a2</p><pre>{
+  &quot;baseSha&quot;: &quot;9fd28c86bfe57b5c912badcf13e277b787d926c4&quot;,
+  &quot;counts&quot;: {
+    &quot;changed&quot;: 5,
+    &quot;allowed&quot;: 5,
+    &quot;denied&quot;: 0,
+    &quot;outside&quot;: 0,
+    &quot;generated&quot;: 0,
+    &quot;preExisting&quot;: 0
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;README.md&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;README.md&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/index.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/index.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/parse-strict.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/parse.test.ts&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    }
+  ],
+  &quot;truncated&quot;: false
+}</pre></details><details id="EV-002-tests"><summary><code>EV-002-tests</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 1503 ms</summary><p class="muted">observed 2026-12-10T07:15:46.236Z · subject 1661a193d13564a2 · sha256 f25fa9df1e86ebbb…</p><pre>$ node node_modules/jest/bin/jest.js --env node --no-coverage
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=1503ms
+# stdout: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+# stderr: 245 bytes sha256=c53a929a39f1af59c26f311ee38e73c34829daf2bcd57d4494856ec11253a66f
+PASS src/index.test.ts
+PASS src/format.test.ts
+PASS src/parse-strict.test.ts
+PASS src/parse.test.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       170 passed, 170 total
+Snapshots:   0 total
+Time:        0.742 s, estimated 1 s
+Ran all test suites.
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/jest/bin/jest.js&quot;,
+    &quot;--env&quot;,
+    &quot;node&quot;,
+    &quot;--no-coverage&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 1503,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 245,
+    &quot;sha256&quot;: &quot;c53a929a39f1af59c26f311ee38e73c34829daf2bcd57d4494856ec11253a66f&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-003-typecheck"><summary><code>EV-003-typecheck</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 4440 ms</summary><p class="muted">observed 2026-12-10T07:15:50.677Z · subject 1661a193d13564a2 · sha256 2d440d95682c135d…</p><pre>$ node node_modules/typescript/bin/tsc --noEmit
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=4440ms
+# stdout: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/typescript/bin/tsc&quot;,
+    &quot;--noEmit&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 4440,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-004-lint"><summary><code>EV-004-lint</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 228 ms</summary><p class="muted">observed 2026-12-10T07:15:50.906Z · subject 1661a193d13564a2 · sha256 3d0085b56437ad19…</p><pre>$ node node_modules/@biomejs/biome/bin/biome lint
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=228ms
+# stdout: 43 bytes sha256=4cdc93360a17267f48acf8f95001fb23bc5cc7a6c7f75cb4b6ebb440d7262d5e
+Checked 9 files in 46ms. No fixes applied.
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;node_modules/@biomejs/biome/bin/biome&quot;,
+    &quot;lint&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 228,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 43,
+    &quot;sha256&quot;: &quot;4cdc93360a17267f48acf8f95001fb23bc5cc7a6c7f75cb4b6ebb440d7262d5e&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-005-test-integrity"><summary><code>EV-005-test-integrity</code> <span class="muted">observed_git</span> — 3 changed test file(s) inspected</summary><p class="muted">observed 2026-12-10T07:15:51.201Z · subject 1661a193d13564a2</p><pre>{
+  &quot;files&quot;: [
+    {
+      &quot;path&quot;: &quot;src/index.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 123,
+      &quot;assertionsAfter&quot;: 128
+    },
+    {
+      &quot;path&quot;: &quot;src/parse-strict.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 48,
+      &quot;assertionsAfter&quot;: 55
+    },
+    {
+      &quot;path&quot;: &quot;src/parse.test.ts&quot;,
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 47,
+      &quot;assertionsAfter&quot;: 53
+    }
+  ]
+}</pre></details><h2>Limitations</h2><ul><li>ProofTurn and the coding agent usually run as the same OS user: evidence files can be forged by a same-user process. Use trusted CI for adversarial settings.</li><li>Approved commands execute project code with your privileges; this is not a sandbox.</li><li>Content hashes detect corruption/inconsistency, not tampering.</li></ul>
+<p class="muted">Generated offline by ProofTurn. No external resources are loaded by this file.</p>
+</main></body></html>

@@ -1,0 +1,326 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title>ProofTurn RUN-20261210065402-150aa9 — VERIFIED</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a64;--line:#e4e1d8;--card:#fff;--ok:#1f7a3a;--bad:#b42318;--warn:#a15c07;--na:#6b6a64;--accent:#28466b}
+@media (prefers-color-scheme:dark){:root{--bg:#141412;--fg:#ecebe6;--muted:#a3a19a;--line:#2f2e2a;--card:#1c1c19;--ok:#5cc27a;--bad:#ff7a6b;--warn:#f0b44c;--na:#9a988f;--accent:#8fb3e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 10px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.meta{color:var(--muted);font-size:13px}.verdict{display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:20px 0}
+.verdict .big{font-size:20px;font-weight:650}.b{display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:12.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.b-verified{color:var(--ok)}.b-failed,.b-error{color:var(--bad)}.b-unverified,.b-incomplete,.b-waived{color:var(--warn)}.b-not_run,.b-cancelled{color:var(--na)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td>code{white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
+.f{border-left:3px solid var(--warn);padding:8px 12px;margin:8px 0;background:var(--card);border-radius:0 8px 8px 0}.f.high,.f.critical{border-color:var(--bad)}.f.info,.f.low{border-color:var(--line)}
+.muted{color:var(--muted)}ul.subj{margin:4px 0 0 16px;padding:0;font-size:13px}details{margin:6px 0}summary{cursor:pointer}a{color:var(--accent)}
+@media print{body{background:#fff}.verdict,table,pre{break-inside:avoid}}
+</style></head><body><main>
+<h1>ProofTurn verification report</h1>
+<div class="meta"><code>RUN-20261210065402-150aa9</code> · 2026-12-10T06:54:02.828Z · 1501 ms · engine 0.4.0-beta.0 · trigger cli</div>
+<section class="verdict" aria-label="Verdict"><div class="big"><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></div><div>All required criteria are backed by verified evidence for this subject.</div></section>
+<table><tbody>
+<tr><td><b>Task</b></td><td><code>fix-tax-rounding</code> — Fix tax rounding and add the &quot;paid&quot; label in both languages</td></tr>
+<tr><td><b>Profile</b></td><td>full</td></tr>
+<tr><td><b>Base</b></td><td><code>16f1da3664b999f73f6a650d4864b69c2a60a68d</code></td></tr>
+<tr><td><b>Head</b></td><td><code>16f1da3664b999f73f6a650d4864b69c2a60a68d</code> main</td></tr>
+<tr><td><b>Working tree</b></td><td><code>4225d72e1d48851fd9caa2f17ec4cdc6c975a2efe6b3248248f5c090bf627168</code> dirty</td></tr>
+<tr><td><b>Policy</b></td><td>approved <code>755701a5680c41e4</code></td></tr>
+<tr><td><b>Human decision</b></td><td><span class="muted">pending (a verdict is not an acceptance)</span></td></tr>
+</tbody></table>
+<h2>Acceptance criteria</h2><table><thead><tr><th>ID</th><th>Criterion</th><th>Required</th><th>Status</th><th>Evidence basis</th></tr></thead><tbody><tr><td><code>AC-01</code></td><td>Only src, test, locales, release and CHANGELOG change.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">scope: VERIFIED</span></td></tr><tr><td><code>AC-02</code></td><td>All tests pass, none skipped, at least 8 ran.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">tests: VERIFIED</span></td></tr><tr><td><code>AC-03</code></td><td>Existing tests were not weakened or deleted.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">test-integrity: VERIFIED</span></td></tr><tr><td><code>AC-04</code></td><td>A new test proves the rounding bug (fails before, passes after).</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">tax-regression: VERIFIED</span></td></tr><tr><td><code>AC-05</code></td><td>English and Vietnamese labels have the same keys.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">locale-parity: VERIFIED</span></td></tr><tr><td><code>AC-06</code></td><td>The release bundle matches the source.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">bundle: VERIFIED</span></td></tr><tr><td><code>AC-07</code></td><td>The license file is unchanged.</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td><span class="muted">license-pin: VERIFIED</span></td></tr><tr><td><code>AC-08</code></td><td>A reviewer confirms half-up rounding is what finance wants.</td><td>no</td><td><span class="b b-unverified"><span aria-hidden="true">?</span> UNVERIFIED</span></td><td><span class="muted">Manual criterion: needs a human review; no automated evidence can verify it.</span></td></tr></tbody></table><h2>Checks</h2><table><thead><tr><th>Check</th><th>Type</th><th>Required</th><th>Status</th><th>Summary</th><th>Time</th></tr></thead><tbody><tr><td><code>scope</code></td><td>git-scope</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>7 changed path(s) inside scope.<details><summary class="muted">What this proves</summary><p>Every path changed since the task base commit (committed, staged, unstaged, untracked, both sides of renames, deletions) matches scope.allow and no scope.deny rule; verification files are untouched.</p><ul><li class="muted">Ignored files (.gitignore) are not inspected unless they are tracked.</li><li class="muted">Submodule contents are not inspected.</li><li class="muted">Changes made by a human in the same worktree are indistinguishable from agent changes unless recorded in the dirty baseline.</li></ul></details></td><td>116 ms</td></tr><tr><td><code>tests</code></td><td>command</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>12 tests: 12 passed, 0 failed/errored, 0 skipped (exit 0).<details><summary class="muted">What this proves</summary><p>The approved executable ran with the approved argv/cwd/env on the current subject and exited with the expected code; when a JUnit report is configured, a fresh report shows at least minTests tests, no more than maxFailures failures/errors and maxSkipped skips, and every expectedTests entry passed.</p><ul><li class="muted">A passing test suite does not prove that every business requirement is implemented or that the tests are adequate.</li><li class="muted">Project code runs with the user’s privileges; this is not a sandbox.</li></ul></details></td><td>335 ms</td></tr><tr><td><code>test-integrity</code></td><td>test-integrity</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>2 changed test file(s); no weakening signals detected.<details><summary class="muted">What this proves</summary><p>No changed test file (per testGlobs) adds skip/only/todo markers, removes assertions, or is deleted since the base commit.</p><ul><li class="muted">Pattern-based heuristic: it can miss weakening (e.g. loosened assertion arguments) and can flag legitimate refactors.</li><li class="muted">A finding is a signal for human review, not proof of deception.</li></ul></details></td><td>109 ms</td></tr><tr><td><code>tax-regression</code></td><td>regression-proof</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>base exit 1, head exit 0: Regression test fails on the base commit and passes on the current subject.<details><summary class="muted">What this proves</summary><p>The approved test command, with the listed test files taken from the current subject, exits non-zero on a clean snapshot of the base commit for a non-environmental reason and exits zero on the current subject.</p><ul><li class="muted">Works for projects that need no dependency install in the snapshot (the snapshot has no node_modules/vendor). Heavier projects should run this in CI.</li><li class="muted">Exit codes cannot prove the failure was caused by the expected assertion; environment failures are detected heuristically.</li></ul></details></td><td>624 ms</td></tr><tr><td><code>locale-parity</code></td><td>json-key-parity</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Key sets match (5 keys).<details><summary class="muted">What this proves</summary><p>Both JSON files parse, and their flattened key sets are identical except for keys listed in allowedMissing (set comparison, not counts).</p><ul><li class="muted">Does not check translation quality, placeholders, or keys built dynamically at runtime.</li></ul></details></td><td>3 ms</td></tr><tr><td><code>bundle</code></td><td>artifact-manifest</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>Artifact matches 2 source file(s) byte-for-byte.<details><summary class="muted">What this proves</summary><p>Every file under &#96;source&#96; (minus reviewed excludes) is present in the artifact under &#96;archivePrefix&#96; with identical SHA-256, and the artifact contains no extra files.</p><ul><li class="muted">Content identity only: says nothing about artifact authenticity, signing or who produced it.</li><li class="muted">Supports ZIP (no ZIP64/encryption) and directories. RAR/7z require an approved external tool and are reported UNVERIFIED.</li></ul></details></td><td>3 ms</td></tr><tr><td><code>license-pin</code></td><td>file-hash</td><td>yes</td><td><span class="b b-verified"><span aria-hidden="true">✔</span> VERIFIED</span></td><td>All 1 digest(s) match.<details><summary class="muted">What this proves</summary><p>Each listed file exists and its SHA-256 equals the approved digest.</p><ul><li class="muted">A digest match shows content identity, not authenticity or provenance.</li></ul></details></td><td>1 ms</td></tr></tbody></table><h2>Agent claims vs observed</h2><table><thead><tr><th>Claim</th><th>Claimed</th><th>Observed</th><th>Status</th><th>Note</th></tr></thead><tbody><tr><td>12 tests passed.</td><td>12 passed</td><td>12 passed, 0 failed of 12</td><td><span class="b">CONSISTENT</span></td><td><span class="muted">Counts match; matching counts do not prove the tests cover the requirements.</span></td></tr></tbody></table><h2>Evidence</h2><details id="EV-001-scope"><summary><code>EV-001-scope</code> <span class="muted">observed_git</span> — 7 changed path(s) vs 16f1da3664b9</summary><p class="muted">observed 2026-12-10T06:54:03.107Z · subject 4225d72e1d48851f</p><pre>{
+  &quot;baseSha&quot;: &quot;16f1da3664b999f73f6a650d4864b69c2a60a68d&quot;,
+  &quot;counts&quot;: {
+    &quot;changed&quot;: 7,
+    &quot;allowed&quot;: 7,
+    &quot;denied&quot;: 0,
+    &quot;outside&quot;: 0,
+    &quot;generated&quot;: 0,
+    &quot;preExisting&quot;: 0
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;locales/en.json&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;locales/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;locales/vi.json&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;locales/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;release/bundle.zip&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;release/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/invoice.js&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;M&quot;,
+      &quot;path&quot;: &quot;src/money.js&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: false,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;src/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;?&quot;,
+      &quot;path&quot;: &quot;test/invoice-paid.test.js&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: true,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;test/**&quot;
+    },
+    {
+      &quot;status&quot;: &quot;?&quot;,
+      &quot;path&quot;: &quot;test/tax-rounding.test.js&quot;,
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;untracked&quot;: true,
+      &quot;verdict&quot;: &quot;allowed&quot;,
+      &quot;rule&quot;: &quot;test/**&quot;
+    }
+  ],
+  &quot;truncated&quot;: false
+}</pre></details><details id="EV-002-tests"><summary><code>EV-002-tests</code> <span class="muted">observed_execution</span> — execution: exited, exit 0 in 327 ms</summary><p class="muted">observed 2026-12-10T06:54:03.437Z · subject 4225d72e1d48851f · sha256 e27c0637e008e09a…</p><pre>$ node --test --test-reporter=junit --test-reporter-destination=C:/Users/USER/AppData/Local/Temp/proofturn-stress-UmbscL/home/repos/7946fe1fba60ee4d7bc3c87b/runs/RUN-20261210065402-150aa9/reports/junit.xml
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=327ms
+# stdout: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;--test&quot;,
+    &quot;--test-reporter=junit&quot;,
+    &quot;--test-reporter-destination=C:/Users/USER/AppData/Local/Temp/proofturn-stress-UmbscL/home/repos/7946fe1fba60ee4d7bc3c87b/runs/RUN-20261210065402-150aa9/reports/junit.xml&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 327,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-003-tests"><summary><code>EV-003-tests</code> <span class="muted">observed_execution</span> — JUnit: 12 tests, 12 passed, 0 failed, 0 errors, 0 skipped</summary><p class="muted">observed 2026-12-10T06:54:03.443Z · subject 4225d72e1d48851f · sha256 cdfcb9c3c3281332…</p><pre>{
+  &quot;reportSha256&quot;: &quot;cdfcb9c3c3281332b91dbea5ca8a42fbca690da6cced0d099108707c0a5445de&quot;,
+  &quot;counts&quot;: {
+    &quot;tests&quot;: 12,
+    &quot;passed&quot;: 12,
+    &quot;failures&quot;: 0,
+    &quot;errors&quot;: 0,
+    &quot;skipped&quot;: 0
+  },
+  &quot;declared&quot;: {},
+  &quot;failing&quot;: [],
+  &quot;skipped&quot;: []
+}</pre></details><details id="EV-004-test-integrity"><summary><code>EV-004-test-integrity</code> <span class="muted">observed_git</span> — 2 changed test file(s) inspected</summary><p class="muted">observed 2026-12-10T06:54:03.552Z · subject 4225d72e1d48851f</p><pre>{
+  &quot;files&quot;: [
+    {
+      &quot;path&quot;: &quot;test/invoice-paid.test.js&quot;,
+      &quot;status&quot;: &quot;?&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 0,
+      &quot;assertionsAfter&quot;: 3
+    },
+    {
+      &quot;path&quot;: &quot;test/tax-rounding.test.js&quot;,
+      &quot;status&quot;: &quot;?&quot;,
+      &quot;skipAdded&quot;: 0,
+      &quot;assertionsBefore&quot;: 0,
+      &quot;assertionsAfter&quot;: 4
+    }
+  ]
+}</pre></details><details id="EV-005-tax-regression"><summary><code>EV-005-tax-regression</code> <span class="muted">observed_execution</span> — base (with new test): exited, exit 1 in 278 ms</summary><p class="muted">observed 2026-12-10T06:54:03.929Z · subject 4225d72e1d48851f · sha256 604fc1be12618ba7…</p><pre>$ node --test test/tax-rounding.test.js
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=1 signal=- duration=278ms
+# stdout: 2952 bytes sha256=ec4c90d57fa9b80589ab70b9aac3a2596e3dc984ad76bdb849cebd2c84256dba
+✖ tax is rounded to whole cents (1.2846ms)
+✖ half cents round to even (down) (0.7903ms)
+✖ half cents round to even (up) (0.1759ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.2969
+
+✖ failing tests:
+
+test at test\tax-rounding.test.js:5:1
+✖ tax is rounded to whole cents (1.2846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1078.92 !== 1079
+  
+      at TestContext.&lt;anonymous&gt; (file:///C:/Users/USER/AppData/Local/Temp/proofturn-stress-UmbscL/home/repos/7946fe1fba60ee4d7bc3c87b/runs/RUN-20261210065402-150aa9/tmp/tax-regression/base/test/tax-rounding.test.js:5:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: &#39;ERR_ASSERTION&#39;,
+    actual: 1078.92,
+    expected: 1079,
+    operator: &#39;strictEqual&#39;,
+    diff: &#39;simple&#39;
+  }
+
+test at test\tax-rounding.test.js:6:1
+✖ half cents round to even (down) (0.7903ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1.5 !== 1
+  
+      at TestContext.&lt;anonymous&gt; (file:///C:/Users/USER/AppData/Local/Temp/proofturn-stress-UmbscL/home/repos/7946fe1fba60ee4d7bc3c87b/runs/RUN-20261210065402-150aa9/tmp/tax-regression/base/test/tax-rounding.test.js:6:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: &#39;ERR_ASSERTION&#39;,
+    actual: 1.5,
+    expected: 1,
+    operator: &#39;strictEqual&#39;,
+    diff: &#39;simple&#39;
+  }
+
+test at test\tax-rounding.test.js:7:1
+✖ half cents round to even (up) (0.1759ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4.5 !== 5
+  
+      at TestContext.&lt;anonymous&gt; (file:///C:/Users/USER/AppData/Local/Temp/proofturn-stress-UmbscL/home/repos/7946fe1fba60ee4d7bc3c87b/runs/RUN-20261210065402-150aa9/tmp/tax-regression/base/test/tax-rounding.test.js:7:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: &#39;ERR_ASSERTION&#39;,
+    actual: 4.5,
+    expected: 5,
+    operator: &#39;strictEqual&#39;,
+    diff: &#39;simple&#39;
+  }
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;--test&quot;,
+    &quot;test/tax-rounding.test.js&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 1,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 278,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 2952,
+    &quot;sha256&quot;: &quot;ec4c90d57fa9b80589ab70b9aac3a2596e3dc984ad76bdb849cebd2c84256dba&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-006-tax-regression"><summary><code>EV-006-tax-regression</code> <span class="muted">observed_execution</span> — head: exited, exit 0 in 239 ms</summary><p class="muted">observed 2026-12-10T06:54:04.172Z · subject 4225d72e1d48851f · sha256 719f1d41e77366be…</p><pre>$ node --test test/tax-rounding.test.js
+# resolved: C:\ServBay\bin\node.exe (direct)
+# outcome: exited exit=0 signal=- duration=239ms
+# stdout: 248 bytes sha256=e964304501fadc2d3e7cafff0aa8f4e63c83b7fff78e7086d08667f409bc0a49
+✔ tax is rounded to whole cents (0.6955ms)
+✔ half cents round to even (down) (0.1121ms)
+✔ half cents round to even (up) (0.7144ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.417
+
+# stderr: 0 bytes sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+</pre><pre>{
+  &quot;argv&quot;: [
+    &quot;node&quot;,
+    &quot;--test&quot;,
+    &quot;test/tax-rounding.test.js&quot;
+  ],
+  &quot;resolvedExecutable&quot;: &quot;C:\\ServBay\\bin\\node.exe&quot;,
+  &quot;launch&quot;: &quot;direct&quot;,
+  &quot;outcome&quot;: &quot;exited&quot;,
+  &quot;exitCode&quot;: 0,
+  &quot;signal&quot;: null,
+  &quot;durationMs&quot;: 239,
+  &quot;stdout&quot;: {
+    &quot;bytes&quot;: 248,
+    &quot;sha256&quot;: &quot;e964304501fadc2d3e7cafff0aa8f4e63c83b7fff78e7086d08667f409bc0a49&quot;,
+    &quot;truncated&quot;: false
+  },
+  &quot;stderr&quot;: {
+    &quot;bytes&quot;: 0,
+    &quot;sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;truncated&quot;: false
+  }
+}</pre></details><details id="EV-007-locale-parity"><summary><code>EV-007-locale-parity</code> <span class="muted">observed_artifact</span> — locales/en.json: 5 keys, locales/vi.json: 5 keys</summary><p class="muted">observed 2026-12-10T06:54:04.179Z · subject 4225d72e1d48851f</p><pre>{
+  &quot;left&quot;: &quot;locales/en.json&quot;,
+  &quot;right&quot;: &quot;locales/vi.json&quot;,
+  &quot;leftKeys&quot;: 5,
+  &quot;rightKeys&quot;: 5,
+  &quot;missingInRight&quot;: [],
+  &quot;missingInLeft&quot;: []
+}</pre></details><details id="EV-008-bundle"><summary><code>EV-008-bundle</code> <span class="muted">observed_artifact</span> — source 2 files vs artifact 2 files</summary><p class="muted">observed 2026-12-10T06:54:04.182Z · subject 4225d72e1d48851f</p><pre>{
+  &quot;source&quot;: &quot;src&quot;,
+  &quot;artifact&quot;: &quot;release/bundle.zip&quot;,
+  &quot;sourceFiles&quot;: 2,
+  &quot;artifactFiles&quot;: 2,
+  &quot;missing&quot;: [],
+  &quot;extra&quot;: [],
+  &quot;changed&quot;: []
+}</pre></details><details id="EV-009-license-pin"><summary><code>EV-009-license-pin</code> <span class="muted">observed_artifact</span> — 1/1 digests match</summary><p class="muted">observed 2026-12-10T06:54:04.183Z · subject 4225d72e1d48851f</p><pre>{
+  &quot;files&quot;: [
+    {
+      &quot;path&quot;: &quot;LICENSE&quot;,
+      &quot;expected&quot;: &quot;f190100cc81611c13a4455f5712bcc074a8a0ac8f45dc5e1dd5597011b4ede41&quot;,
+      &quot;actual&quot;: &quot;f190100cc81611c13a4455f5712bcc074a8a0ac8f45dc5e1dd5597011b4ede41&quot;
+    }
+  ]
+}</pre></details><h2>Limitations</h2><ul><li>ProofTurn and the coding agent usually run as the same OS user: evidence files can be forged by a same-user process. Use trusted CI for adversarial settings.</li><li>Approved commands execute project code with your privileges; this is not a sandbox.</li><li>Content hashes detect corruption/inconsistency, not tampering.</li></ul>
+<p class="muted">Generated offline by ProofTurn. No external resources are loaded by this file.</p>
+</main></body></html>

@@ -1,0 +1,36 @@
+ProofTurn RUN-20261211071807-5c7399  profile=full  10045 ms
+Task:    t2-month30 — Make a month exactly 30 days
+Subject: base 8e506cfbf6aa  head 70b1beabda42 (pt2-T2-month-30-days)  tree 680818a12683
+Policy:  approved  045c51d31d1fc3b4
+
+Checks
+  [OK]   VERIFIED  scope  5 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  170 tests: 170 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  4 changed test file(s); no weakening signals detected.
+  [??]   UNVERIFIED  behavior  32 unexpected behaviour change(s) in 6536 probe records.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+  [??]   UNVERIFIED  AC-05  Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+           behavior: UNVERIFIED
+
+Findings
+  F-BEHAVIOR-CHANGED [high/human-review] behavior: 32 of 6536 probe records changed that the policy does not allow to change. Confirm the change is intended, or list the keys in allowChanged.
+      - format/short/2598033547: "4w" -> "1mo"
+      - format/long/2598033547: "4 weeks" -> "1 month"
+      - format/short/3890472651: "1mo" -> "2mo"
+      - format/long/3890472651: "1 month" -> "2 months"
+      - format/short/-6561939716: "-2mo" -> "-3mo"
+      … 15 more
+
+Verdict: [INC]  INCOMPLETE  Required criteria without verified evidence: AC-05 (UNVERIFIED).
+Next:    proofturn report RUN-20261211071807-5c7399 --format html

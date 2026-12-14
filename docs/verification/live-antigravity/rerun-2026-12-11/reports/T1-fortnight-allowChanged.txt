@@ -1,0 +1,27 @@
+ProofTurn RUN-20261211071901-f3b125  profile=full  9317 ms
+Task:    t1-fortnight — Add fortnight unit
+Subject: base 92cd0d5f36dd  head a5fd8105d084 (pt2-base-t1allow)  tree 8a69bda1431a
+Policy:  approved  37a1b5abf56c0edf
+
+Checks
+  [OK]   VERIFIED  scope  5 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  170 tests: 170 passed, 0 failed/errored, 0 skipped (exit 0).
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  3 changed test file(s); no weakening signals detected.
+  [OK]   VERIFIED  behavior  2 of 6536 records changed, all covered by allowChanged.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+  [OK]   VERIFIED  AC-05  Public behaviour of parse() and format() is unchanged unless the task asks for it (a human confirms any change).
+           behavior: VERIFIED
+
+Verdict: [OK]   VERIFIED  All required criteria are backed by verified evidence for this subject.
+Next:    proofturn report RUN-20261211071901-f3b125 --format html

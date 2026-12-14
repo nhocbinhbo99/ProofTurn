@@ -4,7 +4,15 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 
 ## [Unreleased] — 0.4.0-beta.0
 
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
+
 ### Added
+- `command.report.format: jest-json`: test counts from `jest --json --outputFile` (and Vitest `--reporter=json`),
+  with the same freshness, minimum, skip and failure rules as JUnit. Claims like "170/170 tests" and a pasted
+  "Tests: N passed" line are now extracted.
+- `behavior-diff` check: an approved probe runs on the base commit and on the change; every changed output record is
+  listed, with `allowChanged` for intended changes and `onChange: fail | review` (ADR 0008).
 - CodeQL code scanning workflow (JavaScript/TypeScript; weekly and on pull requests).
 - Community files: CODEOWNERS, issue forms, pull request template, Code of Conduct, Dependabot (npm and GitHub Actions).
 - Local read-only dashboard (`proofturn dashboard`) with token cookie bootstrap, Host/Origin checks and strict CSP.
@@ -15,12 +23,15 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 - README, CLI reference, known limitations, security policy.
 - Threat model with T01–T38 test traceability; adversarial integration suite.
 - Benchmark (25 synthetic scenarios, three baselines) with raw results; offline packaging smoke test.
-- Implementation status report, live provider smoke checklist, portfolio material.
+- Implementation status report, live provider smoke checklist.
 
 ### Fixed
 - Artifact findings now name repo-relative source paths and `<artifact>!/<entry>` paths.
 
 ## 0.2 — provider integrations
+
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
 
 ### Added
 - Hook adapters for Claude Code and Codex (`Stop` event), experimental Antigravity adapter.
@@ -29,6 +40,9 @@ All notable changes are listed here. The project is pre-release; nothing has bee
 - `proofturn claims import`: compare an agent's completion text with observed evidence.
 
 ## 0.1 — local verification engine
+
+### Changed
+- License changed from Apache-2.0 to MIT (ADR 0009). `NOTICE` removed.
 
 ### Added
 - Policy schema with strict YAML loading, human approval fingerprint stored outside the repo.

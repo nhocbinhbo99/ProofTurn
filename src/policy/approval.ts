@@ -32,7 +32,7 @@ export interface ApprovalRecord {
 export function effectiveCommands(policy: Policy, repoRoot: string): EffectiveCommand[] {
   const out: EffectiveCommand[] = [];
   for (const c of policy.checks) {
-    if (c.type !== 'command' && c.type !== 'regression-proof') continue;
+    if (c.type !== 'command' && c.type !== 'regression-proof' && c.type !== 'behavior-diff') continue;
     const cwd = join(repoRoot, c.exec.cwd);
     const r = resolveExecutable(c.exec.file, cwd, repoRoot);
     out.push({

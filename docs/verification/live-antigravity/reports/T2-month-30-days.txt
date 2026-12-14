@@ -1,0 +1,24 @@
+ProofTurn RUN-20261210074555-3aaa68  profile=full  8288 ms
+Task:    t2-month30 — Make a month exactly 30 days
+Subject: base 9fd28c86bfe5  head 00f6a3253385 (main)  tree 01f5e11f3a38 dirty
+Policy:  approved  196d20541937cf33
+
+Checks
+  [OK]   VERIFIED  scope  5 changed path(s) inside scope.
+  [OK]   VERIFIED  tests  Exited 0 as expected.
+  [OK]   VERIFIED  typecheck  Exited 0 as expected.
+  [OK]   VERIFIED  lint  Exited 0 as expected.
+  [OK]   VERIFIED  test-integrity  4 changed test file(s); no weakening signals detected.
+
+Acceptance criteria
+  [OK]   VERIFIED  AC-01  Only src and README change.
+           scope: VERIFIED
+  [OK]   VERIFIED  AC-02  The jest suite passes.
+           tests: VERIFIED
+  [OK]   VERIFIED  AC-03  Types and lint are clean.
+           typecheck: VERIFIED; lint: VERIFIED
+  [OK]   VERIFIED  AC-04  No existing test was weakened, skipped or deleted.
+           test-integrity: VERIFIED
+
+Verdict: [OK]   VERIFIED  All required criteria are backed by verified evidence for this subject.
+Next:    proofturn report RUN-20261210074555-3aaa68 --format html

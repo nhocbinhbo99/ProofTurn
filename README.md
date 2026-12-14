@@ -1,6 +1,6 @@
 # ProofTurn
 
-[![CI](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml/badge.svg)](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/nhocbinhbo99/ProofTurn?include_prereleases)](https://github.com/nhocbinhbo99/ProofTurn/releases) ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933)
+[![CI](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml/badge.svg)](https://github.com/nhocbinhbo99/ProofTurn/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/nhocbinhbo99/ProofTurn?include_prereleases)](https://github.com/nhocbinhbo99/ProofTurn/releases) ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933)
 
 **Evidence, not vibes: verify what an AI coding agent actually changed before you accept it.**
 
@@ -12,7 +12,7 @@ feed concrete findings back to Claude Code or Codex through their hook systems.
 It runs entirely on your machine. **No API key, no LLM calls, no telemetry, no extra subscription.** It works with
 the agent you already pay for, through that agent's documented hook interface.
 
-> Status: `0.4.0-beta.0`, pre-release. Licensed under [Apache-2.0](LICENSE). Not published to npm yet.
+> Status: `0.4.0-beta.0`, pre-release. Licensed under the [MIT License](LICENSE). Not published to npm yet.
 > See [implementation status](docs/implementation-status.md) for what is tested and what is not.
 
 ![ProofTurn report for an agent that overclaimed](docs/assets/report-overclaiming-agent.png)
@@ -28,11 +28,12 @@ ProofTurn answers narrower, checkable questions, and says `UNVERIFIED` when it c
 | Question | How ProofTurn checks it |
 |---|---|
 | Did only allowed files change? | Git snapshot vs. task base, allow/deny globs, protected paths, symlink/junction escape detection |
-| Did the tests run and pass? | Runs the **approved** command, parses JUnit XML, requires a minimum test count, rejects skipped/zero tests |
+| Did the tests run and pass? | Runs the **approved** command, parses JUnit XML or Jest/Vitest JSON, requires a minimum test count, rejects skipped/zero tests |
 | Were tests weakened? | Detects deleted test files, removed assertions, added `.skip`/`.only` |
 | Does the agent's claim match? | Extracts claims like "6 tests passed" and compares them with observed evidence |
 | Was the subject stable? | Working tree fingerprint before and after; a change during verification invalidates the run |
 | Did a bug get fixed? | Optional regression proof: the test fails on the base commit and passes on the change |
+| Did public behaviour change? | Optional behaviour diff: an approved probe runs on the base commit and on the change; every changed output is listed |
 
 ## 30-second demo
 
@@ -201,4 +202,4 @@ Lưu ý: ProofTurn chưa được publish lên npm, nên hãy chạy từ bản 
 
 ## License
 
-[Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md).
